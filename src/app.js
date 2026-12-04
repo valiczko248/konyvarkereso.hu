@@ -17,6 +17,17 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok", time: new Date().toISOString() });
 });
 
+// Barátságos gyökér-válasz — egyelőre nincs saját frontend, csak API,
+// de így nem Vercel saját, meztelen 404-ét látja az, aki a domain
+// gyökerére megy.
+app.get("/", (req, res) => {
+  res.json({
+    name: "Könyv-árösszehasonlító API",
+    status: "ok",
+    endpoints: ["/api/health", "/api/books/search?q=...", "/api/cart/compare"],
+  });
+});
+
 app.use("/api/books", booksRouter);
 app.use("/api/cart", cartRouter);
 
