@@ -2,11 +2,15 @@
 // megfelelője, hogy a backend egy nyelven (JS), egyetlen futtatható
 // szerverben éljen — ez kell a Vercel + (később) cPanel hordozhatósághoz.
 //
-// Két szint, ugyanaz a logika, mint a prototípusban:
+// Stratégiák, ugyanazon az offer-adaton:
 //   optimizeSimple()       — legolcsóbb bolt könyvenként, szállítás nélkül
 //   optimizeWithShipping() — egzakt MIP (javascript-lp-solver), szállítási
 //                            díjat és ingyenes szállítási küszöböt is
-//                            figyelembe vevő optimalizálás
+//                            figyelembe vevő, teljes összeg szerinti optimalizálás
+//   optimizeFewestShops()  — ugyanaz, de előbb a lehető legkevesebb boltra
+//                            szorítva, és csak azon belül a legolcsóbb
+//   optimizeSingleShop()   — a legolcsóbb olyan egyetlen bolt, amely az
+//                            összes könyvet tartalmazza (ha van ilyen)
 
 const solver = require("javascript-lp-solver");
 
@@ -50,12 +54,14 @@ function optimizeSimple(bookIds, offers) {
   };
 }
 
-/**
- * @param {string[]} bookIds
- * @param {{bookId:string, merchantId:string, priceHuf:number}[]} offers
- * @param {Record<string, {id:string, name:string, shippingFeeHuf:number, freeShippingThresholdHuf:number|null}>} merchants
- */
-function optimizeWithShipping(bookIds, offers, merchants) {
+function addToVar(model, varName, constraintName, coeff) {
+  if (!model.variables[varName]) model.variables[varName] = {};
+  model.variables[varName][constraintName] =
+    (model.variables[varName][constraintName] || 0) + coeff;
+}
+
+/** Közös előkészítés: releváns ajánlatok, könyv→ajánlatok, érintett boltok. Hiányzó könyvnél dob. */
+function prepareOffers(bookIds, offers) {
   const relevantOffers = offers.filter((o) => bookIds.includes(o.bookId));
   const offersByBook = new Map(bookIds.map((b) => [b, []]));
   for (const o of relevantOffers) offersByBook.get(o.bookId).push(o);
@@ -66,29 +72,24 @@ function optimizeWithShipping(bookIds, offers, merchants) {
   }
 
   const merchantIds = [...new Set(relevantOffers.map((o) => o.merchantId))];
+  return { relevantOffers, offersByBook, merchantIds };
+}
 
-  const model = {
-    optimize: "cost",
-    opType: "min",
-    constraints: {},
-    variables: {},
-    binaries: {},
-  };
+/**
+ * Felépíti a "minden könyv pontosan egy boltnál, y_m jelzi a bolt
+ * használatát" alap-MIP-et. `maxShops` opcionálisan korlátozza a
+ * használt boltok számát (a legkevesebb-bolt stratégiához).
+ */
+function buildCostModel(bookIds, relevantOffers, offersByBook, merchantIds, merchants, { maxShops } = {}) {
+  const model = { optimize: "cost", opType: "min", constraints: {}, variables: {}, binaries: {} };
 
-  const addToVar = (varName, constraintName, coeff) => {
-    if (!model.variables[varName]) model.variables[varName] = {};
-    model.variables[varName][constraintName] =
-      (model.variables[varName][constraintName] || 0) + coeff;
-  };
-
-  // minden könyvet pontosan egy boltnál veszünk meg
   for (const b of bookIds) {
     const c = `book_${b}`;
     model.constraints[c] = { equal: 1 };
     for (const o of offersByBook.get(b)) {
       const xVar = `x_${o.bookId}__${o.merchantId}`;
-      addToVar(xVar, c, 1);
-      addToVar(xVar, "cost", o.priceHuf);
+      addToVar(model, xVar, c, 1);
+      addToVar(model, xVar, "cost", o.priceHuf);
       model.binaries[xVar] = 1;
     }
   }
@@ -99,8 +100,8 @@ function optimizeWithShipping(bookIds, offers, merchants) {
     const yVar = `y_${o.merchantId}`;
     const c = `ymin_${o.bookId}__${o.merchantId}`;
     model.constraints[c] = { min: 0 };
-    addToVar(yVar, c, 1);
-    addToVar(xVar, c, -1);
+    addToVar(model, yVar, c, 1);
+    addToVar(model, xVar, c, -1);
     model.binaries[yVar] = 1;
   }
 
@@ -111,7 +112,7 @@ function optimizeWithShipping(bookIds, offers, merchants) {
 
     if (merchant.freeShippingThresholdHuf == null) {
       // nincs ingyenes szállítási küszöb -> a díj fixen rászáll, ha a boltot használjuk
-      addToVar(yVar, "cost", shippingFee);
+      addToVar(model, yVar, "cost", shippingFee);
       continue;
     }
 
@@ -129,32 +130,66 @@ function optimizeWithShipping(bookIds, offers, merchants) {
     };
     for (const o of relevantOffers) {
       if (o.merchantId !== merchantId) continue;
-      addToVar(`x_${o.bookId}__${o.merchantId}`, threshC, o.priceHuf);
+      addToVar(model, `x_${o.bookId}__${o.merchantId}`, threshC, o.priceHuf);
     }
-    addToVar(wVar, threshC, -BIG_M);
+    addToVar(model, wVar, threshC, -BIG_M);
 
     // s_m = ténylegesen fizetett szállítási díj
     // s_m >= shippingFee*(y_m - w_m)   =>   s_m - shippingFee*y_m + shippingFee*w_m >= 0
     const sMinC = `smin_${merchantId}`;
     model.constraints[sMinC] = { min: 0 };
-    addToVar(sVar, sMinC, 1);
-    addToVar(yVar, sMinC, -shippingFee);
-    addToVar(wVar, sMinC, shippingFee);
+    addToVar(model, sVar, sMinC, 1);
+    addToVar(model, yVar, sMinC, -shippingFee);
+    addToVar(model, wVar, sMinC, shippingFee);
 
     // s_m <= shippingFee*y_m   =>   s_m - shippingFee*y_m <= 0
     const sMaxC = `smax_${merchantId}`;
     model.constraints[sMaxC] = { max: 0 };
-    addToVar(sVar, sMaxC, 1);
-    addToVar(yVar, sMaxC, -shippingFee);
+    addToVar(model, sVar, sMaxC, 1);
+    addToVar(model, yVar, sMaxC, -shippingFee);
 
-    addToVar(sVar, "cost", 1);
+    addToVar(model, sVar, "cost", 1);
   }
+
+  if (maxShops != null) {
+    const shopC = "shopcount";
+    model.constraints[shopC] = { max: maxShops };
+    for (const m of merchantIds) addToVar(model, `y_${m}`, shopC, 1);
+  }
+
+  return model;
+}
+
+/** A felhasznált boltok minimális száma, ami az összes könyvet lefedi (ár figyelmen kívül). */
+function minShopCount(bookIds, relevantOffers, offersByBook, merchantIds) {
+  const model = { optimize: "shops", opType: "min", constraints: {}, variables: {}, binaries: {} };
+
+  for (const b of bookIds) {
+    const c = `book_${b}`;
+    model.constraints[c] = { equal: 1 };
+    for (const o of offersByBook.get(b)) {
+      const xVar = `x_${o.bookId}__${o.merchantId}`;
+      addToVar(model, xVar, c, 1);
+      model.binaries[xVar] = 1;
+    }
+  }
+  for (const o of relevantOffers) {
+    const xVar = `x_${o.bookId}__${o.merchantId}`;
+    const yVar = `y_${o.merchantId}`;
+    const c = `ymin_${o.bookId}__${o.merchantId}`;
+    model.constraints[c] = { min: 0 };
+    addToVar(model, yVar, c, 1);
+    addToVar(model, xVar, c, -1);
+    model.binaries[yVar] = 1;
+  }
+  for (const m of merchantIds) addToVar(model, `y_${m}`, "shops", 1);
 
   const result = solver.Solve(model);
-  if (!result.feasible) {
-    throw new Error("Az optimalizáló nem talált megoldást.");
-  }
+  if (!result.feasible) throw new Error("Az optimalizáló nem talált megoldást.");
+  return Math.round(result.result);
+}
 
+function extractPlan(result, bookIds, offersByBook, merchants) {
   const assignment = {};
   for (const b of bookIds) {
     for (const o of offersByBook.get(b)) {
@@ -198,6 +233,75 @@ function optimizeWithShipping(bookIds, offers, merchants) {
 }
 
 /**
+ * @param {string[]} bookIds
+ * @param {{bookId:string, merchantId:string, priceHuf:number}[]} offers
+ * @param {Record<string, {id:string, name:string, shippingFeeHuf:number, freeShippingThresholdHuf:number|null}>} merchants
+ */
+function optimizeWithShipping(bookIds, offers, merchants) {
+  const { relevantOffers, offersByBook, merchantIds } = prepareOffers(bookIds, offers);
+  const model = buildCostModel(bookIds, relevantOffers, offersByBook, merchantIds, merchants);
+  const result = solver.Solve(model);
+  if (!result.feasible) throw new Error("Az optimalizáló nem talált megoldást.");
+  return extractPlan(result, bookIds, offersByBook, merchants);
+}
+
+/**
+ * Ugyanaz, mint optimizeWithShipping, de előbb lerögzíti a lehető
+ * legkevesebb boltot, és csak azon belül keresi a legolcsóbbat.
+ */
+function optimizeFewestShops(bookIds, offers, merchants) {
+  const { relevantOffers, offersByBook, merchantIds } = prepareOffers(bookIds, offers);
+  const minShops = minShopCount(bookIds, relevantOffers, offersByBook, merchantIds);
+  const model = buildCostModel(bookIds, relevantOffers, offersByBook, merchantIds, merchants, {
+    maxShops: minShops,
+  });
+  const result = solver.Solve(model);
+  if (!result.feasible) throw new Error("Az optimalizáló nem talált megoldást.");
+  return extractPlan(result, bookIds, offersByBook, merchants);
+}
+
+/**
+ * A legolcsóbb egyetlen bolt, amelyik az összes könyvet tartalmazza.
+ * @returns {object|null} null, ha nincs olyan bolt, amely mindet lefedi
+ */
+function optimizeSingleShop(bookIds, offers, merchants) {
+  const relevantOffers = offers.filter((o) => bookIds.includes(o.bookId));
+  const merchantIds = [...new Set(relevantOffers.map((o) => o.merchantId))];
+
+  let best = null;
+  for (const merchantId of merchantIds) {
+    const merchant = merchants[merchantId];
+    const merchantOffers = relevantOffers.filter((o) => o.merchantId === merchantId);
+    const coveredIds = new Set(merchantOffers.map((o) => o.bookId));
+    if (bookIds.some((b) => !coveredIds.has(b))) continue; // ez a bolt nem fedi le mindet
+
+    const assignment = {};
+    let subtotal = 0;
+    for (const b of bookIds) {
+      const cheapest = merchantOffers
+        .filter((o) => o.bookId === b)
+        .reduce((a, c) => (c.priceHuf < a.priceHuf ? c : a));
+      subtotal += cheapest.priceHuf;
+      assignment[b] = merchantId;
+    }
+    const free = merchant.freeShippingThresholdHuf != null && subtotal >= merchant.freeShippingThresholdHuf;
+    const shipping = free ? 0 : merchant.shippingFeeHuf || 0;
+
+    const plan = {
+      totalCostHuf: subtotal + shipping,
+      booksCostHuf: subtotal,
+      shippingCostHuf: shipping,
+      assignment,
+      merchantsUsed: [merchantId],
+      perMerchantSubtotal: { [merchantId]: subtotal },
+      perMerchantShipping: { [merchantId]: shipping },
+    };
+    if (!best || plan.totalCostHuf < best.totalCostHuf) best = plan;
+  }
+  return best;
+}
+
+/**
  * "Milyen %-ban van meg az egyes boltnál az X könyvből" — kiegészítő nézet.
  */
 function coverageReport(bookIds, offers, merchants) {
@@ -229,4 +333,10 @@ function coverageReport(bookIds, offers, merchants) {
   );
 }
 
-module.exports = { optimizeSimple, optimizeWithShipping, coverageReport };
+module.exports = {
+  optimizeSimple,
+  optimizeWithShipping,
+  optimizeFewestShops,
+  optimizeSingleShop,
+  coverageReport,
+};

@@ -3,44 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Könyvárkereső – hol a legolcsóbb a könyvkosarad?</title>
-<meta name="description" content="Hasonlítsd össze a könyvárakat a magyar webshopokban, és nézd meg, hol jön ki a legolcsóbban a teljes kosár szállítással együtt.">
+<title>Könyvárkereső – találd meg a könyveid legolcsóbb kombinációját</title>
+<meta name="description" content="Add hozzá a könyveidet a kosárhoz, és nézd meg, honnan érdemes megrendelned őket a lehető legkedvezőbb áron, szállítással együtt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="/">Könyv<span>árkereső</span></a>
-    <p class="tag">Hol a legolcsóbb a könyvkosarad – szállítással együtt?</p>
+<a class="skip-link" href="#main">Ugrás a tartalomra</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">
+      <span class="logo-mark">K</span>
+      <span>Könyv<span class="accent">árkereső</span></span>
+    </a>
+    <button id="cart-toggle" class="cart-chip" type="button" aria-haspopup="true" aria-expanded="false">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1.3"/><circle cx="18" cy="21" r="1.3"/><path d="M2.5 3h2.2l2.1 11.2A2 2 0 0 0 8.76 16h8.9a2 2 0 0 0 1.96-1.6L21 7H6"/></svg>
+      <span id="cart-count-chip" class="cart-chip-count">0</span>
+    </button>
   </div>
 </header>
 
-<main class="wrap grid">
-  <section class="col-main">
-    <form id="search-form" class="search" role="search">
-      <label for="q" class="sr">Keresés</label>
-      <input id="q" type="search" placeholder="Könyv címe vagy szerző, pl. Tolkien" autocomplete="off">
-      <select id="cat" aria-label="Kategória"><option value="">Minden kategória</option></select>
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="demo-badge">Demó adatok · illusztratív árak</span>
+    <h1>Találd meg a könyveid<br>legolcsóbb kombinációját</h1>
+    <p class="hero-sub">Add hozzá a könyveidet a kosárhoz, mi pedig megkeressük, honnan érdemes megrendelned őket a lehető legkedvezőbb áron — szállítással együtt.</p>
+
+    <form id="search-form" class="search-box" role="search" autocomplete="off">
+      <label for="q" class="sr">Könyv címe vagy szerző</label>
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Könyv címe vagy szerző, pl. Tolkien, Dűne…" autocomplete="off">
       <button type="submit">Keresés</button>
+      <div id="suggestions" class="suggestions" hidden role="listbox"></div>
     </form>
-    <div class="stats" id="stats"></div>
-    <p id="result-info" class="muted"></p>
-    <ul id="results" class="books"></ul>
+
+    <div id="categories" class="category-chips" role="list"></div>
+  </div>
+</section>
+
+<main class="wrap main-grid" id="main">
+  <section class="col-results">
+    <div class="results-head">
+      <h2 id="result-info" class="results-title"></h2>
+    </div>
+
+    <ul id="results" class="book-grid"></ul>
+
+    <div id="results-loading" class="book-grid" hidden aria-hidden="true">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+
+    <div id="results-empty" class="empty-state" hidden>
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <p>Nincs találat ehhez a kereséshez.</p>
+      <p class="muted">Próbálj másik címet, szerzőt vagy kategóriát.</p>
+    </div>
   </section>
 
-  <aside class="col-side">
-    <div class="card">
-      <h2>Kosár <span id="cart-count" class="pill">0</span></h2>
-      <ul id="cart" class="cart"></ul>
-      <p id="cart-empty" class="muted">Adj hozzá könyveket a listából.</p>
-      <button id="compare-btn" class="primary" disabled>Legolcsóbb összeállítás</button>
+  <aside class="col-cart" id="cart-panel" aria-label="Kosár">
+    <div class="cart-card">
+      <div class="cart-card-head">
+        <h2>Kosár</h2>
+        <span id="cart-count" class="pill">0</span>
+        <button id="cart-close" class="cart-close" aria-label="Kosár bezárása">✕</button>
+      </div>
+
+      <ul id="cart" class="cart-list"></ul>
+
+      <div id="cart-empty" class="cart-empty-state">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="21" r="1.3"/><circle cx="18" cy="21" r="1.3"/><path d="M2.5 3h2.2l2.1 11.2A2 2 0 0 0 8.76 16h8.9a2 2 0 0 0 1.96-1.6L21 7H6"/></svg>
+        <p>Még nincs könyv a kosaradban.</p>
+        <p class="muted">Keress rá egy címre vagy szerzőre, és add hozzá.</p>
+      </div>
+
+      <div id="cart-summary" class="cart-summary" hidden>
+        <div class="cart-summary-row">
+          <span>Könyvek (<span id="cart-items-count">0</span>)</span>
+          <span id="cart-items-total">0 Ft</span>
+        </div>
+      </div>
+
+      <button id="compare-btn" class="btn btn-primary btn-block" disabled>Legolcsóbb összeállítás keresése</button>
     </div>
-    <div id="compare" class="card" hidden></div>
   </aside>
 </main>
 
-<footer class="wrap foot muted">
-  Demó verzió – a feltüntetett árak illusztratívak, nem valós bolti árak.
+<div id="cart-scrim" class="scrim" hidden></div>
+
+<div id="results-overlay" class="overlay" hidden>
+  <div class="overlay-panel" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+    <button id="overlay-close" class="overlay-close" aria-label="Bezárás">✕</button>
+    <div id="overlay-content"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="muted">⚠️ Demó verzió — a feltüntetett árak és készletadatok illusztratívak, nem valós bolti árak. Vásárlás előtt mindig ellenőrizd az árat a bolt saját oldalán.</p>
+  </div>
 </footer>
 
 <script src="/app.js"></script>

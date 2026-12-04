@@ -2,10 +2,16 @@
 
 Könyv-árösszehasonlító: keresés, kosár, és a kosár legolcsóbb
 összeállítása a boltok között **szállítási díjjal együtt** (egzakt
-optimalizálás, `src/optimizer.js`).
+optimalizálás, `src/optimizer.js`). A kosár nem csak a legolcsóbb
+összeállítást adja vissza, hanem alternatívákat is (legkevesebb
+webshopból, egyetlen webshopból), és darabszámot (mennyiséget) is kezel
+— két példány ugyanabból a könyvből akár két különböző boltból is
+jöhet, ha összességében az a legolcsóbb.
 
 Szándékosan egyszerű és hordozható: **nincs külső adatbázis, nincs build
-lépés**. Ugyanaz a kód fut helyben, GitHub + Vercelen és cPanelen.
+lépés**. Ugyanaz a kód fut helyben, GitHub + Vercelen és cPanelen. A
+frontend (`public/`) egy önálló, prémium dizájnrendszerre épül (lásd a
+`style.css` tetején a CSS-változókat) — sima HTML/CSS/JS, build nélkül.
 
 ## Felépítés
 
@@ -53,7 +59,7 @@ feltölthető, de akkor a kosár-optimalizálót kliensoldalra kell hozni.)
 | `GET /api/health` | életjel |
 | `GET /api/books` | teljes katalógus, legalacsonyabb árral |
 | `GET /api/books/search?q=...` | keresés cím/szerző alapján (ékezet-független) |
-| `POST /api/cart/compare` | body: `{"bookIds":["dune","1984"]}` → legolcsóbb összeállítás szállítással |
+| `POST /api/cart/compare` | body: `{"bookIds":["dune","1984"]}` → `plans` tömb (legolcsóbb / legkevesebb bolt / egyetlen bolt), szállítással együtt. Egy id többször is szerepelhet, ha több példány kell belőle |
 
 ## Adatok frissítése
 
