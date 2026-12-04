@@ -18,16 +18,25 @@ const norm = (s) =>
 
 const booksById = new Map(catalog.books.map((b) => [b.id, b]));
 
-function searchBooks(q, limit = 20) {
+function searchBooks(q, category, limit = 50) {
   const nq = norm(q);
   return catalog.books
+    .filter((b) => !category || b.category === category)
     .filter((b) => norm(b.title).includes(nq) || b.authors.some((a) => norm(a).includes(nq)))
     .sort((a, b) => a.title.localeCompare(b.title, "hu"))
     .slice(0, limit);
 }
 
-function listBooks() {
-  return [...catalog.books].sort((a, b) => a.title.localeCompare(b.title, "hu"));
+function listBooks(category) {
+  return catalog.books
+    .filter((b) => !category || b.category === category)
+    .sort((a, b) => !!b.coverImageUrl - !!a.coverImageUrl || a.title.localeCompare(b.title, "hu"));
+}
+
+function listCategories() {
+  return [...new Set(catalog.books.map((b) => b.category).filter(Boolean))].sort((a, b) =>
+    a.localeCompare(b, "hu")
+  );
 }
 
 function getBooks(ids) {
@@ -47,4 +56,4 @@ function offerStats(bookId) {
   return { offerCount: prices.length, minPriceHuf: prices.length ? Math.min(...prices) : null };
 }
 
-module.exports = { searchBooks, listBooks, getBooks, getOffers, getMerchants, offerStats };
+module.exports = { searchBooks, listBooks, listCategories, getBooks, getOffers, getMerchants, offerStats };

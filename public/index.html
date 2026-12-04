@@ -20,8 +20,10 @@
     <form id="search-form" class="search" role="search">
       <label for="q" class="sr">Keresés</label>
       <input id="q" type="search" placeholder="Könyv címe vagy szerző, pl. Tolkien" autocomplete="off">
+      <select id="cat" aria-label="Kategória"><option value="">Minden kategória</option></select>
       <button type="submit">Keresés</button>
     </form>
+    <div class="stats" id="stats"></div>
     <p id="result-info" class="muted"></p>
     <ul id="results" class="books"></ul>
   </section>

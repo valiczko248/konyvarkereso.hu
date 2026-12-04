@@ -12,7 +12,8 @@ lépés**. Ugyanaz a kód fut helyben, GitHub + Vercelen és cPanelen.
 | Mappa / fájl | Mi ez |
 |---|---|
 | `public/` | Frontend (sima HTML/CSS/JS) |
-| `data/catalog.json` | Boltok, könyvek, árak (jelenleg **demó adatok**) |
+| `data/catalog.json` | Boltok, könyvek, árak, kategóriák (jelenleg **demó adatok**) |
+| `public/covers/` | Könyvborítók (a `coverImageUrl` mező mutat rájuk) |
 | `src/app.js` | Express API + a `public/` kiszolgálása |
 | `src/db.js` | Adatréteg — a JSON-t olvassa. Később csak ezt kell cserélni, ha adatbázis kell |
 | `server.js` | Önálló szerver: helyben és cPanelen ez fut |

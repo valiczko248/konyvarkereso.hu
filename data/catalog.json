@@ -18,6 +18,30 @@
    "freeShippingThresholdHuf": 12000
   },
   {
+   "id": "bookline",
+   "name": "Bookline",
+   "type": "new",
+   "homepageUrl": "https://bookline.hu",
+   "shippingFeeHuf": 1290,
+   "freeShippingThresholdHuf": 15000
+  },
+  {
+   "id": "alexandra",
+   "name": "Alexandra",
+   "type": "new",
+   "homepageUrl": "https://www.alexandra.hu",
+   "shippingFeeHuf": 1090,
+   "freeShippingThresholdHuf": 10000
+  },
+  {
+   "id": "book24",
+   "name": "Book24",
+   "type": "new",
+   "homepageUrl": "https://www.book24.hu",
+   "shippingFeeHuf": 1490,
+   "freeShippingThresholdHuf": 20000
+  },
+  {
    "id": "antikvarium-hu",
    "name": "Antikvárium.hu",
    "type": "antiquarian",
@@ -34,7 +58,9 @@
     "J. K. Rowling"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Ifjúsági",
+   "language": "hu"
   },
   {
    "id": "dune",
@@ -43,7 +69,9 @@
     "Frank Herbert"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Sci-fi",
+   "language": "hu"
   },
   {
    "id": "ehezok-viadala",
@@ -52,7 +80,9 @@
     "Suzanne Collins"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Ifjúsági",
+   "language": "hu"
   },
   {
    "id": "a-pal-utcai-fiuk",
@@ -61,7 +91,9 @@
     "Molnár Ferenc"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Klasszikus",
+   "language": "hu"
   },
   {
    "id": "egri-csillagok",
@@ -70,7 +102,9 @@
     "Gárdonyi Géza"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Klasszikus",
+   "language": "hu"
   },
   {
    "id": "a-kis-herceg",
@@ -79,7 +113,9 @@
     "Antoine de Saint-Exupéry"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Klasszikus",
+   "language": "hu"
   },
   {
    "id": "1984",
@@ -88,7 +124,9 @@
     "George Orwell"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Klasszikus",
+   "language": "hu"
   },
   {
    "id": "a-gyuruk-ura",
@@ -97,7 +135,9 @@
     "J. R. R. Tolkien"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Fantasy",
+   "language": "hu"
   },
   {
    "id": "a-hobbit",
@@ -106,7 +146,9 @@
     "J. R. R. Tolkien"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Fantasy",
+   "language": "hu"
   },
   {
    "id": "abigel",
@@ -115,7 +157,9 @@
     "Szabó Magda"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Klasszikus",
+   "language": "hu"
   },
   {
    "id": "az-ajto",
@@ -124,7 +168,9 @@
     "Szabó Magda"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Szépirodalom",
+   "language": "hu"
   },
   {
    "id": "sapiens",
@@ -133,7 +179,9 @@
     "Yuval Noah Harari"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Történelem",
+   "language": "hu"
   },
   {
    "id": "a-mester-es-margarita",
@@ -142,7 +190,9 @@
     "Mihail Bulgakov"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Klasszikus",
+   "language": "hu"
   },
   {
    "id": "legy-jo-mindhalalig",
@@ -151,7 +201,931 @@
     "Móricz Zsigmond"
    ],
    "isbn13": null,
-   "coverImageUrl": null
+   "coverImageUrl": null,
+   "category": "Klasszikus",
+   "language": "hu"
+  },
+  {
+   "id": "time-travel-a-history",
+   "title": "Time Travel: A History",
+   "authors": [
+    "James Gleick"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/time-travel-a-history.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "the-little-book-of-exoplanets",
+   "title": "The Little Book of Exoplanets",
+   "authors": [
+    "Joshua N. Winn"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-little-book-of-exoplanets.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "what-s-that-smell-a-philosophy-of-the-olfactory",
+   "title": "What's That Smell? A Philosophy of the Olfactory",
+   "authors": [
+    "Simon Hajdini"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/what-s-that-smell-a-philosophy-of-the-olfactory.jpg",
+   "category": "Filozófia",
+   "language": "en"
+  },
+  {
+   "id": "the-evolution-of-modern-capitalism",
+   "title": "The Evolution of Modern Capitalism",
+   "authors": [
+    "John Atkinson Hobson"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-evolution-of-modern-capitalism.jpg",
+   "category": "Gazdaság",
+   "language": "en"
+  },
+  {
+   "id": "gamify",
+   "title": "Gamify",
+   "authors": [
+    "Brian Burke"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/gamify.jpg",
+   "category": "Üzlet",
+   "language": "en"
+  },
+  {
+   "id": "the-psychology-of-totalitarianism",
+   "title": "The Psychology of Totalitarianism",
+   "authors": [
+    "Mattias Desmet"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-psychology-of-totalitarianism.jpg",
+   "category": "Pszichológia",
+   "language": "en"
+  },
+  {
+   "id": "forensics",
+   "title": "Forensics",
+   "authors": [
+    "Val McDermid"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/forensics.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "andrew-carnegie",
+   "title": "Andrew Carnegie",
+   "authors": [
+    "David Nasaw"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/andrew-carnegie.jpg",
+   "category": "Életrajz",
+   "language": "en"
+  },
+  {
+   "id": "power-to-save-the-world",
+   "title": "Power to Save the World",
+   "authors": [
+    "Gwyneth Cravens"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/power-to-save-the-world.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "the-glass-hotel",
+   "title": "The Glass Hotel",
+   "authors": [
+    "Emily St. John Mandel"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-glass-hotel.jpg",
+   "category": "Szépirodalom",
+   "language": "en"
+  },
+  {
+   "id": "the-anthology-of-balaji",
+   "title": "The Anthology of Balaji",
+   "authors": [
+    "Eric Jorgenson"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-anthology-of-balaji.jpg",
+   "category": "Üzlet",
+   "language": "en"
+  },
+  {
+   "id": "international-relations-for-people-who-hate-politics",
+   "title": "International Relations for People Who Hate Politics",
+   "authors": [
+    "Albert Rutherford"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/international-relations-for-people-who-hate-politics.jpg",
+   "category": "Társadalom",
+   "language": "en"
+  },
+  {
+   "id": "the-ritual-effect",
+   "title": "The Ritual Effect",
+   "authors": [
+    "Michael Norton"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-ritual-effect.jpg",
+   "category": "Pszichológia",
+   "language": "en"
+  },
+  {
+   "id": "the-creative-spark",
+   "title": "The Creative Spark",
+   "authors": [
+    "Agustín Fuentes"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-creative-spark.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "how-not-to-be-wrong",
+   "title": "How Not to Be Wrong",
+   "authors": [
+    "Jordan Ellenberg"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/how-not-to-be-wrong.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "dictionary-of-fine-distinctions",
+   "title": "Dictionary of Fine Distinctions",
+   "authors": [
+    "Eli Burnstein"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/dictionary-of-fine-distinctions.jpg",
+   "category": "Nyelv",
+   "language": "en"
+  },
+  {
+   "id": "who-owns-this-sentence",
+   "title": "Who Owns This Sentence?",
+   "authors": [
+    "David Bellos",
+    "Alexandre Montagu"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/who-owns-this-sentence.jpg",
+   "category": "Társadalom",
+   "language": "en"
+  },
+  {
+   "id": "the-art-of-logic-in-an-illogical-world",
+   "title": "The Art of Logic in an Illogical World",
+   "authors": [
+    "Eugenia Cheng"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-art-of-logic-in-an-illogical-world.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "the-bathysphere-book",
+   "title": "The Bathysphere Book",
+   "authors": [
+    "Brad Fox"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-bathysphere-book.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "isaac-newton",
+   "title": "Isaac Newton",
+   "authors": [
+    "James Gleick"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/isaac-newton.jpg",
+   "category": "Életrajz",
+   "language": "en"
+  },
+  {
+   "id": "gold-prices-and-wages",
+   "title": "Gold, Prices and Wages",
+   "authors": [
+    "John Atkinson Hobson"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/gold-prices-and-wages.jpg",
+   "category": "Gazdaság",
+   "language": "en"
+  },
+  {
+   "id": "the-balanced-brain",
+   "title": "The Balanced Brain",
+   "authors": [
+    "Camilla Nord"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-balanced-brain.jpg",
+   "category": "Pszichológia",
+   "language": "en"
+  },
+  {
+   "id": "naked-statistics",
+   "title": "Naked Statistics",
+   "authors": [
+    "Charles Wheelan"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/naked-statistics.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "who-are-we-theories-of-human-nature",
+   "title": "Who Are We? Theories of Human Nature",
+   "authors": [
+    "Louis P. Pojman"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/who-are-we-theories-of-human-nature.jpg",
+   "category": "Filozófia",
+   "language": "en"
+  },
+  {
+   "id": "uncomfortable-conversations-with-a-black-man",
+   "title": "Uncomfortable Conversations with a Black Man",
+   "authors": [
+    "Emmanuel Acho"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/uncomfortable-conversations-with-a-black-man.jpg",
+   "category": "Társadalom",
+   "language": "en"
+  },
+  {
+   "id": "the-cigarette-a-political-history",
+   "title": "The Cigarette: A Political History",
+   "authors": [
+    "Sarah Milov"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-cigarette-a-political-history.jpg",
+   "category": "Történelem",
+   "language": "en"
+  },
+  {
+   "id": "nonduality",
+   "title": "Nonduality",
+   "authors": [
+    "David R. Loy"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/nonduality.jpg",
+   "category": "Filozófia",
+   "language": "en"
+  },
+  {
+   "id": "skin-in-the-game",
+   "title": "Skin in the Game",
+   "authors": [
+    "Nassim Nicholas Taleb"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/skin-in-the-game.jpg",
+   "category": "Gazdaság",
+   "language": "en"
+  },
+  {
+   "id": "eve",
+   "title": "Eve",
+   "authors": [
+    "Cat Bohannon"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/eve.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "blue-dreams",
+   "title": "Blue Dreams",
+   "authors": [
+    "Lauren Slater"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/blue-dreams.jpg",
+   "category": "Pszichológia",
+   "language": "en"
+  },
+  {
+   "id": "the-five-people-you-meet-in-heaven",
+   "title": "The Five People You Meet in Heaven",
+   "authors": [
+    "Mitch Albom"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-five-people-you-meet-in-heaven.jpg",
+   "category": "Szépirodalom",
+   "language": "en"
+  },
+  {
+   "id": "the-untethered-soul",
+   "title": "The Untethered Soul",
+   "authors": [
+    "Michael A. Singer"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-untethered-soul.jpg",
+   "category": "Önfejlesztés",
+   "language": "en"
+  },
+  {
+   "id": "epictetus-the-complete-works",
+   "title": "Epictetus: The Complete Works",
+   "authors": [
+    "Robin Waterfield"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/epictetus-the-complete-works.jpg",
+   "category": "Filozófia",
+   "language": "en"
+  },
+  {
+   "id": "black-holes",
+   "title": "Black Holes",
+   "authors": [
+    "Brian Cox",
+    "Jeff Forshaw"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/black-holes.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "the-fast",
+   "title": "The Fast",
+   "authors": [
+    "John Oakes"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-fast.jpg",
+   "category": "Társadalom",
+   "language": "en"
+  },
+  {
+   "id": "the-world-a-brief-introduction",
+   "title": "The World: A Brief Introduction",
+   "authors": [
+    "Richard Haass"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-world-a-brief-introduction.jpg",
+   "category": "Társadalom",
+   "language": "en"
+  },
+  {
+   "id": "principles-of-economics",
+   "title": "Principles of Economics",
+   "authors": [
+    "Saifedean Ammous"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/principles-of-economics.jpg",
+   "category": "Gazdaság",
+   "language": "en"
+  },
+  {
+   "id": "bernoulli-s-fallacy",
+   "title": "Bernoulli's Fallacy",
+   "authors": [
+    "Aubrey Clayton"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/bernoulli-s-fallacy.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "antifragile",
+   "title": "Antifragile",
+   "authors": [
+    "Nassim Nicholas Taleb"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/antifragile.jpg",
+   "category": "Gazdaság",
+   "language": "en"
+  },
+  {
+   "id": "scientia-a-short-history-of-knowledge",
+   "title": "Scientia: A Short History of Knowledge",
+   "authors": [
+    "Edward McClure"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/scientia-a-short-history-of-knowledge.jpg",
+   "category": "Történelem",
+   "language": "en"
+  },
+  {
+   "id": "how-not-to-study-a-disease",
+   "title": "How Not to Study a Disease",
+   "authors": [
+    "Karl Herrup"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/how-not-to-study-a-disease.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "the-art-of-being-alone",
+   "title": "The Art of Being Alone",
+   "authors": [
+    "Renuka Gavrani"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-art-of-being-alone.jpg",
+   "category": "Önfejlesztés",
+   "language": "en"
+  },
+  {
+   "id": "the-good-ancestor",
+   "title": "The Good Ancestor",
+   "authors": [
+    "Roman Krznaric"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-good-ancestor.jpg",
+   "category": "Filozófia",
+   "language": "en"
+  },
+  {
+   "id": "the-history-of-philosophy",
+   "title": "The History of Philosophy",
+   "authors": [
+    "A. C. Grayling"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-history-of-philosophy.jpg",
+   "category": "Filozófia",
+   "language": "en"
+  },
+  {
+   "id": "the-importance-of-being-educable",
+   "title": "The Importance of Being Educable",
+   "authors": [
+    "Leslie Valiant"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-importance-of-being-educable.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "the-year-of-magical-thinking",
+   "title": "The Year of Magical Thinking",
+   "authors": [
+    "Joan Didion"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-year-of-magical-thinking.jpg",
+   "category": "Szépirodalom",
+   "language": "en"
+  },
+  {
+   "id": "debt-the-first-5-000-years",
+   "title": "Debt: The First 5,000 Years",
+   "authors": [
+    "David Graeber"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/debt-the-first-5-000-years.jpg",
+   "category": "Gazdaság",
+   "language": "en"
+  },
+  {
+   "id": "opening-skinner-s-box",
+   "title": "Opening Skinner's Box",
+   "authors": [
+    "Lauren Slater"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/opening-skinner-s-box.jpg",
+   "category": "Pszichológia",
+   "language": "en"
+  },
+  {
+   "id": "the-hidden-spring",
+   "title": "The Hidden Spring",
+   "authors": [
+    "Mark Solms"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-hidden-spring.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "deals-the-economic-structure-of-business-transactions",
+   "title": "Deals: The Economic Structure of Business Transactions",
+   "authors": [
+    "Michael Klausner",
+    "Guhan Subramanian"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/deals-the-economic-structure-of-business-transactions.jpg",
+   "category": "Üzlet",
+   "language": "en"
+  },
+  {
+   "id": "blueprint-how-dna-makes-us-who-we-are",
+   "title": "Blueprint: How DNA Makes Us Who We Are",
+   "authors": [
+    "Robert Plomin"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/blueprint-how-dna-makes-us-who-we-are.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "the-precipice",
+   "title": "The Precipice",
+   "authors": [
+    "Toby Ord"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-precipice.jpg",
+   "category": "Filozófia",
+   "language": "en"
+  },
+  {
+   "id": "amazing-truths",
+   "title": "Amazing Truths",
+   "authors": [
+    "Michael Guillen"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/amazing-truths.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "incognito-the-secret-lives-of-the-brain",
+   "title": "Incognito: The Secret Lives of the Brain",
+   "authors": [
+    "David Eagleman"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/incognito-the-secret-lives-of-the-brain.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "beyond-thoughts",
+   "title": "Beyond Thoughts",
+   "authors": [
+    "Joseph Nguyen"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/beyond-thoughts.jpg",
+   "category": "Önfejlesztés",
+   "language": "en"
+  },
+  {
+   "id": "rise-of-the-machines",
+   "title": "Rise of the Machines",
+   "authors": [
+    "Thomas Rid"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/rise-of-the-machines.jpg",
+   "category": "Történelem",
+   "language": "en"
+  },
+  {
+   "id": "plurality",
+   "title": "Plurality",
+   "authors": [
+    "E. Glen Weyl",
+    "Audrey Tang"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/plurality.jpg",
+   "category": "Társadalom",
+   "language": "en"
+  },
+  {
+   "id": "shape",
+   "title": "Shape",
+   "authors": [
+    "Jordan Ellenberg"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/shape.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "worthy",
+   "title": "Worthy",
+   "authors": [
+    "Jamie Kern Lima"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/worthy.jpg",
+   "category": "Önfejlesztés",
+   "language": "en"
+  },
+  {
+   "id": "purpose",
+   "title": "Purpose",
+   "authors": [
+    "Samuel T. Wilkinson"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/purpose.jpg",
+   "category": "Pszichológia",
+   "language": "en"
+  },
+  {
+   "id": "why-we-fight",
+   "title": "Why We Fight",
+   "authors": [
+    "Christopher Blattman"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/why-we-fight.jpg",
+   "category": "Társadalom",
+   "language": "en"
+  },
+  {
+   "id": "metazoa",
+   "title": "Metazoa",
+   "authors": [
+    "Peter Godfrey-Smith"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/metazoa.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "the-bill-gates-problem",
+   "title": "The Bill Gates Problem",
+   "authors": [
+    "Tim Schwab"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-bill-gates-problem.jpg",
+   "category": "Társadalom",
+   "language": "en"
+  },
+  {
+   "id": "a-brief-history-of-thought",
+   "title": "A Brief History of Thought",
+   "authors": [
+    "Luc Ferry"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/a-brief-history-of-thought.jpg",
+   "category": "Filozófia",
+   "language": "en"
+  },
+  {
+   "id": "counter-intelligence",
+   "title": "Counter-Intelligence",
+   "authors": [
+    "Robert Hannigan"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/counter-intelligence.jpg",
+   "category": "Üzlet",
+   "language": "en"
+  },
+  {
+   "id": "quantum-mechanics-the-theoretical-minimum",
+   "title": "Quantum Mechanics: The Theoretical Minimum",
+   "authors": [
+    "Leonard Susskind",
+    "Art Friedman"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/quantum-mechanics-the-theoretical-minimum.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "the-elephant-in-the-brain",
+   "title": "The Elephant in the Brain",
+   "authors": [
+    "Kevin Simler",
+    "Robin Hanson"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-elephant-in-the-brain.jpg",
+   "category": "Pszichológia",
+   "language": "en"
+  },
+  {
+   "id": "subliminal",
+   "title": "Subliminal",
+   "authors": [
+    "Leonard Mlodinow"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/subliminal.jpg",
+   "category": "Pszichológia",
+   "language": "en"
+  },
+  {
+   "id": "general-relativity-the-theoretical-minimum",
+   "title": "General Relativity: The Theoretical Minimum",
+   "authors": [
+    "Leonard Susskind",
+    "André Cabannes"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/general-relativity-the-theoretical-minimum.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "maps-of-meaning",
+   "title": "Maps of Meaning",
+   "authors": [
+    "Jordan B. Peterson"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/maps-of-meaning.jpg",
+   "category": "Pszichológia",
+   "language": "en"
+  },
+  {
+   "id": "the-body-s-keepers",
+   "title": "The Body's Keepers",
+   "authors": [
+    "Paul L. Kimmel"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-body-s-keepers.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "proof-of-stake",
+   "title": "Proof of Stake",
+   "authors": [
+    "Vitalik Buterin"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/proof-of-stake.jpg",
+   "category": "Gazdaság",
+   "language": "en"
+  },
+  {
+   "id": "the-history-of-ideas",
+   "title": "The History of Ideas",
+   "authors": [
+    "David Runciman"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-history-of-ideas.jpg",
+   "category": "Társadalom",
+   "language": "en"
+  },
+  {
+   "id": "over-my-dead-body",
+   "title": "Over My Dead Body",
+   "authors": [
+    "Greg Melville"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/over-my-dead-body.jpg",
+   "category": "Történelem",
+   "language": "en"
+  },
+  {
+   "id": "index-a-history-of-the",
+   "title": "Index, A History of the",
+   "authors": [
+    "Dennis Duncan"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/index-a-history-of-the.jpg",
+   "category": "Történelem",
+   "language": "en"
+  },
+  {
+   "id": "extraordinary-insects",
+   "title": "Extraordinary Insects",
+   "authors": [
+    "Anne Sverdrup-Thygesen"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/extraordinary-insects.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "the-stranger-in-the-lifeboat",
+   "title": "The Stranger in the Lifeboat",
+   "authors": [
+    "Mitch Albom"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-stranger-in-the-lifeboat.jpg",
+   "category": "Szépirodalom",
+   "language": "en"
+  },
+  {
+   "id": "the-laws-of-human-nature",
+   "title": "The Laws of Human Nature",
+   "authors": [
+    "Robert Greene"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-laws-of-human-nature.jpg",
+   "category": "Pszichológia",
+   "language": "en"
+  },
+  {
+   "id": "moneyland",
+   "title": "Moneyland",
+   "authors": [
+    "Oliver Bullough"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/moneyland.jpg",
+   "category": "Gazdaság",
+   "language": "en"
+  },
+  {
+   "id": "the-serengeti-rules",
+   "title": "The Serengeti Rules",
+   "authors": [
+    "Sean B. Carroll"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-serengeti-rules.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "the-introvert-s-edge",
+   "title": "The Introvert's Edge",
+   "authors": [
+    "Matthew Pollard"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-introvert-s-edge.jpg",
+   "category": "Üzlet",
+   "language": "en"
+  },
+  {
+   "id": "ten-drugs",
+   "title": "Ten Drugs",
+   "authors": [
+    "Thomas Hager"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/ten-drugs.jpg",
+   "category": "Tudomány",
+   "language": "en"
+  },
+  {
+   "id": "the-blind-spot",
+   "title": "The Blind Spot",
+   "authors": [
+    "Adam Frank",
+    "Marcelo Gleiser",
+    "Evan Thompson"
+   ],
+   "isbn13": null,
+   "coverImageUrl": "/covers/the-blind-spot.jpg",
+   "category": "Tudomány",
+   "language": "en"
   }
  ],
  "offers": [
@@ -181,7 +1155,8 @@
    "merchantId": "antikvarium-hu",
    "priceHuf": 2200,
    "inStock": true,
-   "url": "https://www.antikvarium.hu"
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
   },
   {
    "bookId": "ehezok-viadala",
@@ -216,7 +1191,8 @@
    "merchantId": "antikvarium-hu",
    "priceHuf": 900,
    "inStock": true,
-   "url": "https://www.antikvarium.hu"
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
   },
   {
    "bookId": "egri-csillagok",
@@ -237,7 +1213,8 @@
    "merchantId": "antikvarium-hu",
    "priceHuf": 1200,
    "inStock": true,
-   "url": "https://www.antikvarium.hu"
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
   },
   {
    "bookId": "a-kis-herceg",
@@ -272,7 +1249,8 @@
    "merchantId": "antikvarium-hu",
    "priceHuf": 1800,
    "inStock": true,
-   "url": "https://www.antikvarium.hu"
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
   },
   {
    "bookId": "a-gyuruk-ura",
@@ -307,7 +1285,8 @@
    "merchantId": "antikvarium-hu",
    "priceHuf": 1600,
    "inStock": true,
-   "url": "https://www.antikvarium.hu"
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
   },
   {
    "bookId": "abigel",
@@ -328,7 +1307,8 @@
    "merchantId": "antikvarium-hu",
    "priceHuf": 1100,
    "inStock": true,
-   "url": "https://www.antikvarium.hu"
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
   },
   {
    "bookId": "az-ajto",
@@ -342,7 +1322,8 @@
    "merchantId": "antikvarium-hu",
    "priceHuf": 1400,
    "inStock": true,
-   "url": "https://www.antikvarium.hu"
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
   },
   {
    "bookId": "sapiens",
@@ -370,7 +1351,8 @@
    "merchantId": "antikvarium-hu",
    "priceHuf": 1700,
    "inStock": true,
-   "url": "https://www.antikvarium.hu"
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
   },
   {
    "bookId": "legy-jo-mindhalalig",
@@ -391,7 +1373,2378 @@
    "merchantId": "antikvarium-hu",
    "priceHuf": 800,
    "inStock": true,
-   "url": "https://www.antikvarium.hu"
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "time-travel-a-history",
+   "merchantId": "bookline",
+   "priceHuf": 5020,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "time-travel-a-history",
+   "merchantId": "lira",
+   "priceHuf": 5610,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "time-travel-a-history",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 2460,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "the-little-book-of-exoplanets",
+   "merchantId": "lira",
+   "priceHuf": 4290,
+   "inStock": false,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-little-book-of-exoplanets",
+   "merchantId": "book24",
+   "priceHuf": 3970,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "what-s-that-smell-a-philosophy-of-the-olfactory",
+   "merchantId": "book24",
+   "priceHuf": 6520,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "what-s-that-smell-a-philosophy-of-the-olfactory",
+   "merchantId": "bookline",
+   "priceHuf": 7530,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "what-s-that-smell-a-philosophy-of-the-olfactory",
+   "merchantId": "libri",
+   "priceHuf": 6120,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "what-s-that-smell-a-philosophy-of-the-olfactory",
+   "merchantId": "alexandra",
+   "priceHuf": 7350,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "what-s-that-smell-a-philosophy-of-the-olfactory",
+   "merchantId": "lira",
+   "priceHuf": 7280,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-evolution-of-modern-capitalism",
+   "merchantId": "book24",
+   "priceHuf": 9470,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-evolution-of-modern-capitalism",
+   "merchantId": "bookline",
+   "priceHuf": 9540,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "gamify",
+   "merchantId": "bookline",
+   "priceHuf": 4870,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "gamify",
+   "merchantId": "libri",
+   "priceHuf": 4430,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "gamify",
+   "merchantId": "alexandra",
+   "priceHuf": 4120,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-psychology-of-totalitarianism",
+   "merchantId": "book24",
+   "priceHuf": 4840,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-psychology-of-totalitarianism",
+   "merchantId": "lira",
+   "priceHuf": 5380,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-psychology-of-totalitarianism",
+   "merchantId": "libri",
+   "priceHuf": 4550,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "forensics",
+   "merchantId": "libri",
+   "priceHuf": 4420,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "forensics",
+   "merchantId": "bookline",
+   "priceHuf": 5180,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "forensics",
+   "merchantId": "lira",
+   "priceHuf": 4470,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "andrew-carnegie",
+   "merchantId": "bookline",
+   "priceHuf": 10360,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "andrew-carnegie",
+   "merchantId": "lira",
+   "priceHuf": 10360,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "andrew-carnegie",
+   "merchantId": "libri",
+   "priceHuf": 9980,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "power-to-save-the-world",
+   "merchantId": "libri",
+   "priceHuf": 6080,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "power-to-save-the-world",
+   "merchantId": "book24",
+   "priceHuf": 5080,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "power-to-save-the-world",
+   "merchantId": "alexandra",
+   "priceHuf": 6360,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "power-to-save-the-world",
+   "merchantId": "bookline",
+   "priceHuf": 6320,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "power-to-save-the-world",
+   "merchantId": "lira",
+   "priceHuf": 5010,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-glass-hotel",
+   "merchantId": "bookline",
+   "priceHuf": 9890,
+   "inStock": false,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-glass-hotel",
+   "merchantId": "libri",
+   "priceHuf": 11360,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-glass-hotel",
+   "merchantId": "lira",
+   "priceHuf": 12000,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-glass-hotel",
+   "merchantId": "book24",
+   "priceHuf": 10800,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-anthology-of-balaji",
+   "merchantId": "lira",
+   "priceHuf": 10480,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-anthology-of-balaji",
+   "merchantId": "bookline",
+   "priceHuf": 10460,
+   "inStock": false,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-anthology-of-balaji",
+   "merchantId": "libri",
+   "priceHuf": 9940,
+   "inStock": false,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "international-relations-for-people-who-hate-politics",
+   "merchantId": "libri",
+   "priceHuf": 8730,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "international-relations-for-people-who-hate-politics",
+   "merchantId": "lira",
+   "priceHuf": 7850,
+   "inStock": false,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "international-relations-for-people-who-hate-politics",
+   "merchantId": "bookline",
+   "priceHuf": 8370,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "international-relations-for-people-who-hate-politics",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 3700,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "the-ritual-effect",
+   "merchantId": "bookline",
+   "priceHuf": 12110,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-ritual-effect",
+   "merchantId": "alexandra",
+   "priceHuf": 11480,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-ritual-effect",
+   "merchantId": "libri",
+   "priceHuf": 10710,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-creative-spark",
+   "merchantId": "libri",
+   "priceHuf": 9360,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-creative-spark",
+   "merchantId": "lira",
+   "priceHuf": 10800,
+   "inStock": false,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-creative-spark",
+   "merchantId": "book24",
+   "priceHuf": 11110,
+   "inStock": false,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-creative-spark",
+   "merchantId": "bookline",
+   "priceHuf": 9480,
+   "inStock": false,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-creative-spark",
+   "merchantId": "alexandra",
+   "priceHuf": 10150,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-creative-spark",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 4990,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "how-not-to-be-wrong",
+   "merchantId": "book24",
+   "priceHuf": 11620,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "how-not-to-be-wrong",
+   "merchantId": "alexandra",
+   "priceHuf": 10070,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "how-not-to-be-wrong",
+   "merchantId": "libri",
+   "priceHuf": 10700,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "dictionary-of-fine-distinctions",
+   "merchantId": "libri",
+   "priceHuf": 4830,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "dictionary-of-fine-distinctions",
+   "merchantId": "alexandra",
+   "priceHuf": 4150,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "who-owns-this-sentence",
+   "merchantId": "lira",
+   "priceHuf": 5600,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "who-owns-this-sentence",
+   "merchantId": "bookline",
+   "priceHuf": 5750,
+   "inStock": false,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "who-owns-this-sentence",
+   "merchantId": "book24",
+   "priceHuf": 6360,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "who-owns-this-sentence",
+   "merchantId": "libri",
+   "priceHuf": 6320,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "who-owns-this-sentence",
+   "merchantId": "alexandra",
+   "priceHuf": 6160,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-art-of-logic-in-an-illogical-world",
+   "merchantId": "libri",
+   "priceHuf": 6300,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-art-of-logic-in-an-illogical-world",
+   "merchantId": "lira",
+   "priceHuf": 6610,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-art-of-logic-in-an-illogical-world",
+   "merchantId": "alexandra",
+   "priceHuf": 7410,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-art-of-logic-in-an-illogical-world",
+   "merchantId": "book24",
+   "priceHuf": 6770,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-art-of-logic-in-an-illogical-world",
+   "merchantId": "bookline",
+   "priceHuf": 6130,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-bathysphere-book",
+   "merchantId": "bookline",
+   "priceHuf": 10150,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-bathysphere-book",
+   "merchantId": "libri",
+   "priceHuf": 12530,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-bathysphere-book",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 5430,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "isaac-newton",
+   "merchantId": "book24",
+   "priceHuf": 6540,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "isaac-newton",
+   "merchantId": "libri",
+   "priceHuf": 5710,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "isaac-newton",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 3140,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "gold-prices-and-wages",
+   "merchantId": "alexandra",
+   "priceHuf": 13120,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "gold-prices-and-wages",
+   "merchantId": "bookline",
+   "priceHuf": 12500,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-balanced-brain",
+   "merchantId": "bookline",
+   "priceHuf": 6980,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-balanced-brain",
+   "merchantId": "libri",
+   "priceHuf": 7340,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-balanced-brain",
+   "merchantId": "alexandra",
+   "priceHuf": 8490,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-balanced-brain",
+   "merchantId": "lira",
+   "priceHuf": 7540,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-balanced-brain",
+   "merchantId": "book24",
+   "priceHuf": 8400,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "naked-statistics",
+   "merchantId": "book24",
+   "priceHuf": 11790,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "naked-statistics",
+   "merchantId": "bookline",
+   "priceHuf": 11650,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "who-are-we-theories-of-human-nature",
+   "merchantId": "bookline",
+   "priceHuf": 10220,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "who-are-we-theories-of-human-nature",
+   "merchantId": "book24",
+   "priceHuf": 11470,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "who-are-we-theories-of-human-nature",
+   "merchantId": "alexandra",
+   "priceHuf": 10990,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "uncomfortable-conversations-with-a-black-man",
+   "merchantId": "alexandra",
+   "priceHuf": 4080,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "uncomfortable-conversations-with-a-black-man",
+   "merchantId": "bookline",
+   "priceHuf": 4170,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "uncomfortable-conversations-with-a-black-man",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 2110,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "the-cigarette-a-political-history",
+   "merchantId": "libri",
+   "priceHuf": 10380,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-cigarette-a-political-history",
+   "merchantId": "book24",
+   "priceHuf": 8590,
+   "inStock": false,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "nonduality",
+   "merchantId": "alexandra",
+   "priceHuf": 10470,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "nonduality",
+   "merchantId": "lira",
+   "priceHuf": 11760,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "nonduality",
+   "merchantId": "libri",
+   "priceHuf": 12030,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "nonduality",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 4130,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "skin-in-the-game",
+   "merchantId": "book24",
+   "priceHuf": 12100,
+   "inStock": false,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "skin-in-the-game",
+   "merchantId": "lira",
+   "priceHuf": 11710,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "skin-in-the-game",
+   "merchantId": "libri",
+   "priceHuf": 12230,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "skin-in-the-game",
+   "merchantId": "bookline",
+   "priceHuf": 12050,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "skin-in-the-game",
+   "merchantId": "alexandra",
+   "priceHuf": 10460,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "skin-in-the-game",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 6300,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "eve",
+   "merchantId": "lira",
+   "priceHuf": 9510,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "eve",
+   "merchantId": "alexandra",
+   "priceHuf": 9330,
+   "inStock": false,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "eve",
+   "merchantId": "book24",
+   "priceHuf": 9240,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "blue-dreams",
+   "merchantId": "book24",
+   "priceHuf": 8270,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "blue-dreams",
+   "merchantId": "alexandra",
+   "priceHuf": 8330,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "blue-dreams",
+   "merchantId": "bookline",
+   "priceHuf": 8310,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "blue-dreams",
+   "merchantId": "lira",
+   "priceHuf": 6780,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-five-people-you-meet-in-heaven",
+   "merchantId": "book24",
+   "priceHuf": 7110,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-five-people-you-meet-in-heaven",
+   "merchantId": "libri",
+   "priceHuf": 8020,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-five-people-you-meet-in-heaven",
+   "merchantId": "lira",
+   "priceHuf": 8340,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-five-people-you-meet-in-heaven",
+   "merchantId": "alexandra",
+   "priceHuf": 8430,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-five-people-you-meet-in-heaven",
+   "merchantId": "bookline",
+   "priceHuf": 7850,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-untethered-soul",
+   "merchantId": "libri",
+   "priceHuf": 12360,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-untethered-soul",
+   "merchantId": "bookline",
+   "priceHuf": 12440,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-untethered-soul",
+   "merchantId": "alexandra",
+   "priceHuf": 11000,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-untethered-soul",
+   "merchantId": "lira",
+   "priceHuf": 11540,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-untethered-soul",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 5850,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "epictetus-the-complete-works",
+   "merchantId": "bookline",
+   "priceHuf": 8450,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "epictetus-the-complete-works",
+   "merchantId": "book24",
+   "priceHuf": 9310,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "black-holes",
+   "merchantId": "lira",
+   "priceHuf": 7190,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "black-holes",
+   "merchantId": "libri",
+   "priceHuf": 6960,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "black-holes",
+   "merchantId": "book24",
+   "priceHuf": 6200,
+   "inStock": false,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "black-holes",
+   "merchantId": "bookline",
+   "priceHuf": 6270,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "black-holes",
+   "merchantId": "alexandra",
+   "priceHuf": 7240,
+   "inStock": false,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-fast",
+   "merchantId": "alexandra",
+   "priceHuf": 10590,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-fast",
+   "merchantId": "book24",
+   "priceHuf": 9940,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-fast",
+   "merchantId": "lira",
+   "priceHuf": 12010,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-world-a-brief-introduction",
+   "merchantId": "libri",
+   "priceHuf": 6630,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-world-a-brief-introduction",
+   "merchantId": "lira",
+   "priceHuf": 6900,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-world-a-brief-introduction",
+   "merchantId": "book24",
+   "priceHuf": 6850,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-world-a-brief-introduction",
+   "merchantId": "alexandra",
+   "priceHuf": 6350,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-world-a-brief-introduction",
+   "merchantId": "bookline",
+   "priceHuf": 6190,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "principles-of-economics",
+   "merchantId": "alexandra",
+   "priceHuf": 6160,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "principles-of-economics",
+   "merchantId": "bookline",
+   "priceHuf": 5370,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "principles-of-economics",
+   "merchantId": "libri",
+   "priceHuf": 5650,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "principles-of-economics",
+   "merchantId": "lira",
+   "priceHuf": 6040,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "principles-of-economics",
+   "merchantId": "book24",
+   "priceHuf": 5590,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "bernoulli-s-fallacy",
+   "merchantId": "alexandra",
+   "priceHuf": 4280,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "bernoulli-s-fallacy",
+   "merchantId": "bookline",
+   "priceHuf": 4650,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "bernoulli-s-fallacy",
+   "merchantId": "book24",
+   "priceHuf": 5290,
+   "inStock": false,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "bernoulli-s-fallacy",
+   "merchantId": "lira",
+   "priceHuf": 5220,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "bernoulli-s-fallacy",
+   "merchantId": "libri",
+   "priceHuf": 4750,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "bernoulli-s-fallacy",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 2140,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "antifragile",
+   "merchantId": "alexandra",
+   "priceHuf": 9140,
+   "inStock": false,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "antifragile",
+   "merchantId": "lira",
+   "priceHuf": 8910,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "antifragile",
+   "merchantId": "book24",
+   "priceHuf": 9070,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "scientia-a-short-history-of-knowledge",
+   "merchantId": "alexandra",
+   "priceHuf": 5020,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "scientia-a-short-history-of-knowledge",
+   "merchantId": "libri",
+   "priceHuf": 6070,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "scientia-a-short-history-of-knowledge",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 2410,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "how-not-to-study-a-disease",
+   "merchantId": "bookline",
+   "priceHuf": 9200,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "how-not-to-study-a-disease",
+   "merchantId": "alexandra",
+   "priceHuf": 8650,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "how-not-to-study-a-disease",
+   "merchantId": "lira",
+   "priceHuf": 10950,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "how-not-to-study-a-disease",
+   "merchantId": "book24",
+   "priceHuf": 10130,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-art-of-being-alone",
+   "merchantId": "lira",
+   "priceHuf": 3920,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-art-of-being-alone",
+   "merchantId": "libri",
+   "priceHuf": 4450,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-art-of-being-alone",
+   "merchantId": "bookline",
+   "priceHuf": 3990,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-good-ancestor",
+   "merchantId": "lira",
+   "priceHuf": 5510,
+   "inStock": false,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-good-ancestor",
+   "merchantId": "bookline",
+   "priceHuf": 5810,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-history-of-philosophy",
+   "merchantId": "libri",
+   "priceHuf": 9410,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-history-of-philosophy",
+   "merchantId": "lira",
+   "priceHuf": 9380,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-history-of-philosophy",
+   "merchantId": "book24",
+   "priceHuf": 9620,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-history-of-philosophy",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 4340,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "the-importance-of-being-educable",
+   "merchantId": "book24",
+   "priceHuf": 7660,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-importance-of-being-educable",
+   "merchantId": "bookline",
+   "priceHuf": 8660,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-year-of-magical-thinking",
+   "merchantId": "alexandra",
+   "priceHuf": 9830,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-year-of-magical-thinking",
+   "merchantId": "lira",
+   "priceHuf": 10050,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-year-of-magical-thinking",
+   "merchantId": "bookline",
+   "priceHuf": 10430,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "debt-the-first-5-000-years",
+   "merchantId": "bookline",
+   "priceHuf": 12530,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "debt-the-first-5-000-years",
+   "merchantId": "lira",
+   "priceHuf": 11380,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "debt-the-first-5-000-years",
+   "merchantId": "libri",
+   "priceHuf": 11150,
+   "inStock": false,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "debt-the-first-5-000-years",
+   "merchantId": "alexandra",
+   "priceHuf": 12450,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "debt-the-first-5-000-years",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 6310,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "opening-skinner-s-box",
+   "merchantId": "book24",
+   "priceHuf": 8310,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "opening-skinner-s-box",
+   "merchantId": "bookline",
+   "priceHuf": 7770,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "opening-skinner-s-box",
+   "merchantId": "alexandra",
+   "priceHuf": 8390,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "opening-skinner-s-box",
+   "merchantId": "libri",
+   "priceHuf": 8230,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-hidden-spring",
+   "merchantId": "bookline",
+   "priceHuf": 4080,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-hidden-spring",
+   "merchantId": "lira",
+   "priceHuf": 4340,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "deals-the-economic-structure-of-business-transactions",
+   "merchantId": "book24",
+   "priceHuf": 7990,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "deals-the-economic-structure-of-business-transactions",
+   "merchantId": "bookline",
+   "priceHuf": 8830,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "deals-the-economic-structure-of-business-transactions",
+   "merchantId": "lira",
+   "priceHuf": 8870,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "deals-the-economic-structure-of-business-transactions",
+   "merchantId": "alexandra",
+   "priceHuf": 8760,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "deals-the-economic-structure-of-business-transactions",
+   "merchantId": "libri",
+   "priceHuf": 8860,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "blueprint-how-dna-makes-us-who-we-are",
+   "merchantId": "libri",
+   "priceHuf": 10320,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "blueprint-how-dna-makes-us-who-we-are",
+   "merchantId": "lira",
+   "priceHuf": 11210,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "blueprint-how-dna-makes-us-who-we-are",
+   "merchantId": "alexandra",
+   "priceHuf": 9510,
+   "inStock": false,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "blueprint-how-dna-makes-us-who-we-are",
+   "merchantId": "book24",
+   "priceHuf": 10150,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-precipice",
+   "merchantId": "libri",
+   "priceHuf": 10110,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-precipice",
+   "merchantId": "bookline",
+   "priceHuf": 9410,
+   "inStock": false,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "amazing-truths",
+   "merchantId": "libri",
+   "priceHuf": 10060,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "amazing-truths",
+   "merchantId": "alexandra",
+   "priceHuf": 10530,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "incognito-the-secret-lives-of-the-brain",
+   "merchantId": "lira",
+   "priceHuf": 7890,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "incognito-the-secret-lives-of-the-brain",
+   "merchantId": "libri",
+   "priceHuf": 7960,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "beyond-thoughts",
+   "merchantId": "alexandra",
+   "priceHuf": 8920,
+   "inStock": false,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "beyond-thoughts",
+   "merchantId": "bookline",
+   "priceHuf": 9750,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "beyond-thoughts",
+   "merchantId": "book24",
+   "priceHuf": 9330,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "beyond-thoughts",
+   "merchantId": "lira",
+   "priceHuf": 8280,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "beyond-thoughts",
+   "merchantId": "libri",
+   "priceHuf": 8230,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "beyond-thoughts",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 3970,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "rise-of-the-machines",
+   "merchantId": "bookline",
+   "priceHuf": 12140,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "rise-of-the-machines",
+   "merchantId": "libri",
+   "priceHuf": 12100,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "rise-of-the-machines",
+   "merchantId": "alexandra",
+   "priceHuf": 12380,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "rise-of-the-machines",
+   "merchantId": "lira",
+   "priceHuf": 12030,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "rise-of-the-machines",
+   "merchantId": "book24",
+   "priceHuf": 11370,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "plurality",
+   "merchantId": "libri",
+   "priceHuf": 7900,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "plurality",
+   "merchantId": "book24",
+   "priceHuf": 7960,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "plurality",
+   "merchantId": "alexandra",
+   "priceHuf": 7270,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "plurality",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 3330,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "shape",
+   "merchantId": "alexandra",
+   "priceHuf": 7800,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "shape",
+   "merchantId": "libri",
+   "priceHuf": 6540,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "shape",
+   "merchantId": "bookline",
+   "priceHuf": 7690,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "shape",
+   "merchantId": "book24",
+   "priceHuf": 7530,
+   "inStock": false,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "shape",
+   "merchantId": "lira",
+   "priceHuf": 7850,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "worthy",
+   "merchantId": "book24",
+   "priceHuf": 6380,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "worthy",
+   "merchantId": "alexandra",
+   "priceHuf": 5570,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "worthy",
+   "merchantId": "lira",
+   "priceHuf": 5930,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "worthy",
+   "merchantId": "libri",
+   "priceHuf": 6710,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "worthy",
+   "merchantId": "bookline",
+   "priceHuf": 6470,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "purpose",
+   "merchantId": "alexandra",
+   "priceHuf": 10490,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "purpose",
+   "merchantId": "libri",
+   "priceHuf": 12220,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "why-we-fight",
+   "merchantId": "alexandra",
+   "priceHuf": 4100,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "why-we-fight",
+   "merchantId": "libri",
+   "priceHuf": 3700,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "why-we-fight",
+   "merchantId": "book24",
+   "priceHuf": 4390,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "why-we-fight",
+   "merchantId": "lira",
+   "priceHuf": 4170,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "why-we-fight",
+   "merchantId": "bookline",
+   "priceHuf": 4430,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "why-we-fight",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 1550,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "metazoa",
+   "merchantId": "book24",
+   "priceHuf": 9910,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "metazoa",
+   "merchantId": "alexandra",
+   "priceHuf": 12070,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "metazoa",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 6130,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "the-bill-gates-problem",
+   "merchantId": "book24",
+   "priceHuf": 11470,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-bill-gates-problem",
+   "merchantId": "bookline",
+   "priceHuf": 10410,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-bill-gates-problem",
+   "merchantId": "lira",
+   "priceHuf": 11320,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-bill-gates-problem",
+   "merchantId": "alexandra",
+   "priceHuf": 11220,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-bill-gates-problem",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 5630,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "a-brief-history-of-thought",
+   "merchantId": "book24",
+   "priceHuf": 9780,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "a-brief-history-of-thought",
+   "merchantId": "bookline",
+   "priceHuf": 9460,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "a-brief-history-of-thought",
+   "merchantId": "libri",
+   "priceHuf": 10090,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "a-brief-history-of-thought",
+   "merchantId": "lira",
+   "priceHuf": 9250,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "counter-intelligence",
+   "merchantId": "bookline",
+   "priceHuf": 8220,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "counter-intelligence",
+   "merchantId": "lira",
+   "priceHuf": 7820,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "counter-intelligence",
+   "merchantId": "book24",
+   "priceHuf": 9210,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "counter-intelligence",
+   "merchantId": "libri",
+   "priceHuf": 8540,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "counter-intelligence",
+   "merchantId": "alexandra",
+   "priceHuf": 9460,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "quantum-mechanics-the-theoretical-minimum",
+   "merchantId": "book24",
+   "priceHuf": 4770,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "quantum-mechanics-the-theoretical-minimum",
+   "merchantId": "bookline",
+   "priceHuf": 4410,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "quantum-mechanics-the-theoretical-minimum",
+   "merchantId": "libri",
+   "priceHuf": 4610,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-elephant-in-the-brain",
+   "merchantId": "alexandra",
+   "priceHuf": 5650,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-elephant-in-the-brain",
+   "merchantId": "bookline",
+   "priceHuf": 6090,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "subliminal",
+   "merchantId": "bookline",
+   "priceHuf": 10090,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "subliminal",
+   "merchantId": "alexandra",
+   "priceHuf": 10230,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "subliminal",
+   "merchantId": "book24",
+   "priceHuf": 9720,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "subliminal",
+   "merchantId": "libri",
+   "priceHuf": 11450,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "subliminal",
+   "merchantId": "lira",
+   "priceHuf": 9750,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "subliminal",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 3850,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "general-relativity-the-theoretical-minimum",
+   "merchantId": "bookline",
+   "priceHuf": 7840,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "general-relativity-the-theoretical-minimum",
+   "merchantId": "book24",
+   "priceHuf": 8140,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "maps-of-meaning",
+   "merchantId": "libri",
+   "priceHuf": 6350,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "maps-of-meaning",
+   "merchantId": "alexandra",
+   "priceHuf": 6200,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "maps-of-meaning",
+   "merchantId": "bookline",
+   "priceHuf": 6280,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-body-s-keepers",
+   "merchantId": "book24",
+   "priceHuf": 10940,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-body-s-keepers",
+   "merchantId": "lira",
+   "priceHuf": 9400,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-body-s-keepers",
+   "merchantId": "libri",
+   "priceHuf": 10330,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-body-s-keepers",
+   "merchantId": "alexandra",
+   "priceHuf": 9410,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "proof-of-stake",
+   "merchantId": "alexandra",
+   "priceHuf": 5020,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "proof-of-stake",
+   "merchantId": "bookline",
+   "priceHuf": 4670,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "proof-of-stake",
+   "merchantId": "book24",
+   "priceHuf": 5150,
+   "inStock": false,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-history-of-ideas",
+   "merchantId": "bookline",
+   "priceHuf": 4730,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-history-of-ideas",
+   "merchantId": "lira",
+   "priceHuf": 4780,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-history-of-ideas",
+   "merchantId": "book24",
+   "priceHuf": 4760,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-history-of-ideas",
+   "merchantId": "alexandra",
+   "priceHuf": 4720,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-history-of-ideas",
+   "merchantId": "libri",
+   "priceHuf": 4740,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "over-my-dead-body",
+   "merchantId": "lira",
+   "priceHuf": 12060,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "over-my-dead-body",
+   "merchantId": "libri",
+   "priceHuf": 10370,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "over-my-dead-body",
+   "merchantId": "book24",
+   "priceHuf": 12670,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "over-my-dead-body",
+   "merchantId": "bookline",
+   "priceHuf": 12510,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "over-my-dead-body",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 6330,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "index-a-history-of-the",
+   "merchantId": "bookline",
+   "priceHuf": 9210,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "index-a-history-of-the",
+   "merchantId": "libri",
+   "priceHuf": 10950,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "index-a-history-of-the",
+   "merchantId": "lira",
+   "priceHuf": 11240,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "index-a-history-of-the",
+   "merchantId": "alexandra",
+   "priceHuf": 10820,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "extraordinary-insects",
+   "merchantId": "book24",
+   "priceHuf": 4250,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "extraordinary-insects",
+   "merchantId": "libri",
+   "priceHuf": 4160,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "extraordinary-insects",
+   "merchantId": "lira",
+   "priceHuf": 4510,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "extraordinary-insects",
+   "merchantId": "bookline",
+   "priceHuf": 3820,
+   "inStock": false,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-stranger-in-the-lifeboat",
+   "merchantId": "book24",
+   "priceHuf": 11440,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-stranger-in-the-lifeboat",
+   "merchantId": "lira",
+   "priceHuf": 11620,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-stranger-in-the-lifeboat",
+   "merchantId": "bookline",
+   "priceHuf": 10060,
+   "inStock": false,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-stranger-in-the-lifeboat",
+   "merchantId": "libri",
+   "priceHuf": 9850,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-stranger-in-the-lifeboat",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 4530,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "the-laws-of-human-nature",
+   "merchantId": "alexandra",
+   "priceHuf": 11220,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-laws-of-human-nature",
+   "merchantId": "book24",
+   "priceHuf": 11930,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-laws-of-human-nature",
+   "merchantId": "lira",
+   "priceHuf": 11410,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "moneyland",
+   "merchantId": "book24",
+   "priceHuf": 4830,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "moneyland",
+   "merchantId": "alexandra",
+   "priceHuf": 4850,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "moneyland",
+   "merchantId": "lira",
+   "priceHuf": 5780,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "moneyland",
+   "merchantId": "libri",
+   "priceHuf": 5680,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "moneyland",
+   "merchantId": "bookline",
+   "priceHuf": 4630,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "the-serengeti-rules",
+   "merchantId": "lira",
+   "priceHuf": 8720,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-serengeti-rules",
+   "merchantId": "libri",
+   "priceHuf": 10930,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-serengeti-rules",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 5460,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "the-introvert-s-edge",
+   "merchantId": "book24",
+   "priceHuf": 10530,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "the-introvert-s-edge",
+   "merchantId": "lira",
+   "priceHuf": 12040,
+   "inStock": false,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "the-introvert-s-edge",
+   "merchantId": "libri",
+   "priceHuf": 11930,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-introvert-s-edge",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 4540,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "ten-drugs",
+   "merchantId": "libri",
+   "priceHuf": 5460,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "ten-drugs",
+   "merchantId": "lira",
+   "priceHuf": 5790,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "ten-drugs",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 2250,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "the-blind-spot",
+   "merchantId": "libri",
+   "priceHuf": 9160,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "the-blind-spot",
+   "merchantId": "alexandra",
+   "priceHuf": 9490,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "the-blind-spot",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 4680,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu",
+   "condition": "used_good"
+  },
+  {
+   "bookId": "harry-potter-1",
+   "merchantId": "book24",
+   "priceHuf": 4080,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "harry-potter-1",
+   "merchantId": "alexandra",
+   "priceHuf": 3610,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "harry-potter-1",
+   "merchantId": "bookline",
+   "priceHuf": 4350,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "dune",
+   "merchantId": "alexandra",
+   "priceHuf": 4700,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "dune",
+   "merchantId": "bookline",
+   "priceHuf": 5070,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "ehezok-viadala",
+   "merchantId": "bookline",
+   "priceHuf": 5360,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "a-pal-utcai-fiuk",
+   "merchantId": "bookline",
+   "priceHuf": 2320,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "egri-csillagok",
+   "merchantId": "book24",
+   "priceHuf": 3660,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "egri-csillagok",
+   "merchantId": "alexandra",
+   "priceHuf": 3360,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "egri-csillagok",
+   "merchantId": "bookline",
+   "priceHuf": 3310,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "a-kis-herceg",
+   "merchantId": "alexandra",
+   "priceHuf": 3120,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "a-kis-herceg",
+   "merchantId": "bookline",
+   "priceHuf": 3000,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "a-kis-herceg",
+   "merchantId": "book24",
+   "priceHuf": 3070,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "1984",
+   "merchantId": "bookline",
+   "priceHuf": 4490,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "1984",
+   "merchantId": "alexandra",
+   "priceHuf": 4110,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "1984",
+   "merchantId": "book24",
+   "priceHuf": 4440,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "a-gyuruk-ura",
+   "merchantId": "alexandra",
+   "priceHuf": 9600,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "a-gyuruk-ura",
+   "merchantId": "bookline",
+   "priceHuf": 9600,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "a-hobbit",
+   "merchantId": "alexandra",
+   "priceHuf": 4220,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "a-hobbit",
+   "merchantId": "bookline",
+   "priceHuf": 4050,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "abigel",
+   "merchantId": "bookline",
+   "priceHuf": 3180,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "az-ajto",
+   "merchantId": "book24",
+   "priceHuf": 4040,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "sapiens",
+   "merchantId": "book24",
+   "priceHuf": 5460,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "a-mester-es-margarita",
+   "merchantId": "book24",
+   "priceHuf": 4420,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "a-mester-es-margarita",
+   "merchantId": "alexandra",
+   "priceHuf": 4820,
+   "inStock": true,
+   "url": "https://www.alexandra.hu"
+  },
+  {
+   "bookId": "a-mester-es-margarita",
+   "merchantId": "bookline",
+   "priceHuf": 4870,
+   "inStock": true,
+   "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "legy-jo-mindhalalig",
+   "merchantId": "book24",
+   "priceHuf": 3070,
+   "inStock": true,
+   "url": "https://www.book24.hu"
+  },
+  {
+   "bookId": "legy-jo-mindhalalig",
+   "merchantId": "bookline",
+   "priceHuf": 2870,
+   "inStock": true,
+   "url": "https://bookline.hu"
   }
  ]
 }
