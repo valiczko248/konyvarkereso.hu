@@ -1,0 +1,23 @@
+{
+  "name": "konyv-arosszehasonlito-backend",
+  "version": "1.0.0",
+  "description": "Könyv-árösszehasonlító backend API — Express, Node.js. Fut helyben, Vercelen (serverless) és cPanelen (Setup Node.js App) is, ugyanabból a kódból.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node scripts/test-api.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "javascript-lp-solver": "^1.2.0",
+    "pg": "^8.23.1"
+  }
+}
