@@ -2,7 +2,7 @@
 // Futtatás: a szervernek futnia kell (`npm start`), külön terminálban,
 // majd: `npm test` (vagy `BASE_URL=... node scripts/test-api.js`)
 //
-// Előfeltétel: a scripts/seed.js már lefutott ugyanazon az adatbázison.
+// Az adatok a data/catalog.json-ból jönnek.
 
 const BASE_URL = process.env.BASE_URL || "http://localhost:3000";
 
@@ -31,7 +31,7 @@ async function main() {
   const allBooks = {
     books: [...hp.books, ...dune.books, ...ehezok.books],
   };
-  check("a 3 seedelt könyv mindegyike megtalálható névre keresve", allBooks.books.length >= 3);
+  check("a 3 minta-könyv mindegyike megtalálható névre keresve", allBooks.books.length >= 3);
 
   if (allBooks.books.length >= 3) {
     const bookIds = allBooks.books.slice(0, 3).map((b) => b.id);

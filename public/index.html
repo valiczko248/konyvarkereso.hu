@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Könyvárkereső – hol a legolcsóbb a könyvkosarad?</title>
+<meta name="description" content="Hasonlítsd össze a könyvárakat a magyar webshopokban, és nézd meg, hol jön ki a legolcsóbban a teljes kosár szállítással együtt.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/">Könyv<span>árkereső</span></a>
+    <p class="tag">Hol a legolcsóbb a könyvkosarad – szállítással együtt?</p>
+  </div>
+</header>
+
+<main class="wrap grid">
+  <section class="col-main">
+    <form id="search-form" class="search" role="search">
+      <label for="q" class="sr">Keresés</label>
+      <input id="q" type="search" placeholder="Könyv címe vagy szerző, pl. Tolkien" autocomplete="off">
+      <button type="submit">Keresés</button>
+    </form>
+    <p id="result-info" class="muted"></p>
+    <ul id="results" class="books"></ul>
+  </section>
+
+  <aside class="col-side">
+    <div class="card">
+      <h2>Kosár <span id="cart-count" class="pill">0</span></h2>
+      <ul id="cart" class="cart"></ul>
+      <p id="cart-empty" class="muted">Adj hozzá könyveket a listából.</p>
+      <button id="compare-btn" class="primary" disabled>Legolcsóbb összeállítás</button>
+    </div>
+    <div id="compare" class="card" hidden></div>
+  </aside>
+</main>
+
+<footer class="wrap foot muted">
+  Demó verzió – a feltüntetett árak illusztratívak, nem valós bolti árak.
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

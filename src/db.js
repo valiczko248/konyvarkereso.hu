@@ -1,50 +1,50 @@
-// Postgres-kapcsolat — szándékosan külső, hosztolt Postgres felé megy
-// (pl. Supabase, Neon), nem a webszerver saját gépén.
+// Adatréteg — fájl-alapú (data/catalog.json), külső adatbázis NÉLKÜL.
 //
-// Ennek az az előnye, hogy mindegy, hol fut maga a Node-szerver
-// (helyben, Vercelen, vagy később cPanelen) — a DATABASE_URL
-// környezeti változó átírásával ugyanaz a kód bárhonnan eléri
-// ugyanazt az adatbázist, kódmódosítás nélkül.
+// Így ugyanaz a kód fut helyben, Vercelen és cPanelen is, és nem kell
+// hozzá semmilyen fizetős / külső szolgáltatás. A katalógust a require()
+// tölti be, így a Vercel a függvénnyel együtt csomagolja.
 //
-// A kapcsolat LUSTÁN (lazy) jön létre, az első tényleges lekérdezéskor —
-// szándékosan, hogy a DATABASE_URL hiánya (pl. még be nem állított éles
-// adatbázis esetén) ne akassza meg magát a szerver indulását: a
-// /api/health és hasonló, adatbázist nem használó végpontok DATABASE_URL
-// nélkül is válaszolnak, és csak a ténylegesen DB-t használó kérés bukik
-// el egy világos hibaüzenettel.
+// Ha később valódi adatbázis kell (pl. a cPanel MySQL-je), csak ezt a
+// fájlt kell kicserélni: a route-ok kizárólag az itt exportált
+// függvényeket hívják.
 
-const { Pool } = require("pg");
+const catalog = require("../data/catalog.json");
 
-let realPool = null;
+const norm = (s) =>
+  String(s || "")
+    .toLocaleLowerCase("hu")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "");
 
-function getPool() {
-  if (realPool) return realPool;
+const booksById = new Map(catalog.books.map((b) => [b.id, b]));
 
-  if (!process.env.DATABASE_URL) {
-    throw new Error(
-      "Hiányzik a DATABASE_URL környezeti változó — az adatbázist igénylő végpontok " +
-        "emiatt nem elérhetők. Helyben: másold le a .env.example-t .env néven és töltsd " +
-        "ki; Vercelen/cPanelen: állítsd be a projekt Environment Variables alatt."
-    );
-  }
-
-  realPool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-    ssl:
-      process.env.DATABASE_SSL === "false"
-        ? false
-        : { rejectUnauthorized: false },
-  });
-  return realPool;
+function searchBooks(q, limit = 20) {
+  const nq = norm(q);
+  return catalog.books
+    .filter((b) => norm(b.title).includes(nq) || b.authors.some((a) => norm(a).includes(nq)))
+    .sort((a, b) => a.title.localeCompare(b.title, "hu"))
+    .slice(0, limit);
 }
 
-// A meglévő route-kód `pool.query(...)`-t hív — ezt a vékony wrappert
-// adjuk a kezükbe, ami csak az első tényleges híváskor nyúl a valódi
-// Poolhoz, így az importálás maga sosem dobhat kivételt.
-const pool = {
-  query: (...args) => getPool().query(...args),
-  connect: (...args) => getPool().connect(...args),
-  end: (...args) => (realPool ? realPool.end(...args) : Promise.resolve()),
-};
+function listBooks() {
+  return [...catalog.books].sort((a, b) => a.title.localeCompare(b.title, "hu"));
+}
 
-module.exports = { pool };
+function getBooks(ids) {
+  return ids.map((id) => booksById.get(id)).filter(Boolean);
+}
+
+function getOffers(bookIds) {
+  return catalog.offers.filter((o) => bookIds.includes(o.bookId) && o.inStock !== false);
+}
+
+function getMerchants() {
+  return Object.fromEntries(catalog.merchants.map((m) => [m.id, m]));
+}
+
+function offerStats(bookId) {
+  const prices = getOffers([bookId]).map((o) => o.priceHuf);
+  return { offerCount: prices.length, minPriceHuf: prices.length ? Math.min(...prices) : null };
+}
+
+module.exports = { searchBooks, listBooks, getBooks, getOffers, getMerchants, offerStats };

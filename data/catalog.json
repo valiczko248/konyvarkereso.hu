@@ -1,0 +1,397 @@
+{
+ "_note": "DEMÓ adatok — az árak illusztratívak, nem valós bolti árak. Valódi feed-importnál ezt a fájlt kell frissíteni.",
+ "merchants": [
+  {
+   "id": "libri",
+   "name": "Libri",
+   "type": "new",
+   "homepageUrl": "https://www.libri.hu",
+   "shippingFeeHuf": 990,
+   "freeShippingThresholdHuf": 9990
+  },
+  {
+   "id": "lira",
+   "name": "Líra",
+   "type": "new",
+   "homepageUrl": "https://www.lira.hu",
+   "shippingFeeHuf": 1190,
+   "freeShippingThresholdHuf": 12000
+  },
+  {
+   "id": "antikvarium-hu",
+   "name": "Antikvárium.hu",
+   "type": "antiquarian",
+   "homepageUrl": "https://www.antikvarium.hu",
+   "shippingFeeHuf": 1500,
+   "freeShippingThresholdHuf": null
+  }
+ ],
+ "books": [
+  {
+   "id": "harry-potter-1",
+   "title": "Harry Potter és a bölcsek köve",
+   "authors": [
+    "J. K. Rowling"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "dune",
+   "title": "Dűne",
+   "authors": [
+    "Frank Herbert"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "ehezok-viadala",
+   "title": "Az Éhezők Viadala",
+   "authors": [
+    "Suzanne Collins"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "a-pal-utcai-fiuk",
+   "title": "A Pál utcai fiúk",
+   "authors": [
+    "Molnár Ferenc"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "egri-csillagok",
+   "title": "Egri csillagok",
+   "authors": [
+    "Gárdonyi Géza"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "a-kis-herceg",
+   "title": "A kis herceg",
+   "authors": [
+    "Antoine de Saint-Exupéry"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "1984",
+   "title": "1984",
+   "authors": [
+    "George Orwell"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "a-gyuruk-ura",
+   "title": "A Gyűrűk Ura",
+   "authors": [
+    "J. R. R. Tolkien"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "a-hobbit",
+   "title": "A hobbit",
+   "authors": [
+    "J. R. R. Tolkien"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "abigel",
+   "title": "Abigél",
+   "authors": [
+    "Szabó Magda"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "az-ajto",
+   "title": "Az ajtó",
+   "authors": [
+    "Szabó Magda"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "sapiens",
+   "title": "Sapiens",
+   "authors": [
+    "Yuval Noah Harari"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "a-mester-es-margarita",
+   "title": "A Mester és Margarita",
+   "authors": [
+    "Mihail Bulgakov"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  },
+  {
+   "id": "legy-jo-mindhalalig",
+   "title": "Légy jó mindhalálig",
+   "authors": [
+    "Móricz Zsigmond"
+   ],
+   "isbn13": null,
+   "coverImageUrl": null
+  }
+ ],
+ "offers": [
+  {
+   "bookId": "harry-potter-1",
+   "merchantId": "libri",
+   "priceHuf": 3990,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "harry-potter-1",
+   "merchantId": "lira",
+   "priceHuf": 3790,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "dune",
+   "merchantId": "libri",
+   "priceHuf": 4490,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "dune",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 2200,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu"
+  },
+  {
+   "bookId": "ehezok-viadala",
+   "merchantId": "lira",
+   "priceHuf": 5290,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "ehezok-viadala",
+   "merchantId": "libri",
+   "priceHuf": 5490,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "a-pal-utcai-fiuk",
+   "merchantId": "libri",
+   "priceHuf": 2490,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "a-pal-utcai-fiuk",
+   "merchantId": "lira",
+   "priceHuf": 2390,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "a-pal-utcai-fiuk",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 900,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu"
+  },
+  {
+   "bookId": "egri-csillagok",
+   "merchantId": "libri",
+   "priceHuf": 3290,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "egri-csillagok",
+   "merchantId": "lira",
+   "priceHuf": 3190,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "egri-csillagok",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 1200,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu"
+  },
+  {
+   "bookId": "a-kis-herceg",
+   "merchantId": "libri",
+   "priceHuf": 2990,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "a-kis-herceg",
+   "merchantId": "lira",
+   "priceHuf": 2790,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "1984",
+   "merchantId": "libri",
+   "priceHuf": 3990,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "1984",
+   "merchantId": "lira",
+   "priceHuf": 4190,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "1984",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 1800,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu"
+  },
+  {
+   "bookId": "a-gyuruk-ura",
+   "merchantId": "libri",
+   "priceHuf": 9990,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "a-gyuruk-ura",
+   "merchantId": "lira",
+   "priceHuf": 9490,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "a-hobbit",
+   "merchantId": "libri",
+   "priceHuf": 3990,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "a-hobbit",
+   "merchantId": "lira",
+   "priceHuf": 3890,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "a-hobbit",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 1600,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu"
+  },
+  {
+   "bookId": "abigel",
+   "merchantId": "libri",
+   "priceHuf": 3490,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "abigel",
+   "merchantId": "lira",
+   "priceHuf": 3290,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "abigel",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 1100,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu"
+  },
+  {
+   "bookId": "az-ajto",
+   "merchantId": "lira",
+   "priceHuf": 3690,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "az-ajto",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 1400,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu"
+  },
+  {
+   "bookId": "sapiens",
+   "merchantId": "libri",
+   "priceHuf": 5990,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "sapiens",
+   "merchantId": "lira",
+   "priceHuf": 5690,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "a-mester-es-margarita",
+   "merchantId": "libri",
+   "priceHuf": 4290,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "a-mester-es-margarita",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 1700,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu"
+  },
+  {
+   "bookId": "legy-jo-mindhalalig",
+   "merchantId": "libri",
+   "priceHuf": 2790,
+   "inStock": true,
+   "url": "https://www.libri.hu"
+  },
+  {
+   "bookId": "legy-jo-mindhalalig",
+   "merchantId": "lira",
+   "priceHuf": 2690,
+   "inStock": true,
+   "url": "https://www.lira.hu"
+  },
+  {
+   "bookId": "legy-jo-mindhalalig",
+   "merchantId": "antikvarium-hu",
+   "priceHuf": 800,
+   "inStock": true,
+   "url": "https://www.antikvarium.hu"
+  }
+ ]
+}

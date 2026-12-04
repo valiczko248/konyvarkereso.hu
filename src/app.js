@@ -4,6 +4,7 @@
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const booksRouter = require("./routes/books");
 const cartRouter = require("./routes/cart");
@@ -17,19 +18,12 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "ok", time: new Date().toISOString() });
 });
 
-// Barátságos gyökér-válasz — egyelőre nincs saját frontend, csak API,
-// de így nem Vercel saját, meztelen 404-ét látja az, aki a domain
-// gyökerére megy.
-app.get("/", (req, res) => {
-  res.json({
-    name: "Könyv-árösszehasonlító API",
-    status: "ok",
-    endpoints: ["/api/health", "/api/books/search?q=...", "/api/cart/compare"],
-  });
-});
-
 app.use("/api/books", booksRouter);
 app.use("/api/cart", cartRouter);
+
+// Frontend (public/) — helyben és cPanelen az Express szolgálja ki;
+// Vercelen a public/ mappát a Vercel statikusan adja, ide el sem jut.
+app.use(express.static(path.join(__dirname, "..", "public")));
 
 // 404 — path mintázat nélkül, hogy Express 4-ben és 5-ben is ugyanúgy működjön
 app.use((req, res) => {

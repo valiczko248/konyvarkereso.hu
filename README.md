@@ -1,85 +1,61 @@
-# Könyv-árösszehasonlító — backend
+# Könyvárkereső
 
-Express (Node.js) API. Szándékosan **egyetlen, hordozható kódbázis**: ugyanaz
-a kód fut helyben, GitHub + Vercelen (fejlesztés/staging) és — amikor eljön
-az ideje — cPanelen (éles) is, kódmódosítás nélkül.
+Könyv-árösszehasonlító: keresés, kosár, és a kosár legolcsóbb
+összeállítása a boltok között **szállítási díjjal együtt** (egzakt
+optimalizálás, `src/optimizer.js`).
 
-Ezt a `src/app.js`-ben definiált Express-app teszi lehetővé, amit két
-belépési pont importál:
+Szándékosan egyszerű és hordozható: **nincs külső adatbázis, nincs build
+lépés**. Ugyanaz a kód fut helyben, GitHub + Vercelen és cPanelen.
 
-- **`server.js`** — önálló szerver, ezt futtatod helyben (`npm start`) és
-  ezt futtatja majd a cPanel is ("Setup Node.js App" → Application startup
-  file: `server.js`).
-- **`api/index.js`** — Vercel serverless belépési pont, ugyanazt az
-  Express-appot adja át a Vercelnek.
+## Felépítés
 
-Az adatbázis (PostgreSQL) **szándékosan külső szolgáltatónál van** (pl.
-Supabase, Neon), nem magán a webszerveren — így a Vercel→cPanel költözéskor
-csak a Node-szerver helye változik, az adatbázis és a `DATABASE_URL` ugyanaz
-marad.
+| Mappa / fájl | Mi ez |
+|---|---|
+| `public/` | Frontend (sima HTML/CSS/JS) |
+| `data/catalog.json` | Boltok, könyvek, árak (jelenleg **demó adatok**) |
+| `src/app.js` | Express API + a `public/` kiszolgálása |
+| `src/db.js` | Adatréteg — a JSON-t olvassa. Később csak ezt kell cserélni, ha adatbázis kell |
+| `server.js` | Önálló szerver: helyben és cPanelen ez fut |
+| `api/index.js` | Vercel serverless belépési pont (ugyanazt az appot adja át) |
 
-## Helyi fejlesztés
+## Helyben
 
-1. `npm install`
-2. Hozz létre egy Postgres adatbázist (helyi, vagy ingyenes Supabase/Neon),
-   és futtasd le rajta a `schema.sql`-t (a projekt gyökerében).
-3. Másold le a `.env.example`-t `.env` néven, töltsd ki a `DATABASE_URL`-t.
-4. `npm run seed` — betölt 3 minta-könyvet és 3 boltot teszteléshez.
-5. `npm start` — elindítja a szervert a `http://localhost:3000` címen.
-6. Másik terminálban: `npm test` — végigkéri az API-t, és ellenőrzi a
-   válaszokat (health, keresés, kosár-összehasonlítás, hibaesetek).
+```
+npm install
+npm start          # http://localhost:3000
+npm test           # másik terminálban: API-ellenőrzés
+```
 
-## API végpontok
+## Vercel
+
+A GitHub repo össze van kötve a Vercel projekttel: minden `main`-re
+pusholt commit automatikusan élesedik. Környezeti változó nem kell.
+
+## Költözés cPanelre
+
+1. Töltsd fel a repó tartalmát (a `node_modules` nélkül) a szerverre,
+   pl. cPanel → Git Version Control, vagy File Manager / FTP.
+2. cPanel → **Setup Node.js App** → Create Application
+   - Node.js verzió: 18 vagy újabb
+   - Application root: a feltöltött mappa
+   - **Application startup file: `server.js`**
+3. „Run NPM Install”, majd Restart.
+
+Ennyi — a frontendet és az API-t is a `server.js` szolgálja ki, adatbázis
+nélkül. (Ha a tárhelyen nincs Node.js, a `public/` mappa statikusan is
+feltölthető, de akkor a kosár-optimalizálót kliensoldalra kell hozni.)
+
+## API
 
 | Végpont | Leírás |
 |---|---|
-| `GET /api/health` | `{status:"ok"}` — életjel |
-| `GET /api/books/search?q=...` | Könyvkeresés cím alapján (min. 2 karakter) |
-| `POST /api/cart/compare` | Body: `{"bookIds":["<uuid>", ...]}` — visszaadja az egyszerű és a szállítás-tudatos optimalizált megoldást, boltonkénti lefedettséggel |
+| `GET /api/health` | életjel |
+| `GET /api/books` | teljes katalógus, legalacsonyabb árral |
+| `GET /api/books/search?q=...` | keresés cím/szerző alapján (ékezet-független) |
+| `POST /api/cart/compare` | body: `{"bookIds":["dune","1984"]}` → legolcsóbb összeállítás szállítással |
 
-A `cart/compare` válasza:
-```json
-{
-  "bookTitles": { "<uuid>": "Könyv címe" },
-  "missingBookIds": ["<uuid, amire nincs ajánlat>"],
-  "simple": { "totalCostHuf": 0, "assignment": {...}, "...": "..." },
-  "optimized": { "totalCostHuf": 0, "assignment": {...}, "...": "..." },
-  "coverage": { "<merchantId>": { "name": "...", "coveragePct": 100, "...": "..." } }
-}
-```
+## Adatok frissítése
 
-## Deploy Vercelre (GitHub-bal összekötve)
-
-1. Told fel a repót GitHubra.
-2. Vercel → "Import Project" → a GitHub repo kiválasztása.
-3. A Vercel automatikusan felismeri a `vercel.json`-t és az `api/index.js`-t.
-4. Environment Variables alatt add meg a `DATABASE_URL`-t (ugyanaz, mint
-   helyben).
-5. Deploy — a `https://<projekt>.vercel.app/api/health` végpontnak válaszolnia
-   kell.
-
-## Költözés cPanelre (amikor eljön az ideje)
-
-1. cPanel → **Setup Node.js App** → Create Application.
-2. Node.js verzió: 18 vagy újabb.
-3. Application root: a projekt mappája a szerveren (pl. ide töltöd fel
-   Git-ből vagy FTP-vel, a `node_modules` nélkül).
-4. **Application startup file: `server.js`** (ez a kulcs — ez teszi
-   lehetővé, hogy ne kelljen átírni semmit).
-5. Environment Variables: `DATABASE_URL` (ugyanaz, mint Vercelen — a
-   Postgres maradhat ugyanott, külső szolgáltatónál).
-6. A cPanel felületén: "Run NPM Install" (ez telepíti a `package.json`
-   függőségeit a szerveren).
-7. Restart — a cPanel a megadott (sub)domainen kiszolgálja az appot.
-
-Semmilyen kódsort nem kell emiatt megváltoztatni — a `server.js` pontosan
-ugyanúgy működik cPanelen, mint helyben.
-
-## Ha mégis MySQL-re váltanál (cPanel-only adatbázis)
-
-Ha a végén úgy döntesz, hogy nem külső Postgres-t, hanem a cPanel-fiók saját
-MySQL-adatbázisát használod, a `schema.sql`-t át kell írni (más típusnevek,
-nincs `gen_random_uuid()`/`uuid` típus natívan, a `materialized view` helyett
-sima view vagy cron-frissített tábla kell), és az `src/db.js`-t a `pg`
-helyett a `mysql2` csomagra kell cserélni. Ez megoldható, de ezt a beállítást
-(külső Postgres) azért javasoltuk, hogy ez a lépés **ne** legyen szükséges.
+A `data/catalog.json` szerkesztésével (boltok, könyvek, ajánlatok). Ha
+később valódi árfeed-import kell, a script ezt a fájlt írja újra, vagy az
+`src/db.js` cserélhető egy MySQL-t (cPanel) olvasó változatra.
