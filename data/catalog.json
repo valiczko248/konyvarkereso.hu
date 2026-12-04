@@ -1,5 +1,5 @@
 {
- "_note": "DEMÓ adatok — az árak illusztratívak, nem valós bolti árak. Valódi feed-importnál ezt a fájlt kell frissíteni.",
+ "_note": "A Booksi (booksi.hu) ajánlatai valódi, a Pepita feed 1.0-n keresztül importált adatok (lásd scripts/import-booksi.js). A többi bolt és könyv DEMÓ adat — az árak illusztratívak, nem valós bolti árak.",
  "merchants": [
   {
    "id": "libri",
@@ -48,6 +48,21 @@
    "homepageUrl": "https://www.antikvarium.hu",
    "shippingFeeHuf": 1500,
    "freeShippingThresholdHuf": null
+  },
+  {
+   "id": "booksi",
+   "name": "Booksi",
+   "type": "new",
+   "homepageUrl": "https://booksi.hu",
+   "shippingFeeHuf": 1490,
+   "freeShippingThresholdHuf": null,
+   "dataSource": "real",
+   "feedSource": {
+    "type": "pepita-1.0",
+    "productsUrl": "https://booksi.hu/?booksi_pepita=products",
+    "stockUrl": "https://booksi.hu/?booksi_pepita=stock"
+   },
+   "lastImportedAt": "2026-12-04T16:13:29.467Z"
   }
  ],
  "books": [
@@ -1126,6 +1141,118 @@
    "coverImageUrl": "/covers/the-blind-spot.jpg",
    "category": "Tudomány",
    "language": "en"
+  },
+  {
+   "id": "gyorsitosav-a-milliokhoz-bovitett-kiadas",
+   "title": "Gyorsítósáv a milliókhoz (bővített kiadás)",
+   "authors": [
+    "MJ DeMarco"
+   ],
+   "isbn13": "9786155669750",
+   "coverImageUrl": "https://booksi.hu/wp-content/uploads/2024/11/GYS_borito.webp",
+   "category": "Önfejlesztés",
+   "language": "hu"
+  },
+  {
+   "id": "a-befektetes-muveszete",
+   "title": "A befektetés művészete",
+   "authors": [
+    "André Kostolany"
+   ],
+   "isbn13": "9786155669743",
+   "coverImageUrl": "https://booksi.hu/wp-content/uploads/2024/11/kostolany-borito.webp",
+   "category": "Gazdaság",
+   "language": "hu"
+  },
+  {
+   "id": "kedvenc-torteneteim-a-penzrol",
+   "title": "Kedvenc történeteim a pénzről",
+   "authors": [
+    "André Kostolany"
+   ],
+   "isbn13": "9786155669644",
+   "coverImageUrl": "https://booksi.hu/wp-content/uploads/2024/11/kostolany_borito_2022.webp",
+   "category": "Gazdaság",
+   "language": "hu"
+  },
+  {
+   "id": "motogp-illusztralt-tortenelem",
+   "title": "MotoGP Illusztrált Történelem",
+   "authors": [
+    "Michael Scott"
+   ],
+   "isbn13": "9786150240251",
+   "coverImageUrl": "https://booksi.hu/wp-content/uploads/2025/07/MotoGP_covera.webp",
+   "category": "Sport",
+   "language": "hu"
+  },
+  {
+   "id": "a-kamatos-kamat-hatas",
+   "title": "A kamatos kamat hatás",
+   "authors": [
+    "Darren Hardy"
+   ],
+   "isbn13": "9786157005020",
+   "coverImageUrl": "https://booksi.hu/wp-content/uploads/2025/09/KKH_borito.webp",
+   "category": "Önfejlesztés",
+   "language": "hu"
+  },
+  {
+   "id": "szirenek-csabitasa",
+   "title": "Szirének csábítása",
+   "authors": [
+    "Chris Hayes"
+   ],
+   "isbn13": "9786157005044",
+   "coverImageUrl": "https://booksi.hu/wp-content/uploads/2025/11/szirenek_csabitasa_borito-1.webp",
+   "category": "Társadalom",
+   "language": "hu"
+  },
+  {
+   "id": "tozsdepszichologia",
+   "title": "Tőzsdepszichológia",
+   "authors": [
+    "André Kostolany"
+   ],
+   "isbn13": "9786155669781",
+   "coverImageUrl": "https://booksi.hu/wp-content/uploads/2025/12/andre_kostolany_tozsdepszichologiaa.webp",
+   "category": "Gazdaság",
+   "language": "hu"
+  },
+  {
+   "id": "marc-marquez-tobb-mint-visszateres",
+   "title": "Marc Márquez - Több mint visszatérés",
+   "authors": [
+    "Mat Oxley"
+   ],
+   "isbn13": "9786157005068",
+   "coverImageUrl": "https://booksi.hu/wp-content/uploads/2026/02/MM_tobb_mint_visszateres_borito.webp",
+   "category": "Sport",
+   "language": "hu"
+  },
+  {
+   "id": "a-teljes-penzugyi-megujulas",
+   "title": "A Teljes pénzügyi megújulás",
+   "authors": [
+    "Dave Ramsey"
+   ],
+   "isbn13": "9786157005082",
+   "coverImageUrl": "https://booksi.hu/wp-content/uploads/2026/07/Dave_Ramsey_cover.webp",
+   "category": "Gazdaság",
+   "language": "hu"
+  },
+  {
+   "id": "fish",
+   "title": "Fish!",
+   "authors": [
+    "Harry Paul",
+    "John Christensen",
+    "Stephen C. Lundin"
+   ],
+   "isbn13": "9786157005099",
+   "coverImageUrl": "https://booksi.hu/wp-content/uploads/2026/10/fish-cover.webp",
+   "category": "Önfejlesztés",
+   "language": "hu"
   }
  ],
  "offers": [
@@ -3745,6 +3872,76 @@
    "priceHuf": 2870,
    "inStock": true,
    "url": "https://bookline.hu"
+  },
+  {
+   "bookId": "gyorsitosav-a-milliokhoz-bovitett-kiadas",
+   "merchantId": "booksi",
+   "priceHuf": 5213,
+   "inStock": true,
+   "url": "https://booksi.hu/uzlet/karrierepites/mj-demarco-gyorsitosav-a-milliokhoz-bovitett-kiadas/?attribute_formatum=Nyomtatott+k%C3%B6nyv"
+  },
+  {
+   "bookId": "a-befektetes-muveszete",
+   "merchantId": "booksi",
+   "priceHuf": 4199,
+   "inStock": true,
+   "url": "https://booksi.hu/uzlet/befektetes/a-befektetes-muveszete/"
+  },
+  {
+   "bookId": "kedvenc-torteneteim-a-penzrol",
+   "merchantId": "booksi",
+   "priceHuf": 4199,
+   "inStock": true,
+   "url": "https://booksi.hu/uzlet/befektetes/andre-kostolany-kedvenc-torteneteim-a-penzrol/"
+  },
+  {
+   "bookId": "motogp-illusztralt-tortenelem",
+   "merchantId": "booksi",
+   "priceHuf": 9999,
+   "inStock": true,
+   "url": "https://booksi.hu/uzlet/konyv/michael-scott-motogp-illusztralt-tortenelem/"
+  },
+  {
+   "bookId": "a-kamatos-kamat-hatas",
+   "merchantId": "booksi",
+   "priceHuf": 3669,
+   "inStock": true,
+   "url": "https://booksi.hu/uzlet/karrierepites/darren-hardy-a-kamatos-kamat-hatas/?attribute_formatum=Nyomtatott+k%C3%B6nyv"
+  },
+  {
+   "bookId": "szirenek-csabitasa",
+   "merchantId": "booksi",
+   "priceHuf": 4493,
+   "inStock": true,
+   "url": "https://booksi.hu/uzlet/konyv/chris-hayes-szirenek-csabitasa/?attribute_formatum=Nyomtatott+k%C3%B6nyv"
+  },
+  {
+   "bookId": "tozsdepszichologia",
+   "merchantId": "booksi",
+   "priceHuf": 5355,
+   "inStock": true,
+   "url": "https://booksi.hu/uzlet/befektetes/andre-kostolany-tozsdepszichologia/"
+  },
+  {
+   "bookId": "marc-marquez-tobb-mint-visszateres",
+   "merchantId": "booksi",
+   "priceHuf": 11691,
+   "inStock": true,
+   "url": "https://booksi.hu/uzlet/konyv/marc-marquez-tobb-mint-visszateres/?attribute_formatum=Nyomtatott+k%C3%B6nyv"
+  },
+  {
+   "bookId": "a-teljes-penzugyi-megujulas",
+   "merchantId": "booksi",
+   "priceHuf": 6291,
+   "inStock": true,
+   "url": "https://booksi.hu/uzlet/konyv/a-teljes-penzugyi-megujulas/?attribute_formatum=Nyomtatott+k%C3%B6nyv"
+  },
+  {
+   "bookId": "fish",
+   "merchantId": "booksi",
+   "priceHuf": 4491,
+   "inStock": true,
+   "url": "https://booksi.hu/uzlet/konyv/fish-konyv/?attribute_formatum=Nyomtatott+k%C3%B6nyv"
   }
  ]
 }

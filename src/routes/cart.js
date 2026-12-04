@@ -93,7 +93,13 @@ router.post("/compare", (req, res, next) => {
     const merchantInfo = Object.fromEntries(
       [...involvedMerchantIds].map((id) => [
         id,
-        { id, name: merchants[id].name, homepageUrl: merchants[id].homepageUrl, type: merchants[id].type },
+        {
+          id,
+          name: merchants[id].name,
+          homepageUrl: merchants[id].homepageUrl,
+          type: merchants[id].type,
+          real: merchants[id].dataSource === "real",
+        },
       ])
     );
 

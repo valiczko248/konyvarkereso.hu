@@ -86,10 +86,14 @@ function renderBooks(books) {
   list.innerHTML = books
     .map((b) => {
       const qty = cart.get(b.id)?.qty || 0;
+      const hasReal = b.offers.some((o) => o.real);
       return `<li class="book-card">
         ${cover(b, "book-cover")}
         <div class="book-body">
-          ${b.category ? `<span class="book-category">${esc(b.category)}</span>` : ""}
+          <div class="book-category-row">
+            ${b.category ? `<span class="book-category">${esc(b.category)}</span>` : ""}
+            ${hasReal ? `<span class="real-badge">✓ valós ár</span>` : ""}
+          </div>
           <h3 class="book-title">${esc(b.title)}</h3>
           <div class="book-author">${esc(b.authors.join(", "))}</div>
           <div class="book-price-row${b.minPriceHuf == null ? " no-offer" : ""}">
@@ -101,7 +105,7 @@ function renderBooks(books) {
                  <table class="offer-table" id="offers-${esc(b.id)}" hidden>${b.offers
                   .map(
                     (o) =>
-                      `<tr><td><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.merchantName)}</a> <span class="offer-cond">${COND[o.condition] || ""}</span></td><td class="r">${ft(o.priceHuf)}</td></tr>`
+                      `<tr><td><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.merchantName)}</a> <span class="offer-cond">${COND[o.condition] || ""}</span>${o.real ? ` <span class="real-badge inline">valós</span>` : ""}</td><td class="r">${ft(o.priceHuf)}</td></tr>`
                   )
                   .join("")}</table>`
               : ""
@@ -298,7 +302,7 @@ function planShopRows(result, plan) {
       return `<div class="shop-block">
         <div class="shop-block-head">
           <div class="shop-badge" style="--shop-c:${shopColor(m)}">${esc(initials(info.name))}</div>
-          <div class="shop-block-title"><strong>${esc(info.name)}</strong><span class="muted">${vids.length} könyv</span></div>
+          <div class="shop-block-title"><strong>${esc(info.name)}${info.real ? ` <span class="real-badge inline">✓ valós</span>` : ""}</strong><span class="muted">${vids.length} könyv</span></div>
         </div>
         <table>${rows}</table>
         <div class="shop-block-foot"><span>Részösszeg</span><span>${ft(subtotal)}</span></div>

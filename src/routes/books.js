@@ -14,7 +14,14 @@ const toDto = (b) => ({
   ...db.offerStats(b.id),
   offers: db
     .getOffers([b.id])
-    .map((o) => ({ merchantId: o.merchantId, merchantName: merchants[o.merchantId].name, priceHuf: o.priceHuf, url: o.url, condition: o.condition || "new" }))
+    .map((o) => ({
+      merchantId: o.merchantId,
+      merchantName: merchants[o.merchantId].name,
+      priceHuf: o.priceHuf,
+      url: o.url,
+      condition: o.condition || "new",
+      real: merchants[o.merchantId].dataSource === "real",
+    }))
     .sort((x, y) => x.priceHuf - y.priceHuf),
 });
 
