@@ -356,7 +356,11 @@ function renderCompareResult(result) {
         <div>Könyvek: <b>${ft(best.booksCostHuf)}</b></div>
         <div>Szállítás: <b>${best.shippingCostHuf ? ft(best.shippingCostHuf) : "0 Ft"}</b></div>
       </div>
-      ${saving > 0 ? `<div class="best-plan-savings">💡 ${ft(saving)}-tal olcsóbb, mint ha könyvenként külön-külön a legolcsóbb boltot választanád — szállítással együtt.</div>` : ""}
+      ${
+        saving > 0
+          ? `<div class="best-plan-savings">💡 Ha minden könyvet külön, optimalizálás nélkül a könyvenként legolcsóbb boltból rendelnél, ${ft(result.simpleWithShippingHuf)}-ot fizetnél szállítással együtt — ezzel az összeállítással ${ft(saving)}-tal kevesebbet.</div>`
+          : ""
+      }
     </div>
 
     ${result.plans.length > 1 ? `<div class="plan-tabs" role="tablist">${tabsHtml}</div>` : ""}
