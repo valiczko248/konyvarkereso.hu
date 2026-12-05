@@ -77,27 +77,51 @@ router.get("/featured", (req, res) => {
 });
 
 // GET /api/books/stats — valós katalógus-számok a főoldalra, plusz egy
-// valós (nem kitalált) példa-megtakarítás: ugyanazon a heti válogatáson
-// számolva, amit a /featured is mutat — tehát nem egy kézzel válogatott,
-// a lehető legnagyobb számot hozó kosár.
+// valós (nem kitalált) példa-megtakarítás és egy kis minta-összeállítás
+// (a "teljes kosár optimalizálás" szekció illusztrációjához): mindkettő
+// ugyanazon a heti válogatáson számolva, amit a /featured is mutat —
+// tehát nem kézzel válogatott, a lehető legnagyobb számot hozó kosár.
 router.get("/stats", (req, res) => {
   const bookCount = db.booksWithOffers().length;
   const merchantCount = db.listMerchants().length;
+  const merchantsMap = db.getMerchants();
 
   let exampleSavingsHuf = null;
+  let samplePlan = null;
   try {
     const sampleIds = db.weeklyPickIds(9);
     const offers = db.getOffers(sampleIds);
-    const merchantsMap = db.getMerchants();
     const naive = optimizeSimpleWithShipping(sampleIds, offers, merchantsMap);
     const best = optimizeWithShipping(sampleIds, offers, merchantsMap);
     const saving = naive.totalCostHuf - best.totalCostHuf;
     if (saving > 0) exampleSavingsHuf = saving;
+
+    // Kisebb, bemutatóra szánt minta a mockuphoz — ugyanannak a heti
+    // keverésnek az eleje (nem külön, kézzel válogatva).
+    const mockIds = db.weeklyPickIds(4);
+    const mockOffers = db.getOffers(mockIds);
+    const mockPlan = optimizeWithShipping(mockIds, mockOffers, merchantsMap);
+    const titleById = Object.fromEntries(db.getBooks(mockIds).map((b) => [b.id, b.title]));
+    const byMerchant = {};
+    for (const [bookId, merchantId] of Object.entries(mockPlan.assignment)) {
+      const offer = mockOffers.find((o) => o.bookId === bookId && o.merchantId === merchantId);
+      (byMerchant[merchantId] = byMerchant[merchantId] || []).push({ title: titleById[bookId], priceHuf: offer.priceHuf });
+    }
+    samplePlan = {
+      bookCount: mockIds.length,
+      totalHuf: mockPlan.totalCostHuf,
+      merchants: Object.entries(byMerchant).map(([merchantId, books]) => ({
+        name: merchantsMap[merchantId].name,
+        books,
+        subtotalHuf: mockPlan.perMerchantSubtotal[merchantId],
+        shippingHuf: mockPlan.perMerchantShipping[merchantId] || 0,
+      })),
+    };
   } catch {
-    // Ha a minta valamiért nem számolható (pl. túl kevés ajánlat), inkább kihagyjuk.
+    // Ha a minta valamiért nem számolható (pl. túl kevés ajánlat), a frontend ez nélkül is működik.
   }
 
-  res.json({ bookCount, merchantCount, exampleSavingsHuf });
+  res.json({ bookCount, merchantCount, exampleSavingsHuf, samplePlan });
 });
 
 module.exports = router;

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Könyvárkereső – találd meg a könyveid legolcsóbb kombinációját</title>
-<meta name="description" content="Add hozzá a könyveidet a kosárhoz, és nézd meg, honnan érdemes megrendelned őket a lehető legkedvezőbb áron, szállítással együtt.">
+<title>Könyvárkereső – találd meg könyveid a legjobb áron</title>
+<meta name="description" content="Hasonlítsd össze több könyvesbolt ajánlatait, állítsd össze a könyvkosaradat, és találd meg a legkedvezőbb teljes vásárlást — szállítással együtt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,18 +19,29 @@
       <span class="logo-mark">K</span>
       <span>Könyv<span class="accent">árkereső</span></span>
     </a>
-    <button id="cart-toggle" class="cart-chip" type="button" aria-haspopup="true" aria-expanded="false">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1.3"/><circle cx="18" cy="21" r="1.3"/><path d="M2.5 3h2.2l2.1 11.2A2 2 0 0 0 8.76 16h8.9a2 2 0 0 0 1.96-1.6L21 7H6"/></svg>
-      <span id="cart-count-chip" class="cart-chip-count">0</span>
-    </button>
+    <nav class="main-nav" aria-label="Fő navigáció">
+      <a href="#kereso">Könyvkereső</a>
+      <a href="#hogyan-mukodik">Hogyan működik?</a>
+      <a href="#rolunk">Rólunk</a>
+    </nav>
+    <div class="header-actions">
+      <button id="cart-toggle" class="cart-chip" type="button" aria-haspopup="true" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1.3"/><circle cx="18" cy="21" r="1.3"/><path d="M2.5 3h2.2l2.1 11.2A2 2 0 0 0 8.76 16h8.9a2 2 0 0 0 1.96-1.6L21 7H6"/></svg>
+        <span id="cart-count-chip" class="cart-chip-count">0</span>
+      </button>
+      <a href="#kereso" class="btn btn-primary btn-sm header-cta" id="header-cta">Kezdj keresni</a>
+    </div>
   </div>
 </header>
 
-<section class="hero">
+<main id="main">
+
+<section class="hero" id="kereso">
+  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     <span class="demo-badge">✓ Booksi: valós adatok · a többi bolt egyelőre demó</span>
-    <h1>Találd meg a könyveid<br>legolcsóbb kombinációját</h1>
-    <p class="hero-sub">Add hozzá a könyveidet a kosárhoz, mi pedig megkeressük, honnan érdemes megrendelned őket a lehető legkedvezőbb áron — szállítással együtt.</p>
+    <h1>Találd meg könyveid<br>a legjobb áron.</h1>
+    <p class="hero-sub">Hasonlítsd össze több könyvesbolt ajánlatait, állítsd össze a könyvkosaradat, és tudd meg, hol éri meg legjobban vásárolnod.</p>
 
     <form id="search-form" class="search-box" role="search" autocomplete="off">
       <label for="q" class="sr">Könyv címe vagy szerző</label>
@@ -39,107 +50,260 @@
       <button type="submit">Keresés</button>
       <div id="suggestions" class="suggestions" hidden role="listbox"></div>
     </form>
+    <p class="hero-note">Akár több könyvet is összehasonlíthatsz egyszerre, a szállítási költségeket is figyelembe véve.</p>
   </div>
 </section>
 
-<section class="wrap stats-strip" id="stats-strip" hidden>
-  <div class="stat" id="stat-savings" hidden>
-    <div class="stat-value"><span id="stat-savings-value">—</span></div>
-    <div class="stat-label">akár ennyit spórolhatsz egy átlagos kosáron</div>
-  </div>
-  <div class="stat">
-    <div class="stat-value"><span id="stat-merchants-value">—</span></div>
-    <div class="stat-label">bolt ajánlatai összehasonlítva</div>
-  </div>
-  <div class="stat">
-    <div class="stat-value"><span id="stat-books-value">—</span></div>
-    <div class="stat-label">könyv a katalógusban</div>
+<section class="stats-band" id="stats-strip" hidden>
+  <div class="wrap stats-band-inner">
+    <div class="stat" id="stat-savings" hidden>
+      <div class="stat-value"><span id="stat-savings-value">—</span></div>
+      <div class="stat-label">akár ennyit spórolhatsz egy átlagos kosáron</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value"><span id="stat-merchants-value">—</span></div>
+      <div class="stat-label">bolt ajánlatai összehasonlítva</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value"><span id="stat-books-value">—</span></div>
+      <div class="stat-label">könyv a katalógusban</div>
+    </div>
   </div>
 </section>
 
-<main class="wrap main-grid" id="main">
-  <section class="col-results">
-    <div class="filter-panel">
-      <div class="filter-group">
-        <div class="filter-group-head">
-          <h3>Műfaj</h3>
+<section class="wrap benefits-section">
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div>
+      <h3>Több könyvesbolt egy helyen</h3>
+      <p>Nem kell oldalanként böngészned — egy helyen látod az ajánlatokat.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+      <h3>Árösszehasonlítás másodpercek alatt</h3>
+      <p>Beírod a könyvet, és azonnal látod, hol a legolcsóbb.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="7" width="15" height="11" rx="1.5"/><path d="M16 10h3.5l3 3.5V18h-6.5z"/><circle cx="6" cy="19.5" r="1.6"/><circle cx="18" cy="19.5" r="1.6"/></svg></div>
+      <h3>Szállítással együtt számolt árak</h3>
+      <p>A végösszeg a szállítási díjjal és az ingyenes küszöbbel együtt pontos.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17h5l2-5 3 9 2-7 2 3h4"/></svg></div>
+      <h3>Okosabb könyvvásárlás</h3>
+      <p>Az egész kosaradra optimalizálunk, nem csak könyvenként.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap how-it-works" id="hogyan-mukodik">
+  <h2 class="section-heading center">Hogyan működik?</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3>Keress könyveket</h3>
+      <p>Add meg a könyv címét vagy szerzőjét, és böngészd az elérhető ajánlatokat.</p>
+    </div>
+    <div class="step-connector" aria-hidden="true"></div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3>Állítsd össze a kosaradat</h3>
+      <p>Adj hozzá több könyvet, amelyeket szeretnél megvásárolni.</p>
+    </div>
+    <div class="step-connector" aria-hidden="true"></div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3>Találd meg a legjobb ajánlatot</h3>
+      <p>Hasonlítsd össze a teljes vásárlás költségét, beleértve a szállítást is.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap discovery-section" id="felfedezes">
+  <h2 class="section-heading center">Fedezd fel a könyveinket</h2>
+  <p class="section-sub center muted">Keress rá egy címre vagy szerzőre, vagy böngéssz a heti válogatásban — és találd meg hozzá a legjobb árat.</p>
+
+  <div class="main-grid">
+    <section class="col-results">
+      <div class="filter-panel">
+        <div class="filter-group">
+          <div class="filter-group-head">
+            <h3>Műfaj</h3>
+          </div>
+          <div class="filter-checkboxes" id="category-filters"></div>
         </div>
-        <div class="filter-checkboxes" id="category-filters"></div>
-      </div>
-      <div class="filter-group">
-        <div class="filter-group-head">
-          <h3>Bolt</h3>
+        <div class="filter-group">
+          <div class="filter-group-head">
+            <h3>Bolt</h3>
+          </div>
+          <div class="filter-checkboxes" id="merchant-filters"></div>
         </div>
-        <div class="filter-checkboxes" id="merchant-filters"></div>
-      </div>
-      <button id="clear-filters" class="filter-clear" type="button" hidden>Szűrők törlése ✕</button>
-    </div>
-
-    <div id="featured-section">
-      <h2 class="section-heading">Heti válogatás</h2>
-      <p class="section-sub muted">Pár könyv a katalógusból erre a hétre — ez egy váltakozó válogatás, nem keresési népszerűség (nincs hozzá valós statisztikánk).</p>
-      <ul id="featured-results" class="book-grid"></ul>
-    </div>
-
-    <div id="search-section" hidden>
-      <div class="results-head">
-        <h2 id="result-info" class="results-title"></h2>
+        <button id="clear-filters" class="filter-clear" type="button" hidden>Szűrők törlése ✕</button>
       </div>
 
-      <ul id="results" class="book-grid"></ul>
-
-      <div id="results-loading" class="book-grid" hidden aria-hidden="true">
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
+      <div id="featured-section">
+        <h3 class="section-heading">Heti válogatás</h3>
+        <p class="section-sub muted">Pár könyv a katalógusból erre a hétre — ez egy váltakozó válogatás, nem keresési népszerűség (nincs hozzá valós statisztikánk).</p>
+        <ul id="featured-results" class="book-grid"></ul>
       </div>
 
-      <div id="results-empty" class="empty-state" hidden>
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        <p>Nincs találat ehhez a kereséshez.</p>
-        <p class="muted">Próbálj másik címet, szerzőt, vagy vegyél le egy szűrőt.</p>
-      </div>
-    </div>
-  </section>
+      <div id="search-section" hidden>
+        <div class="results-head">
+          <h2 id="result-info" class="results-title"></h2>
+        </div>
 
-  <aside class="col-cart" id="cart-panel" aria-label="Kosár">
-    <div class="cart-card">
-      <div class="cart-card-head">
-        <h2>Kosár</h2>
-        <span id="cart-count" class="pill">0</span>
-        <button id="cart-close" class="cart-close" aria-label="Kosár bezárása">✕</button>
-      </div>
+        <ul id="results" class="book-grid"></ul>
 
-      <ul id="cart" class="cart-list"></ul>
+        <div id="results-loading" class="book-grid" hidden aria-hidden="true">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
 
-      <div id="cart-empty" class="cart-empty-state">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="21" r="1.3"/><circle cx="18" cy="21" r="1.3"/><path d="M2.5 3h2.2l2.1 11.2A2 2 0 0 0 8.76 16h8.9a2 2 0 0 0 1.96-1.6L21 7H6"/></svg>
-        <p>Még nincs könyv a kosaradban.</p>
-        <p class="muted">Keress rá egy címre vagy szerzőre, és add hozzá.</p>
-      </div>
-
-      <div id="cart-summary" class="cart-summary" hidden>
-        <div class="cart-summary-row">
-          <span>Könyvek (<span id="cart-items-count">0</span>)</span>
-          <span id="cart-items-total">0 Ft</span>
+        <div id="results-empty" class="empty-state" hidden>
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <p>Nincs találat ehhez a kereséshez.</p>
+          <p class="muted">Próbálj másik címet, szerzőt, vagy vegyél le egy szűrőt.</p>
         </div>
       </div>
+    </section>
 
-      <button id="compare-btn" class="btn btn-primary btn-block" disabled>Legolcsóbb összeállítás keresése</button>
+    <aside class="col-cart" id="cart-panel" aria-label="Kosár">
+      <div class="cart-card">
+        <div class="cart-card-head">
+          <h2>Kosár</h2>
+          <span id="cart-count" class="pill">0</span>
+          <button id="cart-close" class="cart-close" aria-label="Kosár bezárása">✕</button>
+        </div>
+
+        <ul id="cart" class="cart-list"></ul>
+
+        <div id="cart-empty" class="cart-empty-state">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="21" r="1.3"/><circle cx="18" cy="21" r="1.3"/><path d="M2.5 3h2.2l2.1 11.2A2 2 0 0 0 8.76 16h8.9a2 2 0 0 0 1.96-1.6L21 7H6"/></svg>
+          <p>Még nincs könyv a kosaradban.</p>
+          <p class="muted">Keress rá egy címre vagy szerzőre, és add hozzá.</p>
+        </div>
+
+        <div id="cart-summary" class="cart-summary" hidden>
+          <div class="cart-summary-row">
+            <span>Könyvek (<span id="cart-items-count">0</span>)</span>
+            <span id="cart-items-total">0 Ft</span>
+          </div>
+        </div>
+
+        <button id="compare-btn" class="btn btn-primary btn-block" disabled>Legolcsóbb összeállítás keresése</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap feature-section">
+  <div class="feature-grid">
+    <div class="feature-copy">
+      <h2>Nem csak egy könyvet.<br>Az egész kosaradat optimalizáljuk.</h2>
+      <p>Előfordulhat, hogy az egyik könyv az egyik webshopban, a másik pedig egy másik könyvesboltban olcsóbb. A Könyvárkereső segít megtalálni a legkedvezőbb teljes vásárlási összeállítást, a szállítási költségeket is figyelembe véve.</p>
+      <a href="#kereso" class="btn btn-primary feature-cta">Próbáld ki most</a>
     </div>
-  </aside>
+    <div class="feature-mockup" id="feature-mockup" aria-hidden="true">
+      <p class="muted">Példa betöltése…</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <h2>Kezdd el a következő könyves kalandodat!</h2>
+    <p>Néhány kattintás, és már tudhatod, hol vásárolhatod meg könyveidet a legjobb áron.</p>
+    <a href="#kereso" class="btn btn-cta">Könyvek keresése</a>
+  </div>
+</section>
+
+<section class="wrap faq-section">
+  <h2 class="section-heading center">Gyakori kérdések</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span>Hogyan működik a Könyvárkereső?</span>
+        <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer" hidden><p>Beírod egy könyv címét vagy szerzőjét, hozzáadod a kosaradhoz (akár többet is), majd a rendszer kiszámolja, melyik bolt vagy boltkombináció a legolcsóbb — a szállítási díjakkal együtt.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span>Milyen könyvesboltok árait hasonlítja össze?</span>
+        <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer" hidden><p>Jelenleg a Booksi (booksi.hu) valódi, élő árfeedjét dolgozzuk fel. A többi feltüntetett bolt (Libri, Líra, Bookline, Alexandra, Book24, Antikvárium.hu) egyelőre demó, illusztratív adatokkal szerepel, amíg nem kötünk be hozzájuk is valódi árfeedet.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span>A szállítási költségeket is figyelembe veszi?</span>
+        <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer" hidden><p>Igen — minden bolt saját szállítási díját és (ha van) ingyenes szállítási küszöbét is figyelembe veszi az optimalizáláskor, nem csak a könyvek árát.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span>Hogyan találja meg a legolcsóbb könyvkosarat?</span>
+        <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer" hidden><p>Egzakt matematikai optimalizálással — nem csak könyvenként nézi a legolcsóbb árat, hanem kiszámolja, melyik bolt-kombináció adja a legalacsonyabb végösszeget, és több alternatívát is megmutat (pl. legkevesebb boltból, vagy egy adott boltnál a hiányzó könyvek nélkül).</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span>Közvetlenül itt tudok könyvet vásárolni?</span>
+        <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer" hidden><p>Nem — a Könyvárkereső nem bonyolít le vásárlást. A legjobb ajánlat megtalálása után a bolt saját oldalára navigálunk, ott tudod befejezni a vásárlást.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">
+        <span>Milyen gyakran frissülnek az árak?</span>
+        <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="faq-answer" hidden><p>A Booksi valódi adatai a feed frissítésekor (jelenleg kézzel futtatott importtal) frissülnek. A demó boltok árai egyelőre nem valós, illusztratív adatok, és csak a fejlesztés szemléltetésére szolgálnak.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap about-section" id="rolunk">
+  <h2 class="section-heading center">Rólunk</h2>
+  <p class="about-text">A Könyvárkereső egy önálló fejlesztésű projekt, amely bemutatja, hogyan lehet egy valós könyvesbolt (Booksi) árfeedjét és egy saját fejlesztésű, szállítási költséget is figyelembe vevő kosár-optimalizálót egyetlen, letisztult felületen összekapcsolni. A projekt forráskódja nyíltan elérhető.</p>
+  <a class="about-link" href="https://github.com/valiczko248/konyvarkereso.hu" target="_blank" rel="noopener">A projekt a GitHubon →</a>
+</section>
+
 </main>
 
 <div id="cart-scrim" class="scrim" hidden></div>
 
 <div id="toast" class="toast" hidden></div>
 
-<footer class="site-footer">
-  <div class="wrap">
+<footer class="site-footer-full">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="/">
+        <span class="logo-mark">K</span>
+        <span>Könyv<span class="accent">árkereső</span></span>
+      </a>
+      <p class="muted">Könyv-árösszehasonlító, szállítási díjjal együtt számolt, optimalizált kosárral.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigáció</h4>
+      <a href="#kereso">Könyvkereső</a>
+      <a href="#hogyan-mukodik">Hogyan működik?</a>
+      <a href="#rolunk">Rólunk</a>
+    </div>
+    <div class="footer-col">
+      <h4>Kapcsolat</h4>
+      <a href="https://github.com/valiczko248/konyvarkereso.hu" target="_blank" rel="noopener">GitHub repó</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
     <p class="muted">⚠️ A Booksi (booksi.hu) ajánlatai valódi, feedből importált árak és készletadatok. A többi feltüntetett bolt és ár jelenleg demó, illusztratív adat, nem valós bolti ár. Vásárlás előtt mindig ellenőrizd az árat a bolt saját oldalán.</p>
+    <p class="muted">© <span id="footer-year"></span> Könyvárkereső — demó/portfólió projekt.</p>
   </div>
 </footer>
 

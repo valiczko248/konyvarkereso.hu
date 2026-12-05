@@ -252,9 +252,36 @@ async function loadStats() {
       $("#stat-savings").hidden = false;
     }
     $("#stats-strip").hidden = false;
+    renderFeatureMockup(d.samplePlan);
   } catch {
     /* statisztika nélkül is használható marad az oldal */
+    $("#feature-mockup").innerHTML = "";
   }
+}
+
+// ---------- "teljes kosár optimalizáció" szekció illusztrációja ----------
+// Valódi, a heti válogatásból számolt minta — nem kitalált könyvek/árak.
+function renderFeatureMockup(samplePlan) {
+  const box = $("#feature-mockup");
+  if (!samplePlan || !samplePlan.merchants.length) {
+    box.innerHTML = "";
+    return;
+  }
+  box.innerHTML = `
+    <div class="mockup-head">
+      <span>Példa: ${samplePlan.bookCount} könyv a kosárban</span>
+    </div>
+    ${samplePlan.merchants
+      .map(
+        (m) => `<div class="mockup-shop">
+          <div class="mockup-shop-head"><span>${esc(m.name)}</span><span class="muted">${m.books.length} könyv</span></div>
+          ${m.books.map((b) => `<div class="mockup-row"><span>${esc(b.title)}</span><span>${ft(b.priceHuf)}</span></div>`).join("")}
+          <div class="mockup-row muted"><span>Szállítás</span><span>${m.shippingHuf ? ft(m.shippingHuf) : "ingyenes"}</span></div>
+        </div>`
+      )
+      .join("")}
+    <div class="mockup-total"><span>Legolcsóbb összeállítás</span><span>${ft(samplePlan.totalHuf)}</span></div>
+  `;
 }
 
 // ---------- élő javaslatok (gépelés közben) ----------
@@ -471,8 +498,25 @@ $("#cart-toggle").addEventListener("click", openCartPanel);
 $("#cart-close").addEventListener("click", closeCartPanel);
 $("#cart-scrim").addEventListener("click", closeCartPanel);
 
+// ---------- fejléc "Kezdj keresni" — görgetés + fókusz a keresőmezőre ----------
+$("#header-cta").addEventListener("click", () => {
+  setTimeout(() => $("#q").focus(), 350);
+});
+
+// ---------- GYIK ----------
+$$(".faq-question").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const item = btn.closest(".faq-item");
+    const answer = item.querySelector(".faq-answer");
+    const open = !answer.hidden;
+    answer.hidden = open;
+    btn.setAttribute("aria-expanded", String(!open));
+  });
+});
+
 // ---------- indulás ----------
 async function init() {
+  $("#footer-year").textContent = new Date().getFullYear();
   renderCart();
   await ensureCartBooksKnown();
   renderCart();
