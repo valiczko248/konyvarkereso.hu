@@ -357,13 +357,21 @@ function renderCompareResult(result) {
         <div>Szállítás: <b>${best.shippingCostHuf ? ft(best.shippingCostHuf) : "0 Ft"}</b></div>
       </div>
       ${
-        saving > 0
+        // Ezt a sort csak akkor mutatjuk, ha NINCS más, ténylegesen választható
+        // alternatíva a képernyőn (lásd lent a fülek) — különben két, egymáshoz
+        // hasonlónak tűnő, de eltérő dologhoz tartozó szám zavaró lenne (az egyik
+        // egy valódi alternatíva, a másik egy nem választható, elméleti alap).
+        result.plans.length === 1 && saving > 0
           ? `<div class="best-plan-savings">💡 Ha minden könyvet külön, optimalizálás nélkül a könyvenként legolcsóbb boltból rendelnél, ${ft(result.simpleWithShippingHuf)}-ot fizetnél szállítással együtt — ezzel az összeállítással ${ft(saving)}-tal kevesebbet.</div>`
           : ""
       }
     </div>
 
-    ${result.plans.length > 1 ? `<div class="plan-tabs" role="tablist">${tabsHtml}</div>` : ""}
+    ${
+      result.plans.length > 1
+        ? `<h3 class="plan-tabs-heading">Hogyan alakulna másképp?</h3><div class="plan-tabs" role="tablist">${tabsHtml}</div>`
+        : ""
+    }
 
     <div id="plan-detail">${planShopRows(result, result.plans.find((p) => p.kind === activePlanKind))}</div>
 
