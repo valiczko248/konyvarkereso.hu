@@ -2,9 +2,10 @@ const express = require("express");
 const db = require("../db");
 const {
   optimizeSimple,
+  optimizeSimpleWithShipping,
   optimizeWithShipping,
   optimizeFewestShops,
-  optimizeSingleShop,
+  optimizeAnchoredByMerchant,
   coverageReport,
 } = require("../optimizer");
 
@@ -29,7 +30,9 @@ router.post("/compare", (req, res, next) => {
     }
 
     const uniqueBookIds = [...new Set(rawBookIds)];
-    const bookTitles = Object.fromEntries(db.getBooks(uniqueBookIds).map((b) => [b.id, b.title]));
+    const books = db.getBooks(uniqueBookIds);
+    const bookTitles = Object.fromEntries(books.map((b) => [b.id, b.title]));
+    const bookCovers = Object.fromEntries(books.map((b) => [b.id, b.coverImageUrl]));
     const offers = db.getOffers(uniqueBookIds);
     const merchants = db.getMerchants();
 
@@ -56,34 +59,42 @@ router.post("/compare", (req, res, next) => {
     let simple = null;
     let optimized = null;
     let fewestShops = null;
-    let singleShop = null;
+    let simpleWithShipping = null;
+    const anchoredPlans = [];
     if (usableVirtualIds.length > 0) {
       simple = optimizeSimple(usableVirtualIds, virtualOffers);
       optimized = optimizeWithShipping(usableVirtualIds, virtualOffers, merchants);
       fewestShops = optimizeFewestShops(usableVirtualIds, virtualOffers, merchants);
-      singleShop = optimizeSingleShop(usableVirtualIds, virtualOffers, merchants);
-    }
-    const coverage = coverageReport(uniqueBookIds, offers, merchants);
-
-    // A "naiv" (könyvenként legolcsóbb bolt) összeállítás valós költsége szállítással
-    let simpleWithShippingHuf = null;
-    if (simple) {
-      simpleWithShippingHuf = simple.booksCostHuf;
-      for (const [m, sub] of Object.entries(simple.perMerchantSubtotal)) {
-        const mm = merchants[m];
-        const free = mm.freeShippingThresholdHuf != null && sub >= mm.freeShippingThresholdHuf;
-        if (!free) simpleWithShippingHuf += mm.shippingFeeHuf || 0;
+      simpleWithShipping = optimizeSimpleWithShipping(usableVirtualIds, virtualOffers, merchants);
+      // Minden olyan boltra, ahol legalább 1 kért könyv kapható, megnézzük:
+      // "mi lenne, ha elsősorban onnan rendelnél" — a hiányzó könyveket a
+      // könyvenkénti legolcsóbb (más) boltból pótolva. Ez adja a teljes,
+      // ár szerint rendezhető listát, részleges lefedettséggel is.
+      for (const merchantId of Object.keys(merchants)) {
+        const anchored = optimizeAnchoredByMerchant(merchantId, usableVirtualIds, virtualOffers, merchants);
+        if (anchored) anchoredPlans.push(anchored);
       }
     }
+    const coverage = coverageReport(uniqueBookIds, offers, merchants);
+    const simpleWithShippingHuf = simpleWithShipping ? simpleWithShipping.totalCostHuf : null;
 
     // Megjelenítésre kész, deduplikált alternatívák, a legjobbtól a legrosszabbig.
     const plans = [];
     if (optimized) plans.push({ kind: "cheapest", label: "Legolcsóbb teljes összeállítás", ...optimized });
-    if (fewestShops && !sameAssignment(fewestShops, optimized)) {
+    if (fewestShops && !plans.some((p) => sameAssignment(p, fewestShops))) {
       plans.push({ kind: "fewest_shops", label: "Legkevesebb webshopból", ...fewestShops });
     }
-    if (singleShop && !plans.some((p) => sameAssignment(p, singleShop))) {
-      plans.push({ kind: "single_shop", label: "Egyetlen webshopból", ...singleShop });
+    for (const anchored of anchoredPlans) {
+      if (plans.some((p) => sameAssignment(p, anchored))) continue;
+      const merchantName = merchants[anchored.anchorMerchantId].name;
+      plans.push({
+        kind: `anchor_${anchored.anchorMerchantId}`,
+        label:
+          anchored.anchorMissingCount === 0
+            ? `Minden a(z) ${merchantName}-nál`
+            : `${merchantName}, ami kapható (+${anchored.anchorMissingCount} könyv máshonnan)`,
+        ...anchored,
+      });
     }
     plans.sort((a, b) => a.totalCostHuf - b.totalCostHuf);
     const bestTotal = plans.length ? plans[0].totalCostHuf : null;
@@ -105,6 +116,7 @@ router.post("/compare", (req, res, next) => {
 
     res.json({
       bookTitles,
+      bookCovers,
       virtualToBook,
       missingBookIds,
       simple,

@@ -3,14 +3,19 @@
 // szerverben éljen — ez kell a Vercel + (később) cPanel hordozhatósághoz.
 //
 // Stratégiák, ugyanazon az offer-adaton:
-//   optimizeSimple()       — legolcsóbb bolt könyvenként, szállítás nélkül
-//   optimizeWithShipping() — egzakt MIP (javascript-lp-solver), szállítási
-//                            díjat és ingyenes szállítási küszöböt is
-//                            figyelembe vevő, teljes összeg szerinti optimalizálás
-//   optimizeFewestShops()  — ugyanaz, de előbb a lehető legkevesebb boltra
-//                            szorítva, és csak azon belül a legolcsóbb
-//   optimizeSingleShop()   — a legolcsóbb olyan egyetlen bolt, amely az
-//                            összes könyvet tartalmazza (ha van ilyen)
+//   optimizeSimple()             — legolcsóbb bolt könyvenként, szállítás nélkül
+//   optimizeSimpleWithShipping() — ugyanaz, de a tényleges (szállítással
+//                                  együttes) költséggel — ez az "alap",
+//                                  amihez a megtakarítást mérjük
+//   optimizeWithShipping()       — egzakt MIP (javascript-lp-solver), szállítási
+//                                  díjat és ingyenes szállítási küszöböt is
+//                                  figyelembe vevő, teljes összeg szerinti optimalizálás
+//   optimizeFewestShops()        — ugyanaz, de előbb a lehető legkevesebb boltra
+//                                  szorítva, és csak azon belül a legolcsóbb
+//   optimizeAnchoredByMerchant() — "mi lenne, ha elsősorban ennél a
+//                                  boltnál rendelnél" — a hiányzó
+//                                  könyveket máshonnan egészíti ki, így
+//                                  részleges lefedettségnél is ad tervet
 
 const solver = require("javascript-lp-solver");
 
@@ -261,44 +266,87 @@ function optimizeFewestShops(bookIds, offers, merchants) {
 }
 
 /**
- * A legolcsóbb egyetlen bolt, amelyik az összes könyvet tartalmazza.
- * @returns {object|null} null, ha nincs olyan bolt, amely mindet lefedi
+ * Könyvenként a legolcsóbb bolt (mint optimizeSimple), de a TÉNYLEGES,
+ * szállítással együttes költséggel — ez nem egzakt optimalizálás, csak
+ * az "mi lenne, ha senki sem optimalizálna" alapérték, amihez a
+ * ténylegesen kínált tervek megtakarítását mérjük.
  */
-function optimizeSingleShop(bookIds, offers, merchants) {
-  const relevantOffers = offers.filter((o) => bookIds.includes(o.bookId));
-  const merchantIds = [...new Set(relevantOffers.map((o) => o.merchantId))];
-
-  let best = null;
-  for (const merchantId of merchantIds) {
+function optimizeSimpleWithShipping(bookIds, offers, merchants) {
+  const simple = optimizeSimple(bookIds, offers);
+  const perMerchantShipping = {};
+  for (const merchantId of simple.merchantsUsed) {
     const merchant = merchants[merchantId];
-    const merchantOffers = relevantOffers.filter((o) => o.merchantId === merchantId);
-    const coveredIds = new Set(merchantOffers.map((o) => o.bookId));
-    if (bookIds.some((b) => !coveredIds.has(b))) continue; // ez a bolt nem fedi le mindet
-
-    const assignment = {};
-    let subtotal = 0;
-    for (const b of bookIds) {
-      const cheapest = merchantOffers
-        .filter((o) => o.bookId === b)
-        .reduce((a, c) => (c.priceHuf < a.priceHuf ? c : a));
-      subtotal += cheapest.priceHuf;
-      assignment[b] = merchantId;
-    }
-    const free = merchant.freeShippingThresholdHuf != null && subtotal >= merchant.freeShippingThresholdHuf;
-    const shipping = free ? 0 : merchant.shippingFeeHuf || 0;
-
-    const plan = {
-      totalCostHuf: subtotal + shipping,
-      booksCostHuf: subtotal,
-      shippingCostHuf: shipping,
-      assignment,
-      merchantsUsed: [merchantId],
-      perMerchantSubtotal: { [merchantId]: subtotal },
-      perMerchantShipping: { [merchantId]: shipping },
-    };
-    if (!best || plan.totalCostHuf < best.totalCostHuf) best = plan;
+    const sub = simple.perMerchantSubtotal[merchantId];
+    const free = merchant.freeShippingThresholdHuf != null && sub >= merchant.freeShippingThresholdHuf;
+    perMerchantShipping[merchantId] = free ? 0 : merchant.shippingFeeHuf || 0;
   }
-  return best;
+  const shippingCost = Object.values(perMerchantShipping).reduce((a, b) => a + b, 0);
+  return {
+    totalCostHuf: simple.booksCostHuf + shippingCost,
+    booksCostHuf: simple.booksCostHuf,
+    shippingCostHuf: shippingCost,
+    assignment: simple.assignment,
+    merchantsUsed: simple.merchantsUsed,
+    perMerchantSubtotal: simple.perMerchantSubtotal,
+    perMerchantShipping,
+  };
+}
+
+/**
+ * "Mi lenne, ha elsősorban ennél a boltnál rendelnél?" — mindent, amit
+ * a megadott bolt kínál, onnan vesz meg (a bolt saját legolcsóbb árán);
+ * amit nem, azt a könyvenkénti legolcsóbb (más) boltból egészíti ki.
+ * Akkor is ad értelmes tervet, ha a bolt nem fedi le az összes könyvet
+ * — ez a lényege: "ennél a boltnál X könyv nincs meg, de összességében
+ * még mindig jó ajánlat".
+ *
+ * @returns {object|null} null, ha a boltnak egyetlen kért könyvre sincs ajánlata
+ */
+function optimizeAnchoredByMerchant(merchantId, bookIds, offers, merchants) {
+  const merchantOffers = offers.filter((o) => o.merchantId === merchantId && bookIds.includes(o.bookId));
+  const coveredIds = [...new Set(merchantOffers.map((o) => o.bookId))];
+  if (coveredIds.length === 0) return null;
+
+  const merchant = merchants[merchantId];
+  const assignment = {};
+  let anchorSubtotal = 0;
+  for (const bookId of coveredIds) {
+    const cheapest = merchantOffers.filter((o) => o.bookId === bookId).reduce((a, c) => (c.priceHuf < a.priceHuf ? c : a));
+    assignment[bookId] = merchantId;
+    anchorSubtotal += cheapest.priceHuf;
+  }
+  const anchorFree = merchant.freeShippingThresholdHuf != null && anchorSubtotal >= merchant.freeShippingThresholdHuf;
+  const perMerchantSubtotal = { [merchantId]: anchorSubtotal };
+  const perMerchantShipping = { [merchantId]: anchorFree ? 0 : merchant.shippingFeeHuf || 0 };
+
+  const missingIds = bookIds.filter((b) => !coveredIds.includes(b));
+  if (missingIds.length > 0) {
+    const rest = optimizeSimpleWithShipping(missingIds, offers, merchants);
+    Object.assign(assignment, rest.assignment);
+    for (const [m, sub] of Object.entries(rest.perMerchantSubtotal)) {
+      perMerchantSubtotal[m] = (perMerchantSubtotal[m] || 0) + sub;
+    }
+    for (const [m, ship] of Object.entries(rest.perMerchantShipping)) {
+      perMerchantShipping[m] = (perMerchantShipping[m] || 0) + ship;
+    }
+  }
+
+  const merchantsUsed = Object.keys(perMerchantSubtotal).sort();
+  const booksCost = Object.values(perMerchantSubtotal).reduce((a, b) => a + b, 0);
+  const shippingCost = Object.values(perMerchantShipping).reduce((a, b) => a + b, 0);
+
+  return {
+    totalCostHuf: booksCost + shippingCost,
+    booksCostHuf: booksCost,
+    shippingCostHuf: shippingCost,
+    assignment,
+    merchantsUsed,
+    perMerchantSubtotal,
+    perMerchantShipping,
+    anchorMerchantId: merchantId,
+    anchorCoveredCount: coveredIds.length,
+    anchorMissingCount: missingIds.length,
+  };
 }
 
 /**
@@ -335,8 +383,9 @@ function coverageReport(bookIds, offers, merchants) {
 
 module.exports = {
   optimizeSimple,
+  optimizeSimpleWithShipping,
   optimizeWithShipping,
   optimizeFewestShops,
-  optimizeSingleShop,
+  optimizeAnchoredByMerchant,
   coverageReport,
 };

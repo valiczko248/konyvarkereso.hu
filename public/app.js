@@ -271,140 +271,6 @@ function addToCart(id, title) {
   toast(`Hozzáadva a kosárhoz: ${title}`);
 }
 
-// ---------- összehasonlítási eredmények (overlay) ----------
-const PLAN_LABELS = {
-  cheapest: "Legolcsóbb teljes összeállítás",
-  fewest_shops: "Legkevesebb webshopból",
-  single_shop: "Egyetlen webshopból",
-};
-
-let lastCompare = null;
-let activePlanKind = null;
-
-function planShopRows(result, plan) {
-  const byShop = {};
-  for (const [vid, m] of Object.entries(plan.assignment)) (byShop[m] = byShop[m] || []).push(vid);
-
-  return Object.entries(byShop)
-    .map(([m, vids]) => {
-      const info = result.merchants[m] || { name: m, homepageUrl: "#" };
-      const rows = vids
-        .map((vid) => {
-          const realId = result.virtualToBook[vid] || vid;
-          const title = result.bookTitles[realId] || realId;
-          const offer = result.offers.find((o) => o.bookId === realId && o.merchantId === m);
-          return `<tr><td>${esc(title)}</td><td class="r">${offer ? ft(offer.priceHuf) : "—"}</td></tr>`;
-        })
-        .join("");
-      const shipping = plan.perMerchantShipping[m] || 0;
-      const subtotal = plan.perMerchantSubtotal[m] || 0;
-      const total = subtotal + shipping;
-      return `<div class="shop-block">
-        <div class="shop-block-head">
-          <div class="shop-badge" style="--shop-c:${shopColor(m)}">${esc(initials(info.name))}</div>
-          <div class="shop-block-title"><strong>${esc(info.name)}${info.real ? ` <span class="real-badge inline">✓ valós</span>` : ""}</strong><span class="muted">${vids.length} könyv</span></div>
-        </div>
-        <table>${rows}</table>
-        <div class="shop-block-foot"><span>Részösszeg</span><span>${ft(subtotal)}</span></div>
-        <div class="shop-block-foot"><span>Szállítás</span><span>${shipping ? ft(shipping) : "ingyenes"}</span></div>
-        <div class="shop-block-foot total"><span>Összesen</span><span>${ft(total)}</span></div>
-        <div class="shop-block-cta">
-          <a class="btn btn-ghost btn-sm" href="${esc(info.homepageUrl)}" target="_blank" rel="noopener">Tovább a(z) ${esc(info.name)} oldalára →</a>
-        </div>
-      </div>`;
-    })
-    .join("");
-}
-
-function renderCompareResult(result) {
-  lastCompare = result;
-  const box = $("#overlay-content");
-
-  if (!result.plans || result.plans.length === 0) {
-    box.innerHTML = `<h2 class="overlay-title">Nincs elérhető ajánlat</h2>
-      <p class="result-error">Erre a kosárra most egyetlen boltban sincs ajánlat.</p>`;
-    return;
-  }
-
-  const best = result.plans[0];
-  activePlanKind = activePlanKind && result.plans.some((p) => p.kind === activePlanKind) ? activePlanKind : best.kind;
-  const saving = result.simpleWithShippingHuf != null ? result.simpleWithShippingHuf - best.totalCostHuf : 0;
-
-  const tabsHtml = result.plans
-    .map(
-      (p) => `<button class="plan-tab${p.kind === activePlanKind ? " active" : ""}" data-plan="${p.kind}" type="button">
-        <span class="plan-tab-label">${esc(PLAN_LABELS[p.kind] || p.label)}</span>
-        <span class="plan-tab-amount">${ft(p.totalCostHuf)}</span>
-        <span class="plan-tab-diff${p.differenceFromBestHuf === 0 ? " best" : ""}">${
-        p.differenceFromBestHuf === 0 ? "legolcsóbb" : `+${ft(p.differenceFromBestHuf)}`
-      } · ${p.merchantsUsed.length} bolt</span>
-      </button>`
-    )
-    .join("");
-
-  box.innerHTML = `
-    <h2 class="overlay-title">A legolcsóbb vásárlási összeállítás</h2>
-    <div class="best-plan-card">
-      <div class="best-plan-top">
-        <div>
-          <div class="best-plan-label">Végösszeg</div>
-          <div class="best-plan-amount">${ft(best.totalCostHuf)}</div>
-        </div>
-        <div class="best-plan-shops">${best.merchantsUsed.length} webshopból</div>
-      </div>
-      <div class="best-plan-breakdown">
-        <div>Könyvek: <b>${ft(best.booksCostHuf)}</b></div>
-        <div>Szállítás: <b>${best.shippingCostHuf ? ft(best.shippingCostHuf) : "0 Ft"}</b></div>
-      </div>
-      ${
-        // Ezt a sort csak akkor mutatjuk, ha NINCS más, ténylegesen választható
-        // alternatíva a képernyőn (lásd lent a fülek) — különben két, egymáshoz
-        // hasonlónak tűnő, de eltérő dologhoz tartozó szám zavaró lenne (az egyik
-        // egy valódi alternatíva, a másik egy nem választható, elméleti alap).
-        result.plans.length === 1 && saving > 0
-          ? `<div class="best-plan-savings">💡 Ha minden könyvet külön, optimalizálás nélkül a könyvenként legolcsóbb boltból rendelnél, ${ft(result.simpleWithShippingHuf)}-ot fizetnél szállítással együtt — ezzel az összeállítással ${ft(saving)}-tal kevesebbet.</div>`
-          : ""
-      }
-    </div>
-
-    ${
-      result.plans.length > 1
-        ? `<h3 class="plan-tabs-heading">Hogyan alakulna másképp?</h3><div class="plan-tabs" role="tablist">${tabsHtml}</div>`
-        : ""
-    }
-
-    <div id="plan-detail">${planShopRows(result, result.plans.find((p) => p.kind === activePlanKind))}</div>
-
-    ${result.missingBookIds.length ? `<div class="missing-note">⚠️ ${result.missingBookIds.length} könyvre jelenleg nincs elérhető ajánlat, ezért nem szerepel az összeállításban.</div>` : ""}
-  `;
-}
-
-function openOverlay() {
-  $("#results-overlay").hidden = false;
-  document.body.style.overflow = "hidden";
-}
-function closeOverlay() {
-  $("#results-overlay").hidden = true;
-  document.body.style.overflow = "";
-}
-
-async function compare() {
-  openOverlay();
-  $("#overlay-content").innerHTML = `<div class="result-loading"><div class="spinner"></div><p>A legjobb árösszeállítás keresése…</p></div>`;
-  try {
-    const bookIds = [];
-    for (const [id, v] of cart) for (let i = 0; i < v.qty; i++) bookIds.push(id);
-    const res = await api("/api/cart/compare", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ bookIds }),
-    });
-    renderCompareResult(res);
-  } catch (e) {
-    $("#overlay-content").innerHTML = `<h2 class="overlay-title">Hiba történt</h2><p class="result-error">${esc(e.message)}</p>`;
-  }
-}
-
 // ---------- kosár mobil fiók ----------
 function openCartPanel() {
   $("#cart-panel").classList.add("open");
@@ -494,23 +360,12 @@ $("#cart").addEventListener("click", (e) => {
   }
 });
 
-$("#compare-btn").addEventListener("click", compare);
-$("#overlay-close").addEventListener("click", closeOverlay);
-$("#results-overlay").addEventListener("click", (e) => {
-  if (e.target.id === "results-overlay") closeOverlay();
+$("#compare-btn").addEventListener("click", () => {
+  if (cart.size === 0) return;
+  window.location.href = "/eredmeny.html";
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    if (!$("#results-overlay").hidden) closeOverlay();
-    if ($("#cart-panel").classList.contains("open")) closeCartPanel();
-  }
-});
-$("#overlay-content").addEventListener("click", (e) => {
-  const tab = e.target.closest(".plan-tab");
-  if (tab && lastCompare) {
-    activePlanKind = tab.dataset.plan;
-    renderCompareResult(lastCompare);
-  }
+  if (e.key === "Escape" && $("#cart-panel").classList.contains("open")) closeCartPanel();
 });
 
 $("#cart-toggle").addEventListener("click", openCartPanel);
