@@ -20,12 +20,22 @@ const CATALOG_PATH = path.join(__dirname, "..", "data", "catalog.json");
 
 const PRODUCTS_URL = "https://booksi.hu/?booksi_pepita=products";
 const STOCK_URL = "https://booksi.hu/?booksi_pepita=stock";
+const LOGO_URL = "https://booksi.hu/wp-content/uploads/2026/01/Booksi-logo_.svg";
+const LOGO_PATH = path.join(__dirname, "..", "public", "logos", "booksi.svg");
 
 const MERCHANT = {
   id: "booksi",
   name: "Booksi",
   type: "new",
   homepageUrl: "https://booksi.hu",
+  // A bolt saját, nyilvános logója — mivel ez a mi egyetlen valódi
+  // (feedből importált) partnerünk, az ő saját logóját jelenítjük meg;
+  // a demó boltoknál (nincs valódi adatuk) szándékosan nem valódi
+  // márkalogó szerepel, csak egy semleges, színes monogram.
+  // A fájl helyben, a public/logos/ alatt van (lásd lent downloadLogo) —
+  // közvetlen hotlink a booksi.hu-ra nem működött megbízhatóan (feltehetően
+  // hotlink-védelem miatt <img>-ként más oldalról betöltve nem jelent meg).
+  logoUrl: "/logos/booksi.svg",
   // Legolcsóbb belföldi szállítási mód az ÁSZF szerint (FOXPOST / MPL
   // csomagautomata / PostaPont / postán maradó): 1490 Ft. Nincs
   // nyilvánosan rögzített, mindig érvényes ingyenes szállítási
@@ -61,9 +71,23 @@ function slugify(s) {
     .replace(/^-+|-+$/g, "");
 }
 
+// A logót helyben tároljuk (nem hotlinkeljük) — ld. a MERCHANT.logoUrl
+// kommentjét. Hiba esetén nem állítja le az importot, csak jelzi.
+async function downloadLogo() {
+  try {
+    const svg = await fetchText(LOGO_URL);
+    fs.mkdirSync(path.dirname(LOGO_PATH), { recursive: true });
+    fs.writeFileSync(LOGO_PATH, svg);
+    console.log("Booksi logó frissítve.");
+  } catch (err) {
+    console.warn("Nem sikerült frissíteni a Booksi logót (nem kritikus):", err.message);
+  }
+}
+
 async function main() {
   console.log("Booksi feed letöltése...");
   const [productsXml, stockXml] = await Promise.all([fetchText(PRODUCTS_URL), fetchText(STOCK_URL)]);
+  await downloadLogo();
 
   const products = parsePepitaCatalog(productsXml);
   const stockById = new Map(parsePepitaStock(stockXml).map((s) => [s.id, s]));

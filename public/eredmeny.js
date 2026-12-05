@@ -26,6 +26,16 @@ function shopColor(merchantId) {
   return SHOP_PALETTE[h % SHOP_PALETTE.length];
 }
 
+// Csak a valódi (feedből importált) partnereinknek van saját logónk —
+// a demó boltoknál szándékosan nem valódi márkalogó, csak egy semleges
+// monogram, hogy ne tűnjön úgy, mintha azokkal is valós megállapodásunk lenne.
+function shopLogoHtml(info, merchantId) {
+  if (info.logoUrl) {
+    return `<img class="shop-badge shop-badge-logo" src="${esc(info.logoUrl)}" alt="${esc(info.name)}" loading="lazy">`;
+  }
+  return `<div class="shop-badge" style="--shop-c:${shopColor(merchantId)}">${esc(initials(info.name))}</div>`;
+}
+
 function loadCart() {
   try {
     const raw = JSON.parse(localStorage.getItem("cart") || "[]");
@@ -45,7 +55,7 @@ async function api(path, opts) {
 const PLAN_LABELS = { cheapest: "Legolcsóbb teljes összeállítás", fewest_shops: "Legkevesebb webshopból" };
 const planLabel = (p) => PLAN_LABELS[p.kind] || p.label;
 
-// ---------- "mire lenne elég ennyi" — tényleges katalógusárral, nem kitalált ----------
+// ---------- "mire lenne elég ennyi" — tényleges katalógusárral és konkrét bolttal, nem kitalálva ----------
 async function pickFunComparisonBook(savings) {
   if (savings <= 0) return null;
   try {
@@ -53,7 +63,9 @@ async function pickFunComparisonBook(savings) {
     const candidates = data.books
       .filter((b) => b.minPriceHuf != null && b.minPriceHuf <= savings && b.minPriceHuf >= savings * 0.5)
       .sort((a, b) => b.minPriceHuf - a.minPriceHuf); // a megtakarításhoz legközelebb eső, alatta maradó ár
-    return candidates[0] || null;
+    const book = candidates[0];
+    if (!book || !book.offers.length) return null;
+    return { ...book, cheapestOffer: book.offers[0] }; // offers már ár szerint rendezve jön az API-ból
   } catch {
     return null;
   }
@@ -74,18 +86,37 @@ function shopBlockHtml(result, merchantId, vids) {
   return { info, rows };
 }
 
+function droppedBooksNoteHtml(result, plan) {
+  if (!plan.anchorMissingCount) return "";
+  const titlesHtml = plan.anchorMissingBookIds
+    .map((vid) => {
+      const realId = result.virtualToBook[vid] || vid;
+      const title = result.bookTitles[realId] || realId;
+      const coverUrl = result.bookCovers[realId];
+      return `<div class="dropped-book">${coverHtml(coverUrl, title, "row-cover")}<span>${esc(title)}</span></div>`;
+    })
+    .join("");
+  const merchantName = result.merchants[plan.anchorMerchantId]?.name || plan.anchorMerchantId;
+  const saveIfDropped = plan.totalCostHuf - plan.anchorOnlyTotalHuf;
+  return `<div class="drop-note">
+    <div class="drop-note-title">Ez a(z) ${esc(merchantName)} nem tartalmazza ezt a(z) ${plan.anchorMissingCount} könyvet:</div>
+    <div class="dropped-books">${titlesHtml}</div>
+    <div class="drop-note-text">Ha úgy döntesz, hogy ez(ek) most nem annyira fontos(ak), és csak a(z) ${esc(merchantName)}-nál maradsz, ${ft(plan.anchorOnlyTotalHuf)}-ot fizetnél — ${ft(saveIfDropped)}-tal kevesebbet, mint ha mindent megveszel.</div>
+  </div>`;
+}
+
 function planDetailHtml(result, plan) {
   const byShop = {};
   for (const [vid, m] of Object.entries(plan.assignment)) (byShop[m] = byShop[m] || []).push(vid);
 
-  return Object.entries(byShop)
+  const shopsHtml = Object.entries(byShop)
     .map(([m, vids]) => {
       const { info, rows } = shopBlockHtml(result, m, vids);
       const shipping = plan.perMerchantShipping[m] || 0;
       const subtotal = plan.perMerchantSubtotal[m] || 0;
       return `<div class="shop-block">
         <div class="shop-block-head">
-          <div class="shop-badge" style="--shop-c:${shopColor(m)}">${esc(initials(info.name))}</div>
+          ${shopLogoHtml(info, m)}
           <div class="shop-block-title"><strong>${esc(info.name)}${info.real ? ` <span class="real-badge inline">✓ valós</span>` : ""}</strong><span class="muted">${vids.length} könyv</span></div>
         </div>
         <table>${rows}</table>
@@ -98,6 +129,8 @@ function planDetailHtml(result, plan) {
       </div>`;
     })
     .join("");
+
+  return shopsHtml + droppedBooksNoteHtml(result, plan);
 }
 
 function rankedListHtml(result) {
@@ -114,7 +147,7 @@ function rankedListHtml(result) {
           </span>
           <span class="ranked-amount">
             <span class="ranked-price">${ft(p.totalCostHuf)}</span>
-            <span class="ranked-diff${best ? " best" : ""}">${best ? "legolcsóbb" : `+${ft(p.differenceFromBestHuf)}`}</span>
+            <span class="ranked-diff${best ? " best" : ""}">${best ? "legolcsóbb" : `${ft(p.differenceFromBestHuf)}-tal drágább`}</span>
           </span>
           <svg class="ranked-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -134,6 +167,8 @@ async function renderResult(result) {
   }
 
   const best = result.plans[0];
+  const worst = result.plans[result.plans.length - 1];
+  const spread = result.plans.length > 1 ? worst.totalCostHuf - best.totalCostHuf : 0;
   const savings = result.simpleWithShippingHuf != null ? Math.max(0, result.simpleWithShippingHuf - best.totalCostHuf) : 0;
   const funBook = await pickFunComparisonBook(savings);
 
@@ -143,15 +178,25 @@ async function renderResult(result) {
       : funBook
         ? `<div class="fun-comparison">
             ${coverHtml(funBook.coverImageUrl, funBook.title, "row-cover")}
-            <div class="fun-comparison-text">Ennyiért kábé meg is vehetnéd: <b>${esc(funBook.title)}</b> (kb. ${ft(funBook.minPriceHuf)})</div>
+            <div class="fun-comparison-text">Ennyiért meg is vehetnéd a(z) <b>${esc(funBook.cheapestOffer.merchantName)}</b> oldalán: <b>${esc(funBook.title)}</b> (${ft(funBook.cheapestOffer.priceHuf)})</div>
           </div>`
         : `<div class="fun-comparison"><div class="fun-comparison-text">Minden forint számít — ennyivel kevesebbet fizetsz, mint ha nem optimalizálnál.</div></div>`;
+
+  const missingHtml = result.missingBookIds.length
+    ? `<div class="missing-note">
+        <div>⚠️ Ezekre a könyvekre jelenleg sehol nincs elérhető ajánlat, ezért nem szerepelnek az összeállításban:</div>
+        <div class="dropped-books">${result.missingBookIds
+          .map((id) => `<div class="dropped-book">${coverHtml(result.bookCovers[id], result.bookTitles[id], "row-cover")}<span>${esc(result.bookTitles[id] || id)}</span></div>`)
+          .join("")}</div>
+      </div>`
+    : "";
 
   box.innerHTML = `
     <div class="savings-hero">
       <div class="savings-label">Ennyit spóroltál az optimalizálással</div>
       <div class="savings-amount">${ft(savings)}</div>
       ${funHtml}
+      ${spread > 0 ? `<p class="spread-note">A legolcsóbb és a legdrágább felsorolt összeállítás között <b>${ft(spread)}</b> a különbség.</p>` : ""}
     </div>
 
     <div class="best-plan-card">
@@ -171,7 +216,7 @@ async function renderResult(result) {
     <h2 class="ranked-list-heading">Minden lehetőség ár szerint (${result.plans.length})</h2>
     <div class="ranked-list" id="ranked-list">${rankedListHtml(result)}</div>
 
-    ${result.missingBookIds.length ? `<div class="missing-note">⚠️ ${result.missingBookIds.length} könyvre jelenleg nincs elérhető ajánlat, ezért nem szerepel az összeállításban.</div>` : ""}
+    ${missingHtml}
   `;
 
   $("#ranked-list").addEventListener("click", (e) => {

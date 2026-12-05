@@ -93,6 +93,7 @@ function renderBooks(books) {
           <div class="book-category-row">
             ${b.category ? `<span class="book-category">${esc(b.category)}</span>` : ""}
             ${hasReal ? `<span class="real-badge">✓ valós ár</span>` : ""}
+            ${b.minPriceHuf == null ? `<span class="no-offer-badge">⚠ nincs ajánlat</span>` : ""}
           </div>
           <h3 class="book-title">${esc(b.title)}</h3>
           <div class="book-author">${esc(b.authors.join(", "))}</div>
@@ -231,7 +232,7 @@ function renderCart() {
         ${cover(meta, "cart-row-cover")}
         <div class="cart-row-info">
           <div class="cart-row-title">${esc(meta.title || v.title)}</div>
-          <div class="cart-row-price">${meta.minPriceHuf != null ? `már ${ft(meta.minPriceHuf)}-tól` : "ár alatt nézd meg"}</div>
+          <div class="cart-row-price${meta.minPriceHuf == null ? " no-offer" : ""}">${meta.minPriceHuf != null ? `már ${ft(meta.minPriceHuf)}-tól` : "⚠ nincs elérhető ajánlat"}</div>
         </div>
         <div class="cart-qty">
           <button data-qty-dec="${esc(id)}" aria-label="Eggyel kevesebb" type="button">−</button>

@@ -54,6 +54,7 @@
    "name": "Booksi",
    "type": "new",
    "homepageUrl": "https://booksi.hu",
+   "logoUrl": "/logos/booksi.svg",
    "shippingFeeHuf": 1490,
    "freeShippingThresholdHuf": null,
    "dataSource": "real",
@@ -62,7 +63,7 @@
     "productsUrl": "https://booksi.hu/?booksi_pepita=products",
     "stockUrl": "https://booksi.hu/?booksi_pepita=stock"
    },
-   "lastImportedAt": "2026-12-04T16:13:29.467Z"
+   "lastImportedAt": "2026-12-05T19:13:31.446Z"
   }
  ],
  "books": [

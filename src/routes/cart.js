@@ -110,6 +110,7 @@ router.post("/compare", (req, res, next) => {
           homepageUrl: merchants[id].homepageUrl,
           type: merchants[id].type,
           real: merchants[id].dataSource === "real",
+          logoUrl: merchants[id].logoUrl || null,
         },
       ])
     );

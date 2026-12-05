@@ -346,6 +346,12 @@ function optimizeAnchoredByMerchant(merchantId, bookIds, offers, merchants) {
     anchorMerchantId: merchantId,
     anchorCoveredCount: coveredIds.length,
     anchorMissingCount: missingIds.length,
+    anchorMissingBookIds: missingIds,
+    // Ha valaki inkább kihagyná a hiányzó könyveket, és CSAK ennél a
+    // boltnál maradna: ennyit fizetne (a hiányzók nélkül).
+    anchorOnlyTotalHuf: anchorSubtotal + perMerchantShipping[merchantId],
+    anchorOnlySubtotalHuf: anchorSubtotal,
+    anchorOnlyShippingHuf: perMerchantShipping[merchantId],
   };
 }
 
