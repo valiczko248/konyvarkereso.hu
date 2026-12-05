@@ -158,13 +158,32 @@ img { max-width: 100%; display: block; }
 .suggestion-add:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 .suggestion-footer { padding: 10px 16px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); }
 
-.category-chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 26px; max-width: 760px; }
-.chip {
-  border: 1px solid var(--border); background: var(--surface); color: var(--heading); border-radius: 999px;
-  padding: 7px 15px; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+/* ---------- statisztika-csík (hero alatt) ---------- */
+.stats-strip { display: flex; gap: 0; justify-content: center; padding: 28px 24px 8px; text-align: center; flex-wrap: wrap; }
+.stat { flex: 1; min-width: 160px; padding: 0 20px; border-left: 1px solid var(--border); }
+.stat:first-child { border-left: none; }
+.stat-value { font-size: 26px; font-weight: 800; color: var(--primary); letter-spacing: -0.01em; }
+.stat-label { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+/* ---------- szűrőpanel ---------- */
+.filter-panel {
+  display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; margin-bottom: 24px;
 }
-.chip:hover { border-color: var(--primary); }
-.chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.filter-group { flex: 1; min-width: 180px; }
+.filter-group-head h3 { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 10px; }
+.filter-checkboxes { display: flex; flex-wrap: wrap; gap: 6px 14px; max-height: 92px; overflow-y: auto; }
+.filter-check { display: flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; white-space: nowrap; }
+.filter-check input { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; }
+.filter-clear {
+  flex: none; align-self: center; border: none; background: none; color: var(--text-muted); font-size: 13px;
+  font-weight: 600; cursor: pointer; text-decoration: underline;
+}
+.filter-clear:hover { color: var(--danger); }
+
+/* ---------- heti válogatás / keresési fejléc ---------- */
+.section-heading { font-size: 18px; font-weight: 800; margin: 4px 0 4px; }
+.section-sub { font-size: 13.5px; margin: 0 0 16px; }
 
 /* ---------- main layout ---------- */
 .main-grid { display: grid; grid-template-columns: 1fr 340px; gap: 28px; padding: 8px 24px 64px; align-items: start; }
@@ -172,7 +191,7 @@ img { max-width: 100%; display: block; }
 .results-title { font-size: 16px; font-weight: 700; color: var(--text-muted); margin: 0; }
 
 /* ---------- book grid / card ---------- */
-.book-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.book-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .book-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
   padding: 16px; display: flex; gap: 14px; transition: box-shadow 0.15s ease, border-color 0.15s ease;
@@ -391,7 +410,8 @@ img { max-width: 100%; display: block; }
   .search-icon { order: 0; }
   .search-box button { order: 2; width: 100%; margin-top: 8px; }
   .wrap { padding: 0 16px; }
-  .overlay { padding: 0; align-items: flex-end; }
-  .overlay-panel { border-radius: var(--radius-lg) var(--radius-lg) 0 0; max-height: 92vh; padding: 24px 18px; }
   .best-plan-amount { font-size: 28px; }
+  .stats-strip { gap: 14px 0; }
+  .stat { border-left: none; flex-basis: 100%; padding: 10px 0; border-top: 1px solid var(--border); }
+  .stat:first-child { border-top: none; padding-top: 0; }
 }

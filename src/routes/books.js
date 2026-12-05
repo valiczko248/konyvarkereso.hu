@@ -1,8 +1,17 @@
 const express = require("express");
 const db = require("../db");
+const { optimizeWithShipping, optimizeSimpleWithShipping } = require("../optimizer");
 
 const router = express.Router();
 const merchants = db.getMerchants();
+
+// "category=Sci-fi,Fantasy" vagy "merchants=libri,lira" — vesszővel
+// elválasztott lista, több kiválasztható érték (checkbox-szűrőkhöz).
+const parseList = (v) =>
+  String(v || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
 
 const toDto = (b) => ({
   id: b.id,
@@ -25,9 +34,11 @@ const toDto = (b) => ({
     .sort((x, y) => x.priceHuf - y.priceHuf),
 });
 
-// GET /api/books?category=... — teljes (demó) katalógus
+// GET /api/books?category=...&merchants=... — szűrt katalógus (checkbox-szűrők)
 router.get("/", (req, res) => {
-  res.json({ books: db.listBooks(req.query.category).map(toDto) });
+  const categories = parseList(req.query.category);
+  const merchantIds = parseList(req.query.merchants);
+  res.json({ books: db.listBooks(categories, merchantIds).map(toDto) });
 });
 
 // GET /api/books/categories
@@ -35,11 +46,58 @@ router.get("/categories", (req, res) => {
   res.json({ categories: db.listCategories() });
 });
 
-// GET /api/books/search?q=harry — cím vagy szerző alapján, ékezet-függetlenül
+// GET /api/books/merchants — a bolt-szűrő checkbox-listájához
+router.get("/merchants", (req, res) => {
+  res.json({ merchants: db.listMerchants() });
+});
+
+// GET /api/books/by-ids?ids=a,b,c — a kosár soraihoz kell (cím, ár, borító),
+// amikor egy könyv épp nincs a heti válogatásban vagy a friss keresésben.
+router.get("/by-ids", (req, res) => {
+  res.json({ books: db.getBooks(parseList(req.query.ids)).map(toDto) });
+});
+
+// GET /api/books/search?q=harry&category=...&merchants=... — cím vagy
+// szerző alapján, ékezet-független; minden találat (kiadás/cím) megjelenik.
 router.get("/search", (req, res) => {
   const q = String(req.query.q || "").trim();
+  const categories = parseList(req.query.category);
+  const merchantIds = parseList(req.query.merchants);
   if (q.length < 2) return res.json({ books: [] });
-  res.json({ books: db.searchBooks(q, req.query.category).map(toDto) });
+  res.json({ books: db.searchBooks(q, categories, merchantIds).map(toDto) });
+});
+
+// GET /api/books/featured — "heti válogatás": determinisztikusan, hetente
+// váltakozó minta a katalógusból (nincs valós keresési statisztikánk,
+// ezért ezt szándékosan válogatásként mutatjuk, nem "sokan keresték"-ként).
+router.get("/featured", (req, res) => {
+  const ids = db.weeklyPickIds(9);
+  const byId = new Map(db.getBooks(ids).map((b) => [b.id, toDto(b)]));
+  res.json({ books: ids.map((id) => byId.get(id)).filter(Boolean) });
+});
+
+// GET /api/books/stats — valós katalógus-számok a főoldalra, plusz egy
+// valós (nem kitalált) példa-megtakarítás: ugyanazon a heti válogatáson
+// számolva, amit a /featured is mutat — tehát nem egy kézzel válogatott,
+// a lehető legnagyobb számot hozó kosár.
+router.get("/stats", (req, res) => {
+  const bookCount = db.booksWithOffers().length;
+  const merchantCount = db.listMerchants().length;
+
+  let exampleSavingsHuf = null;
+  try {
+    const sampleIds = db.weeklyPickIds(9);
+    const offers = db.getOffers(sampleIds);
+    const merchantsMap = db.getMerchants();
+    const naive = optimizeSimpleWithShipping(sampleIds, offers, merchantsMap);
+    const best = optimizeWithShipping(sampleIds, offers, merchantsMap);
+    const saving = naive.totalCostHuf - best.totalCostHuf;
+    if (saving > 0) exampleSavingsHuf = saving;
+  } catch {
+    // Ha a minta valamiért nem számolható (pl. túl kevés ajánlat), inkább kihagyjuk.
+  }
+
+  res.json({ bookCount, merchantCount, exampleSavingsHuf });
 });
 
 module.exports = router;

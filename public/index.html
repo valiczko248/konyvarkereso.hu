@@ -39,30 +39,69 @@
       <button type="submit">Keresés</button>
       <div id="suggestions" class="suggestions" hidden role="listbox"></div>
     </form>
+  </div>
+</section>
 
-    <div id="categories" class="category-chips" role="list"></div>
+<section class="wrap stats-strip" id="stats-strip" hidden>
+  <div class="stat" id="stat-savings" hidden>
+    <div class="stat-value"><span id="stat-savings-value">—</span></div>
+    <div class="stat-label">akár ennyit spórolhatsz egy átlagos kosáron</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value"><span id="stat-merchants-value">—</span></div>
+    <div class="stat-label">bolt ajánlatai összehasonlítva</div>
+  </div>
+  <div class="stat">
+    <div class="stat-value"><span id="stat-books-value">—</span></div>
+    <div class="stat-label">könyv a katalógusban</div>
   </div>
 </section>
 
 <main class="wrap main-grid" id="main">
   <section class="col-results">
-    <div class="results-head">
-      <h2 id="result-info" class="results-title"></h2>
+    <div class="filter-panel">
+      <div class="filter-group">
+        <div class="filter-group-head">
+          <h3>Műfaj</h3>
+        </div>
+        <div class="filter-checkboxes" id="category-filters"></div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-head">
+          <h3>Bolt</h3>
+        </div>
+        <div class="filter-checkboxes" id="merchant-filters"></div>
+      </div>
+      <button id="clear-filters" class="filter-clear" type="button" hidden>Szűrők törlése ✕</button>
     </div>
 
-    <ul id="results" class="book-grid"></ul>
-
-    <div id="results-loading" class="book-grid" hidden aria-hidden="true">
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
+    <div id="featured-section">
+      <h2 class="section-heading">Heti válogatás</h2>
+      <p class="section-sub muted">Pár könyv a katalógusból erre a hétre — ez egy váltakozó válogatás, nem keresési népszerűség (nincs hozzá valós statisztikánk).</p>
+      <ul id="featured-results" class="book-grid"></ul>
     </div>
 
-    <div id="results-empty" class="empty-state" hidden>
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <p>Nincs találat ehhez a kereséshez.</p>
-      <p class="muted">Próbálj másik címet, szerzőt vagy kategóriát.</p>
+    <div id="search-section" hidden>
+      <div class="results-head">
+        <h2 id="result-info" class="results-title"></h2>
+      </div>
+
+      <ul id="results" class="book-grid"></ul>
+
+      <div id="results-loading" class="book-grid" hidden aria-hidden="true">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <div id="results-empty" class="empty-state" hidden>
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <p>Nincs találat ehhez a kereséshez.</p>
+        <p class="muted">Próbálj másik címet, szerzőt, vagy vegyél le egy szűrőt.</p>
+      </div>
     </div>
   </section>
 

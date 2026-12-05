@@ -1,5 +1,6 @@
 // Könyvárkereső frontend — sima JS, build nélkül (cPanelen is fut, ahogy van).
 const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
 const ft = (n) => n.toLocaleString("hu-HU") + " Ft";
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -46,13 +47,6 @@ const initials = (t) =>
     .join("")
     .toUpperCase();
 
-const SHOP_PALETTE = ["#244c3b", "#b08a3e", "#3e6b8a", "#8a4b3e", "#5c6b3e", "#6b5c3e", "#4b5e8a", "#8a3e6b"];
-function shopColor(merchantId) {
-  let h = 0;
-  for (const ch of String(merchantId)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return SHOP_PALETTE[h % SHOP_PALETTE.length];
-}
-
 function cover(b, cls) {
   return b.coverImageUrl
     ? `<img class="${cls}" src="${esc(b.coverImageUrl)}" alt="" loading="lazy">`
@@ -73,80 +67,193 @@ function toast(msg) {
   }, 2200);
 }
 
-// ---------- könyvkártyák ----------
-function renderBooks(books) {
-  const list = $("#results");
+// ---------- könyvkártyák (keresési találatok ÉS a heti válogatás ugyanezt használja) ----------
+function bookCardHtml(b) {
+  const qty = cart.get(b.id)?.qty || 0;
+  const hasReal = b.offers.some((o) => o.real);
+  return `<li class="book-card">
+    ${cover(b, "book-cover")}
+    <div class="book-body">
+      <div class="book-category-row">
+        ${b.category ? `<span class="book-category">${esc(b.category)}</span>` : ""}
+        ${hasReal ? `<span class="real-badge">✓ valós ár</span>` : ""}
+        ${b.minPriceHuf == null ? `<span class="no-offer-badge">⚠ nincs ajánlat</span>` : ""}
+      </div>
+      <h3 class="book-title">${esc(b.title)}</h3>
+      <div class="book-author">${esc(b.authors.join(", "))}</div>
+      <div class="book-price-row${b.minPriceHuf == null ? " no-offer" : ""}">
+        ${b.minPriceHuf != null ? `már <b>${ft(b.minPriceHuf)}</b>-tól · ${b.offerCount} boltban` : "Jelenleg nincs ajánlat erre a könyvre"}
+      </div>
+      ${
+        b.offers.length
+          ? `<button class="book-details-toggle" data-toggle="${esc(b.id)}" type="button">Árak boltonként ▾</button>
+             <table class="offer-table" id="offers-${esc(b.id)}" hidden>${b.offers
+              .map(
+                (o) =>
+                  `<tr><td><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.merchantName)}</a> <span class="offer-cond">${COND[o.condition] || ""}</span>${o.real ? ` <span class="real-badge inline">valós</span>` : ""}</td><td class="r">${ft(o.priceHuf)}</td></tr>`
+              )
+              .join("")}</table>`
+          : ""
+      }
+      <div class="book-actions">
+        <button class="book-add${qty > 0 ? " in-cart" : ""}" data-id="${esc(b.id)}" data-title="${esc(b.title)}" ${b.minPriceHuf == null ? "disabled" : ""}>
+          ${qty > 0 ? `✓ Kosárban (${qty} db)` : "+ Kosárba"}
+        </button>
+      </div>
+    </div>
+  </li>`;
+}
+
+function renderBookGrid(containerSel, books) {
+  $(containerSel).innerHTML = books.map(bookCardHtml).join("");
+}
+
+function renderResultsGrid(books) {
   $("#results-loading").hidden = true;
   if (books.length === 0) {
-    list.innerHTML = "";
+    $("#results").innerHTML = "";
     $("#results-empty").hidden = false;
     return;
   }
   $("#results-empty").hidden = true;
-  list.innerHTML = books
-    .map((b) => {
-      const qty = cart.get(b.id)?.qty || 0;
-      const hasReal = b.offers.some((o) => o.real);
-      return `<li class="book-card">
-        ${cover(b, "book-cover")}
-        <div class="book-body">
-          <div class="book-category-row">
-            ${b.category ? `<span class="book-category">${esc(b.category)}</span>` : ""}
-            ${hasReal ? `<span class="real-badge">✓ valós ár</span>` : ""}
-            ${b.minPriceHuf == null ? `<span class="no-offer-badge">⚠ nincs ajánlat</span>` : ""}
-          </div>
-          <h3 class="book-title">${esc(b.title)}</h3>
-          <div class="book-author">${esc(b.authors.join(", "))}</div>
-          <div class="book-price-row${b.minPriceHuf == null ? " no-offer" : ""}">
-            ${b.minPriceHuf != null ? `már <b>${ft(b.minPriceHuf)}</b>-tól · ${b.offerCount} boltban` : "Jelenleg nincs ajánlat erre a könyvre"}
-          </div>
-          ${
-            b.offers.length
-              ? `<button class="book-details-toggle" data-toggle="${esc(b.id)}" type="button">Árak boltonként ▾</button>
-                 <table class="offer-table" id="offers-${esc(b.id)}" hidden>${b.offers
-                  .map(
-                    (o) =>
-                      `<tr><td><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.merchantName)}</a> <span class="offer-cond">${COND[o.condition] || ""}</span>${o.real ? ` <span class="real-badge inline">valós</span>` : ""}</td><td class="r">${ft(o.priceHuf)}</td></tr>`
-                  )
-                  .join("")}</table>`
-              : ""
-          }
-          <div class="book-actions">
-            <button class="book-add${qty > 0 ? " in-cart" : ""}" data-id="${esc(b.id)}" data-title="${esc(b.title)}" ${b.minPriceHuf == null ? "disabled" : ""}>
-              ${qty > 0 ? `✓ Kosárban (${qty} db)` : "+ Kosárba"}
-            </button>
-          </div>
-        </div>
-      </li>`;
-    })
-    .join("");
+  renderBookGrid("#results", books);
 }
 
-let lastBooks = [];
+// ---------- szűrők (checkbox-ok: műfaj + bolt) ----------
 let currentQuery = "";
-let currentCategory = "";
+let currentCategories = [];
+let currentMerchants = [];
+
+function isFilteringActive() {
+  return currentQuery.length >= 2 || currentCategories.length > 0 || currentMerchants.length > 0;
+}
+
+function updateSectionVisibility() {
+  const active = isFilteringActive();
+  $("#search-section").hidden = !active;
+  $("#featured-section").hidden = active;
+  $("#clear-filters").hidden = currentCategories.length === 0 && currentMerchants.length === 0;
+}
+
+async function initCategoryFilters() {
+  try {
+    const d = await api("/api/books/categories");
+    $("#category-filters").innerHTML = d.categories
+      .map(
+        (c) => `<label class="filter-check">
+          <input type="checkbox" value="${esc(c)}" data-filter="category">
+          <span>${esc(c)}</span>
+        </label>`
+      )
+      .join("");
+  } catch {
+    /* szűrők nélkül is használható marad az oldal */
+  }
+}
+
+async function initMerchantFilters() {
+  try {
+    const d = await api("/api/books/merchants");
+    $("#merchant-filters").innerHTML = d.merchants
+      .map(
+        (m) => `<label class="filter-check">
+          <input type="checkbox" value="${esc(m.id)}" data-filter="merchant">
+          <span>${esc(m.name)}${m.real ? ` <span class="real-badge inline">✓ valós</span>` : ""}</span>
+        </label>`
+      )
+      .join("");
+  } catch {
+    /* szűrők nélkül is használható marad az oldal */
+  }
+}
+
+function clearFilterCheckboxes(selector) {
+  $$(selector).forEach((el) => (el.checked = false));
+}
+
+$(".filter-panel").addEventListener("change", (e) => {
+  const input = e.target.closest("input[data-filter]");
+  if (!input) return;
+  if (input.dataset.filter === "category") {
+    currentCategories = $$('#category-filters input:checked').map((i) => i.value);
+  } else if (input.dataset.filter === "merchant") {
+    currentMerchants = $$('#merchant-filters input:checked').map((i) => i.value);
+  }
+  updateSectionVisibility();
+  load(currentQuery);
+});
+
+$("#clear-filters").addEventListener("click", () => {
+  clearFilterCheckboxes("#category-filters input");
+  clearFilterCheckboxes("#merchant-filters input");
+  currentCategories = [];
+  currentMerchants = [];
+  updateSectionVisibility();
+  load(currentQuery);
+});
+
+function filterQueryString() {
+  const parts = [];
+  if (currentCategories.length) parts.push(`category=${encodeURIComponent(currentCategories.join(","))}`);
+  if (currentMerchants.length) parts.push(`merchants=${encodeURIComponent(currentMerchants.join(","))}`);
+  return parts.join("&");
+}
+
+// ---------- keresés ----------
+let lastBooks = [];
 
 async function load(q) {
   currentQuery = q;
-  const cq = currentCategory ? `category=${encodeURIComponent(currentCategory)}` : "";
+  updateSectionVisibility();
+  if (!isFilteringActive()) return; // semmi aktív szűrő/keresés -> a heti válogatás látszik, nincs mit betölteni
+
+  const fq = filterQueryString();
   $("#results-loading").hidden = false;
   $("#results-empty").hidden = true;
   try {
     const data =
       q && q.length >= 2
-        ? await api(`/api/books/search?q=${encodeURIComponent(q)}&${cq}`)
-        : await api(`/api/books?${cq}`);
+        ? await api(`/api/books/search?q=${encodeURIComponent(q)}&${fq}`)
+        : await api(`/api/books?${fq}`);
     lastBooks = data.books;
     rememberBooks(lastBooks);
+    const filterNote = [...currentCategories, ...currentMerchants].length ? ` (szűrve)` : "";
     $("#result-info").textContent = q
-      ? `${data.books.length} találat erre: „${q}”${currentCategory ? ` · ${currentCategory}` : ""}`
-      : `${data.books.length} könyv${currentCategory ? ` · ${currentCategory}` : " a katalógusban"}`;
-    // renderCart() is used (not renderBooks() directly) so that any cart items whose
-    // metadata (ár, borító) just became known from this fetch show up correctly too.
-    renderCart();
+      ? `${data.books.length} találat erre: „${q}”${filterNote}`
+      : `${data.books.length} könyv${filterNote}`;
+    renderResultsGrid(lastBooks);
   } catch (err) {
     $("#results-loading").hidden = true;
     $("#result-info").textContent = "Hiba a betöltéskor: " + err.message;
+  }
+}
+
+// ---------- heti válogatás ----------
+let featuredBooks = [];
+async function loadFeatured() {
+  try {
+    const data = await api("/api/books/featured");
+    featuredBooks = data.books;
+    rememberBooks(featuredBooks);
+    renderBookGrid("#featured-results", featuredBooks);
+  } catch {
+    $("#featured-section").hidden = true;
+  }
+}
+
+// ---------- statisztika-csík ----------
+async function loadStats() {
+  try {
+    const d = await api("/api/books/stats");
+    $("#stat-books-value").textContent = d.bookCount;
+    $("#stat-merchants-value").textContent = d.merchantCount;
+    if (d.exampleSavingsHuf != null) {
+      $("#stat-savings-value").textContent = ft(d.exampleSavingsHuf);
+      $("#stat-savings").hidden = false;
+    }
+    $("#stats-strip").hidden = false;
+  } catch {
+    /* statisztika nélkül is használható marad az oldal */
   }
 }
 
@@ -185,8 +292,8 @@ const fetchSuggestions = debounce(async (q) => {
     return;
   }
   try {
-    const cq = currentCategory ? `&category=${encodeURIComponent(currentCategory)}` : "";
-    const data = await api(`/api/books/search?q=${encodeURIComponent(q)}${cq}`);
+    const fq = filterQueryString();
+    const data = await api(`/api/books/search?q=${encodeURIComponent(q)}&${fq}`);
     rememberBooks(data.books);
     renderSuggestions(data.books, q);
   } catch {
@@ -194,33 +301,20 @@ const fetchSuggestions = debounce(async (q) => {
   }
 }, 220);
 
-// ---------- kategória chip-ek ----------
-async function initCategories() {
-  const el = $("#categories");
-  const render = (cats) => {
-    el.innerHTML =
-      `<button class="chip active" data-cat="" type="button">Minden kategória</button>` +
-      cats.map((c) => `<button class="chip" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join("");
-  };
-  render([]);
-  try {
-    const d = await api("/api/books/categories");
-    render(d.categories);
-  } catch {
-    /* kategóriák nélkül is használható marad az oldal */
-  }
-  el.addEventListener("click", (e) => {
-    const b = e.target.closest(".chip");
-    if (!b) return;
-    currentCategory = b.dataset.cat;
-    [...el.querySelectorAll(".chip")].forEach((c) => c.classList.toggle("active", c === b));
-    load(currentQuery);
-  });
-}
-
 // ---------- kosár renderelése ----------
 function cartBookMeta(id) {
   return knownBooks.get(id) || { title: cart.get(id)?.title || id, authors: [], coverImageUrl: null, minPriceHuf: null };
+}
+
+async function ensureCartBooksKnown() {
+  const missing = [...cart.keys()].filter((id) => !knownBooks.has(id));
+  if (missing.length === 0) return;
+  try {
+    const data = await api(`/api/books/by-ids?ids=${encodeURIComponent(missing.join(","))}`);
+    rememberBooks(data.books);
+  } catch {
+    /* a kosár-sor ilyenkor a mentett címmel, ár/borító nélkül jelenik meg */
+  }
 }
 
 function renderCart() {
@@ -261,7 +355,9 @@ function renderCart() {
     $("#cart-items-total").textContent = ft(itemsTotal);
   }
 
-  renderBooks(lastBooks);
+  // A kosárban lévő könyvek "Kosárban" jelzése a látható rácsokban is frissüljön.
+  if (!$("#search-section").hidden) renderResultsGrid(lastBooks);
+  if (!$("#featured-section").hidden) renderBookGrid("#featured-results", featuredBooks);
 }
 
 function addToCart(id, title) {
@@ -316,7 +412,7 @@ suggestBox.addEventListener("click", (e) => {
   }
 });
 
-$("#results").addEventListener("click", (e) => {
+function handleGridClick(e) {
   const addBtn = e.target.closest(".book-add");
   if (addBtn && !addBtn.disabled) {
     addToCart(addBtn.dataset.id, addBtn.dataset.title);
@@ -329,7 +425,9 @@ $("#results").addEventListener("click", (e) => {
     table.hidden = open;
     toggle.textContent = open ? "Árak boltonként ▾" : "Árak boltonként ▴";
   }
-});
+}
+$("#results").addEventListener("click", handleGridClick);
+$("#featured-results").addEventListener("click", handleGridClick);
 
 $("#cart").addEventListener("click", (e) => {
   const rm = e.target.closest("[data-rm]");
@@ -374,6 +472,14 @@ $("#cart-close").addEventListener("click", closeCartPanel);
 $("#cart-scrim").addEventListener("click", closeCartPanel);
 
 // ---------- indulás ----------
-initCategories();
-renderCart();
-load("");
+async function init() {
+  renderCart();
+  await ensureCartBooksKnown();
+  renderCart();
+  initCategoryFilters();
+  initMerchantFilters();
+  loadFeatured();
+  loadStats();
+  updateSectionVisibility();
+}
+init();
