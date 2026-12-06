@@ -278,7 +278,12 @@ img { max-width: 100%; display: block; }
   position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; min-width: 220px; max-width: 280px;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
   padding: 14px 16px; text-align: left; display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: rgba(36, 76, 59, 0.3) transparent;
 }
+.filter-dropdown-panel::-webkit-scrollbar { width: 7px; }
+.filter-dropdown-panel::-webkit-scrollbar-track { background: transparent; }
+.filter-dropdown-panel::-webkit-scrollbar-thumb { background: rgba(36, 76, 59, 0.3); border-radius: 999px; }
+.filter-dropdown-panel::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 .filter-check { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; white-space: nowrap; }
 .filter-check input { accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; flex: none; }
 .filter-clear {
