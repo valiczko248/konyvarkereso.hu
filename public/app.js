@@ -346,7 +346,7 @@ function renderSuggestions(books, q) {
     suggestBox.hidden = false;
     return;
   }
-  const top = books.slice(0, 6);
+  const top = books.slice(0, 4);
   suggestBox.innerHTML =
     top
       .map(
@@ -356,15 +356,21 @@ function renderSuggestions(books, q) {
             <div class="suggestion-title">${esc(b.title)}</div>
             <div class="suggestion-meta">${esc(b.authors.join(", "))}</div>
           </div>
-          <div class="suggestion-price">${b.minPriceHuf != null ? ft(b.minPriceHuf) : "—"}</div>
+          <div class="suggestion-price">${b.minPriceHuf != null ? ft(b.minPriceHuf) + "-tól" : "—"}</div>
           <button class="suggestion-add" data-add="${esc(b.id)}" data-title="${esc(b.title)}" type="button" aria-label="Hozzáadás a kosárhoz" ${b.minPriceHuf == null ? "disabled" : ""}>+</button>
         </div>`
       )
       .join("") +
     (books.length > top.length
-      ? `<div class="suggestion-footer">+${books.length - top.length} további találat — nyomj Entert az összes megtekintéséhez</div>`
+      ? `<button type="button" class="suggestion-more" id="suggestion-show-all">Mind a ${books.length} találat megtekintése</button>`
       : "");
   suggestBox.hidden = false;
+}
+
+function showAllResults(q) {
+  suggestBox.hidden = true;
+  load(q);
+  $("#search-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 const fetchSuggestions = debounce(async (q) => {
@@ -464,8 +470,7 @@ function closeCartPanel() {
 // ---------- események ----------
 $("#search-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  suggestBox.hidden = true;
-  load($("#q").value.trim());
+  showAllResults($("#q").value.trim());
 });
 $("#q").addEventListener("input", (e) => {
   const q = e.target.value.trim();
@@ -483,6 +488,10 @@ suggestBox.addEventListener("click", (e) => {
   const addBtn = e.target.closest("[data-add]");
   if (addBtn) {
     addToCart(addBtn.dataset.add, addBtn.dataset.title);
+    return;
+  }
+  if (e.target.closest("#suggestion-show-all")) {
+    showAllResults($("#q").value.trim());
     return;
   }
   const row = e.target.closest(".suggestion-row");

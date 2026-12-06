@@ -165,6 +165,12 @@ img { max-width: 100%; display: block; }
 }
 .suggestion-add:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 .suggestion-footer { padding: 10px 16px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border); }
+.suggestion-more {
+  display: block; width: 100%; border: none; border-top: 1px solid var(--border); background: var(--bg);
+  color: var(--primary); font: inherit; font-weight: 700; font-size: 14px; padding: 12px 16px; text-align: center;
+  cursor: pointer; border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+.suggestion-more:hover { background: var(--primary-soft); }
 
 /* ---------- statisztika-sáv (hero alatt, kiemelt zöld háttér) ---------- */
 .stats-band { background: linear-gradient(135deg, var(--primary) 0%, #1c3e30 100%); padding: 36px 0; }
