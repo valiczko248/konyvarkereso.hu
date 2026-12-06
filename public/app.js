@@ -579,11 +579,6 @@ $("#cart-toggle").addEventListener("click", openCartPanel);
 $("#cart-close").addEventListener("click", closeCartPanel);
 $("#cart-scrim").addEventListener("click", closeCartPanel);
 
-// ---------- fejléc "Kezdj keresni" — görgetés + fókusz a keresőmezőre (csak a főoldalon) ----------
-$("#header-cta")?.addEventListener("click", () => {
-  setTimeout(() => $("#q").focus(), 350);
-});
-
 // ---------- GYIK ----------
 $$(".faq-question").forEach((btn) => {
   btn.addEventListener("click", () => {
