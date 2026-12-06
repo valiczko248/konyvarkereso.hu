@@ -19,7 +19,7 @@
   --danger-soft: #f3e6e2;
 
   /* tipográfia */
-  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* alak */
   --radius-sm: 8px;
@@ -45,6 +45,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3 { font-family: var(--font); color: var(--heading); letter-spacing: -0.01em; }
+h1 { font-weight: 800; }
+h2 { font-weight: 700; }
+h3 { font-weight: 700; }
 a { color: var(--primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 button { font: inherit; }
@@ -140,7 +143,7 @@ img { max-width: 100%; display: block; }
 .search-box input::placeholder { color: #a7ab9f; }
 .search-box button {
   flex: none; background: var(--primary); color: #fff; border: none; border-radius: var(--radius-md);
-  padding: 14px 24px; font-weight: 700; cursor: pointer; transition: background 0.15s ease;
+  padding: 14px 24px; font-weight: 600; cursor: pointer; transition: background 0.15s ease;
 }
 .search-box button:hover { background: var(--primary-hover); }
 
@@ -159,10 +162,10 @@ img { max-width: 100%; display: block; }
 .suggestion-info { flex: 1; min-width: 0; }
 .suggestion-title { font-weight: 600; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .suggestion-meta { font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.suggestion-price { font-size: 13px; font-weight: 700; color: var(--primary); flex: none; white-space: nowrap; }
+.suggestion-price { font-size: 13px; font-weight: 800; color: var(--primary); flex: none; white-space: nowrap; }
 .suggestion-add {
   flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface);
-  color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700;
+  color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600;
   cursor: pointer;
 }
 .suggestion-add:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -205,7 +208,7 @@ img { max-width: 100%; display: block; }
 /* ---------- "teljes kosár optimalizáció" marketing szekció ---------- */
 .feature-section { padding: 24px 24px 56px; }
 .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-.feature-copy h2 { font-size: 28px; font-weight: 800; line-height: 1.25; margin: 0 0 16px; }
+.feature-copy h2 { font-size: 28px; font-weight: 700; line-height: 1.25; margin: 0 0 16px; }
 .feature-copy p { font-size: 15px; color: var(--text-muted); margin: 0 0 22px; }
 .feature-mockup {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px;
@@ -215,6 +218,7 @@ img { max-width: 100%; display: block; }
 .mockup-shop { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 10px; }
 .mockup-shop-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 13.5px; margin-bottom: 6px; }
 .mockup-row { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; }
+.mockup-row span:last-child { font-weight: 800; }
 .mockup-total {
   display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 17px;
   color: var(--primary); background: var(--primary-soft); border-radius: var(--radius-sm); padding: 10px 14px; margin-top: 4px;
@@ -222,11 +226,11 @@ img { max-width: 100%; display: block; }
 
 /* ---------- CTA sáv ---------- */
 .cta-band { background: var(--primary); padding: 56px 24px; text-align: center; }
-.cta-inner h2 { color: #fff; font-size: 28px; font-weight: 800; margin: 0 0 10px; }
+.cta-inner h2 { color: #fff; font-size: 28px; font-weight: 700; margin: 0 0 10px; }
 .cta-inner p { color: rgba(255, 255, 255, 0.82); font-size: 15px; margin: 0 0 24px; }
 .btn-cta {
   display: inline-flex; background: #fff; color: var(--primary); border: none; border-radius: var(--radius-sm);
-  padding: 13px 28px; font-weight: 700; font-size: 15px; cursor: pointer;
+  padding: 13px 28px; font-weight: 600; font-size: 15px; cursor: pointer;
 }
 .btn-cta:hover { background: #f0efe8; text-decoration: none; }
 
@@ -276,7 +280,7 @@ img { max-width: 100%; display: block; }
 .filter-clear:hover { color: var(--danger); }
 
 /* ---------- heti válogatás / keresési fejléc ---------- */
-.section-heading { font-size: 18px; font-weight: 800; margin: 4px 0 4px; }
+.section-heading { font-size: 18px; font-weight: 700; margin: 4px 0 4px; }
 .section-sub { font-size: 13.5px; margin: 0 0 16px; }
 .section-heading.center { font-size: 28px; text-align: center; margin: 0 auto 8px; }
 .section-sub.center { text-align: center; max-width: 560px; margin-inline: auto; }
@@ -316,12 +320,12 @@ img { max-width: 100%; display: block; }
 .book-title { font-size: 15.5px; font-weight: 700; margin: 0 0 2px; line-height: 1.3; }
 .book-author { font-size: 13.5px; color: var(--text-muted); margin-bottom: 8px; }
 .book-price-row { font-size: 13.5px; color: var(--text-muted); margin-top: auto; margin-bottom: 8px; }
-.book-price-row b { color: var(--primary); font-size: 15px; }
+.book-price-row b { color: var(--primary); font-size: 15px; font-weight: 800; }
 .book-price-row.no-offer { color: var(--danger); }
 .book-actions { display: flex; align-items: center; gap: 10px; }
 .book-add {
   flex: none; display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: #fff;
-  border: none; border-radius: var(--radius-sm); padding: 8px 14px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+  border: none; border-radius: var(--radius-sm); padding: 8px 14px; font-weight: 600; font-size: 13.5px; cursor: pointer;
   transition: background 0.15s ease, transform 0.08s ease;
 }
 .book-add:hover { background: var(--primary-hover); }
@@ -331,7 +335,7 @@ img { max-width: 100%; display: block; }
 .offer-table { width: 100%; margin-top: 10px; font-size: 13.5px; border-top: 1px solid var(--border); padding-top: 8px; }
 .offer-table tr + tr { border-top: 1px solid var(--border); }
 .offer-table td { padding: 5px 0; vertical-align: middle; }
-.offer-table td.r { text-align: right; font-weight: 600; white-space: nowrap; }
+.offer-table td.r { text-align: right; font-weight: 800; white-space: nowrap; }
 .offer-cond { font-size: 11.5px; color: var(--text-muted); }
 
 /* ---------- empty / skeleton ---------- */
@@ -351,7 +355,7 @@ img { max-width: 100%; display: block; }
 .col-cart { position: sticky; top: calc(var(--header-h) + 20px); }
 .cart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
 .cart-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-.cart-card-head h2 { font-size: 17px; margin: 0; flex: 1; }
+.cart-card-head h2 { font-size: 17px; font-weight: 700; margin: 0; flex: 1; }
 .pill { background: var(--gold); color: #342c14; border-radius: 999px; font-size: 12.5px; font-weight: 700; padding: 2px 10px; }
 .cart-close { display: none; border: none; background: none; font-size: 18px; cursor: pointer; color: var(--text-muted); }
 .cart-list { display: flex; flex-direction: column; gap: 10px; max-height: 340px; overflow-y: auto; margin-bottom: 4px; }
@@ -360,12 +364,12 @@ img { max-width: 100%; display: block; }
 .cart-row-cover.ph { display: flex; align-items: center; justify-content: center; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 11px; }
 .cart-row-info { flex: 1; min-width: 0; }
 .cart-row-title { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cart-row-price { font-size: 12.5px; color: var(--text-muted); }
+.cart-row-price { font-size: 12.5px; font-weight: 800; color: var(--text-muted); }
 .cart-row-price.no-offer { color: var(--danger); font-weight: 600; }
 .cart-qty { display: flex; align-items: center; gap: 6px; flex: none; }
 .cart-qty button {
   width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface);
-  cursor: pointer; color: var(--heading); font-size: 13px; line-height: 1; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--heading); font-size: 13px; font-weight: 600; line-height: 1; display: flex; align-items: center; justify-content: center;
 }
 .cart-qty button:hover { border-color: var(--primary); color: var(--primary); }
 .cart-qty span { min-width: 16px; text-align: center; font-size: 13px; font-weight: 700; }
@@ -373,6 +377,7 @@ img { max-width: 100%; display: block; }
 .cart-remove:hover { color: var(--danger); }
 .cart-summary { border-top: 1px solid var(--border); padding-top: 12px; margin: 10px 0 14px; }
 .cart-summary-row { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 700; }
+#cart-items-total { font-weight: 800; }
 
 /* ---------- mobile cart drawer ---------- */
 .scrim { position: fixed; inset: 0; background: rgba(41, 45, 42, 0.42); z-index: 70; }
@@ -410,7 +415,7 @@ img { max-width: 100%; display: block; }
 .spread-note b { color: var(--heading); }
 
 /* ---------- rangsorolt összeállítás-lista ---------- */
-.ranked-list-heading { font-size: 16px; font-weight: 800; margin: 28px 0 14px; }
+.ranked-list-heading { font-size: 16px; font-weight: 700; margin: 28px 0 14px; }
 .ranked-list { display: flex; flex-direction: column; gap: 10px; }
 .ranked-item { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
 .ranked-item.best { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
@@ -445,12 +450,12 @@ img { max-width: 100%; display: block; }
 }
 .shop-badge-logo { background: var(--surface); border: 1px solid var(--border); object-fit: contain; padding: 4px; }
 .shop-block-title { flex: 1; min-width: 0; }
-.shop-block-title strong { display: block; font-size: 15px; }
+.shop-block-title strong { display: block; font-size: 15px; font-weight: 700; }
 .shop-block-title span { font-size: 12.5px; }
 .shop-block table { width: 100%; font-size: 13.5px; border-collapse: collapse; }
 .shop-block table td { padding: 6px 0; vertical-align: middle; }
 .shop-block table tr + tr td { border-top: 1px solid var(--border); }
-.shop-block table td.r { text-align: right; white-space: nowrap; font-weight: 600; }
+.shop-block table td.r { text-align: right; white-space: nowrap; font-weight: 800; }
 .row-book { display: flex; align-items: center; gap: 10px; }
 .row-cover { width: 26px; height: 38px; object-fit: cover; border-radius: 3px; flex: none; background: var(--tag-bg); box-shadow: var(--shadow-sm); }
 .row-cover.ph { display: flex; align-items: center; justify-content: center; background: var(--primary-soft); color: var(--primary); font-size: 9px; font-weight: 800; }
