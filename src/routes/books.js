@@ -20,12 +20,17 @@ const toDto = (b) => ({
   authors: b.authors,
   coverImageUrl: b.coverImageUrl,
   category: b.category || null,
+  // A katalógusban egyelőre nincs e-könyv/hangoskönyv tétel (lásd a "Típus"
+  // szűrő e-könyv/hangoskönyv ágát is), ezért ez ma mindig "Könyv" — ha
+  // majd lesz ilyen ajánlat, ide kerül a tényleges formátum-levezetés.
+  format: "Könyv",
   ...db.offerStats(b.id),
   offers: db
     .getOffers([b.id])
     .map((o) => ({
       merchantId: o.merchantId,
       merchantName: merchants[o.merchantId].name,
+      merchantLogoUrl: merchants[o.merchantId].logoUrl || null,
       priceHuf: o.priceHuf,
       url: o.url,
       condition: o.condition || "new",

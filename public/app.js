@@ -80,16 +80,23 @@ function toast(msg) {
   }, 2200);
 }
 
+function merchantLogoHtml(o) {
+  return o.merchantLogoUrl
+    ? `<img class="offer-logo-img" src="${esc(o.merchantLogoUrl)}" alt="">`
+    : `<span class="offer-logo-ph">${esc(initials(o.merchantName))}</span>`;
+}
+
 // ---------- könyvkártyák (keresési találatok ÉS a heti válogatás ugyanezt használja) ----------
 function bookCardHtml(b) {
   const qty = cart.get(b.id)?.qty || 0;
-  const hasReal = b.offers.some((o) => o.real);
   return `<li class="book-card">
-    ${cover(b, "book-cover")}
+    <div class="book-cover-wrap">
+      <span class="format-badge">${esc(b.format)}</span>
+      ${cover(b, "book-cover")}
+    </div>
     <div class="book-body">
       <div class="book-category-row">
         ${b.category ? `<span class="book-category">${esc(b.category)}</span>` : ""}
-        ${hasReal ? `<span class="real-badge">✓ valós ár</span>` : ""}
         ${b.minPriceHuf == null ? `<span class="no-offer-badge">⚠ nincs ajánlat</span>` : ""}
       </div>
       <h3 class="book-title">${esc(b.title)}</h3>
@@ -100,18 +107,26 @@ function bookCardHtml(b) {
       ${
         b.offers.length
           ? `<button class="book-details-toggle" data-toggle="${esc(b.id)}" type="button">Árak boltonként ▾</button>
-             <table class="offer-table" id="offers-${esc(b.id)}" hidden>${b.offers
+             <div class="offer-list" id="offers-${esc(b.id)}" hidden>${b.offers
               .map(
                 (o) =>
-                  `<tr><td><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.merchantName)}</a> <span class="offer-cond">${COND[o.condition] || ""}</span>${o.real ? ` <span class="real-badge inline">valós</span>` : ""}</td><td class="r">${ft(o.priceHuf)}</td></tr>`
+                  `<a class="offer-row" href="${esc(o.url)}" target="_blank" rel="noopener">
+                     ${merchantLogoHtml(o)}
+                     <span class="offer-info">
+                       <span class="offer-name">${esc(o.merchantName)}</span>
+                       <span class="offer-cond">${COND[o.condition] || ""}${o.real ? ` · <span class="real-badge inline">valós</span>` : ""}</span>
+                     </span>
+                     <span class="offer-price">${ft(o.priceHuf)}</span>
+                   </a>`
               )
-              .join("")}</table>`
+              .join("")}</div>`
           : ""
       }
       <div class="book-actions">
         <button class="book-add${qty > 0 ? " in-cart" : ""}" data-id="${esc(b.id)}" data-title="${esc(b.title)}" ${b.minPriceHuf == null ? "disabled" : ""}>
           ${qty > 0 ? `✓ Kosárban (${qty} db)` : "+ Kosárba"}
         </button>
+        ${qty > 0 ? `<button class="book-remove" data-remove="${esc(b.id)}" aria-label="Eltávolítás a kosárból" type="button">✕</button>` : ""}
       </div>
     </div>
   </li>`;
@@ -471,6 +486,12 @@ function addToCart(id, title) {
   toast(`Hozzáadva a kosárhoz: ${title}`);
 }
 
+function removeFromCart(id) {
+  cart.delete(id);
+  saveCart();
+  renderCart();
+}
+
 // ---------- kosár mobil fiók ----------
 function openCartPanel() {
   $("#cart-panel").classList.add("open");
@@ -527,11 +548,16 @@ function handleGridClick(e) {
     addToCart(addBtn.dataset.id, addBtn.dataset.title);
     return;
   }
+  const removeBtn = e.target.closest(".book-remove");
+  if (removeBtn) {
+    removeFromCart(removeBtn.dataset.remove);
+    return;
+  }
   const toggle = e.target.closest("[data-toggle]");
   if (toggle) {
-    const table = $(`#offers-${CSS.escape(toggle.dataset.toggle)}`);
-    const open = !table.hidden;
-    table.hidden = open;
+    const list = $(`#offers-${CSS.escape(toggle.dataset.toggle)}`);
+    const open = !list.hidden;
+    list.hidden = open;
     toggle.textContent = open ? "Árak boltonként ▾" : "Árak boltonként ▴";
   }
 }
@@ -540,9 +566,7 @@ $("#results")?.addEventListener("click", handleGridClick);
 $("#cart").addEventListener("click", (e) => {
   const rm = e.target.closest("[data-rm]");
   if (rm) {
-    cart.delete(rm.dataset.rm);
-    saveCart();
-    renderCart();
+    removeFromCart(rm.dataset.rm);
     return;
   }
   const dec = e.target.closest("[data-qty-dec]");
