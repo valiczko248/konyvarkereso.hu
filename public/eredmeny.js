@@ -168,8 +168,10 @@ async function renderResult(result) {
 
   const best = result.plans[0];
   const worst = result.plans[result.plans.length - 1];
-  const spread = result.plans.length > 1 ? worst.totalCostHuf - best.totalCostHuf : 0;
-  const savings = result.simpleWithShippingHuf != null ? Math.max(0, result.simpleWithShippingHuf - best.totalCostHuf) : 0;
+  // Ez a tényleges, a felsorolt alternatívák közül reálisan adódó
+  // megtakarítás: mennyivel kevesebbet fizetsz, mint ha a legdrágább
+  // felsorolt (de ugyanúgy valós) összeállításnál kötöttél volna ki.
+  const savings = result.plans.length > 1 ? Math.max(0, worst.totalCostHuf - best.totalCostHuf) : 0;
   const funBook = await pickFunComparisonBook(savings);
 
   const funHtml =
@@ -196,7 +198,6 @@ async function renderResult(result) {
       <div class="savings-label">Ennyit spóroltál az optimalizálással</div>
       <div class="savings-amount">${ft(savings)}</div>
       ${funHtml}
-      ${spread > 0 ? `<p class="spread-note">A legolcsóbb és a legdrágább felsorolt összeállítás között <b>${ft(spread)}</b> a különbség.</p>` : ""}
     </div>
 
     <div class="best-plan-card">
