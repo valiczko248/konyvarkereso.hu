@@ -86,10 +86,7 @@ img { max-width: 100%; display: block; }
 .header-inner { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: var(--heading); }
 .logo:hover { text-decoration: none; }
-.logo-mark {
-  width: 32px; height: 32px; border-radius: 9px; background: var(--primary); color: #fff;
-  display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800;
-}
+.logo-mark { height: 30px; width: auto; flex: none; object-fit: contain; }
 .accent { color: var(--primary); }
 .cart-chip {
   display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: var(--surface);
