@@ -121,6 +121,10 @@ function renderBookGrid(containerSel, books) {
   $(containerSel).innerHTML = books.map(bookCardHtml).join("");
 }
 
+// A találati oldalon (talalatok.html) van #results; a főoldalon nincs —
+// ott a keresés/szűrés mindig a találati oldalra irányít át.
+const onResultsPage = !!$("#results");
+
 function renderResultsGrid(books) {
   $("#results-loading").hidden = true;
   if (books.length === 0) {
@@ -138,10 +142,6 @@ let currentCategories = [];
 let currentMerchants = [];
 let currentTypes = [];
 
-function isFilteringActive() {
-  return currentQuery.length >= 2 || currentCategories.length > 0 || currentMerchants.length > 0 || currentTypes.length > 0;
-}
-
 function updateFilterCounts() {
   const counts = [
     ["#category-filter-count", currentCategories.length],
@@ -154,10 +154,7 @@ function updateFilterCounts() {
   }
 }
 
-function updateSectionVisibility() {
-  const active = isFilteringActive();
-  $("#search-section").hidden = !active;
-  $("#featured-section").hidden = active;
+function updateFilterUI() {
   $("#clear-filters").hidden = currentCategories.length === 0 && currentMerchants.length === 0 && currentTypes.length === 0;
   updateFilterCounts();
 }
@@ -231,7 +228,7 @@ $(".filter-bar").addEventListener("change", (e) => {
   } else if (input.dataset.filter === "type") {
     currentTypes = $$('#type-filters input:checked').map((i) => i.value);
   }
-  updateSectionVisibility();
+  updateFilterUI();
   load(currentQuery);
 });
 
@@ -242,7 +239,7 @@ $("#clear-filters").addEventListener("click", () => {
   currentCategories = [];
   currentMerchants = [];
   currentTypes = [];
-  updateSectionVisibility();
+  updateFilterUI();
   load(currentQuery);
 });
 
@@ -256,11 +253,42 @@ function filterQueryString() {
 
 // ---------- keresés ----------
 let lastBooks = [];
+let resultsLoaded = false; // amíg az első load() le nem futott, ne villantson üres-állapotot a renderCart()
+
+// A főoldalon nincs találati lista — ott bármilyen keresés/szűrés a
+// találati oldalra (talalatok.html) irányít át, a jelenlegi kereséssel/
+// szűrőkkel a query stringben.
+function goToResults(q) {
+  const params = new URLSearchParams();
+  if (q) params.set("q", q);
+  if (currentCategories.length) params.set("category", currentCategories.join(","));
+  if (currentMerchants.length) params.set("merchants", currentMerchants.join(","));
+  if (currentTypes.length) params.set("type", currentTypes.join(","));
+  const qs = params.toString();
+  location.href = "/talalatok.html" + (qs ? "?" + qs : "");
+}
+
+// A találati oldal betöltésekor a URL-ből állítja vissza a keresést/szűrőket
+// (a kategória- és bolt-checkboxok listáját előbb be kell tölteni).
+function applyUrlParams() {
+  const params = new URLSearchParams(location.search);
+  currentQuery = params.get("q") || "";
+  currentCategories = params.get("category") ? params.get("category").split(",") : [];
+  currentMerchants = params.get("merchants") ? params.get("merchants").split(",") : [];
+  currentTypes = params.get("type") ? params.get("type").split(",") : [];
+  $("#q").value = currentQuery;
+  $$("#category-filters input").forEach((i) => (i.checked = currentCategories.includes(i.value)));
+  $$("#merchant-filters input").forEach((i) => (i.checked = currentMerchants.includes(i.value)));
+  $$("#type-filters input").forEach((i) => (i.checked = currentTypes.includes(i.value)));
+}
 
 async function load(q) {
   currentQuery = q;
-  updateSectionVisibility();
-  if (!isFilteringActive()) return; // semmi aktív szűrő/keresés -> a heti válogatás látszik, nincs mit betölteni
+  updateFilterUI();
+  if (!onResultsPage) {
+    goToResults(q);
+    return;
+  }
 
   const fq = filterQueryString();
   $("#results-loading").hidden = false;
@@ -277,27 +305,16 @@ async function load(q) {
       ? `${data.books.length} találat erre: „${q}”${filterNote}`
       : `${data.books.length} könyv${filterNote}`;
     renderResultsGrid(lastBooks);
+    resultsLoaded = true;
   } catch (err) {
     $("#results-loading").hidden = true;
     $("#result-info").textContent = "Hiba a betöltéskor: " + err.message;
   }
 }
 
-// ---------- heti válogatás ----------
-let featuredBooks = [];
-async function loadFeatured() {
-  try {
-    const data = await api("/api/books/featured");
-    featuredBooks = data.books;
-    rememberBooks(featuredBooks);
-    renderBookGrid("#featured-results", featuredBooks);
-  } catch {
-    $("#featured-section").hidden = true;
-  }
-}
-
-// ---------- statisztika-csík ----------
+// ---------- statisztika-csík (csak a főoldalon) ----------
 async function loadStats() {
+  if (!$("#stats-strip")) return;
   $("#stat-savings").hidden = false;
   $("#stats-strip").hidden = false;
   animateCount($("#stat-savings-value"), 4500, { format: (n) => ft(Math.round(n)) });
@@ -442,9 +459,8 @@ function renderCart() {
     $("#cart-items-total").textContent = ft(itemsTotal);
   }
 
-  // A kosárban lévő könyvek "Kosárban" jelzése a látható rácsokban is frissüljön.
-  if (!$("#search-section").hidden) renderResultsGrid(lastBooks);
-  if (!$("#featured-section").hidden) renderBookGrid("#featured-results", featuredBooks);
+  // A kosárban lévő könyvek "Kosárban" jelzése a találati rácsban is frissüljön.
+  if (onResultsPage && resultsLoaded) renderResultsGrid(lastBooks);
 }
 
 function addToCart(id, title) {
@@ -475,7 +491,10 @@ $("#search-form").addEventListener("submit", (e) => {
 $("#q").addEventListener("input", (e) => {
   const q = e.target.value.trim();
   fetchSuggestions(q);
-  load(q);
+  // A főoldalon gépelés közben csak a javaslat-doboz frissül — a teljes
+  // találati lista a találati oldalon van, oda csak explicit keresésre
+  // (Keresés gomb, javaslatsor, "mind megtekintése") jutunk.
+  if (onResultsPage) load(q);
 });
 $("#q").addEventListener("focus", () => {
   if ($("#q").value.trim().length >= 2 && suggestBox.innerHTML) suggestBox.hidden = false;
@@ -516,8 +535,7 @@ function handleGridClick(e) {
     toggle.textContent = open ? "Árak boltonként ▾" : "Árak boltonként ▴";
   }
 }
-$("#results").addEventListener("click", handleGridClick);
-$("#featured-results").addEventListener("click", handleGridClick);
+$("#results")?.addEventListener("click", handleGridClick);
 
 $("#cart").addEventListener("click", (e) => {
   const rm = e.target.closest("[data-rm]");
@@ -561,8 +579,8 @@ $("#cart-toggle").addEventListener("click", openCartPanel);
 $("#cart-close").addEventListener("click", closeCartPanel);
 $("#cart-scrim").addEventListener("click", closeCartPanel);
 
-// ---------- fejléc "Kezdj keresni" — görgetés + fókusz a keresőmezőre ----------
-$("#header-cta").addEventListener("click", () => {
+// ---------- fejléc "Kezdj keresni" — görgetés + fókusz a keresőmezőre (csak a főoldalon) ----------
+$("#header-cta")?.addEventListener("click", () => {
   setTimeout(() => $("#q").focus(), 350);
 });
 
@@ -583,10 +601,13 @@ async function init() {
   renderCart();
   await ensureCartBooksKnown();
   renderCart();
-  initCategoryFilters();
-  initMerchantFilters();
-  loadFeatured();
-  loadStats();
-  updateSectionVisibility();
+  await Promise.all([initCategoryFilters(), initMerchantFilters()]);
+  if (onResultsPage) {
+    applyUrlParams();
+    load(currentQuery);
+  } else {
+    loadStats();
+  }
+  updateFilterUI();
 }
 init();
