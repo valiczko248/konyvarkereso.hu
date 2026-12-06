@@ -20,10 +20,13 @@
       <img class="logo-mark" src="/logos/logo-mark.png" alt="">
       <span>Könyv<span class="accent">árkereső</span></span>
     </a>
-    <a class="result-back" href="/">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
-      Vissza a kereséshez
-    </a>
+    <div class="header-actions">
+      <button id="save-cart-open" class="btn btn-ghost btn-sm" type="button">Kosár mentése későbbre</button>
+      <a class="result-back" href="/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+        Vissza a kereséshez
+      </a>
+    </div>
   </div>
 </header>
 
@@ -32,6 +35,24 @@
     <div class="result-loading"><div class="spinner"></div><p>A legjobb árösszeállítás keresése…</p></div>
   </div>
 </main>
+
+<aside class="cart-drawer" id="save-panel" aria-label="Kosár mentése későbbre">
+  <div class="cart-card">
+    <div class="cart-card-head">
+      <h2>Kosár mentése későbbre</h2>
+      <button id="save-panel-close" class="cart-close" aria-label="Bezárás">✕</button>
+    </div>
+    <p class="muted save-cart-note">Add meg az email-címed, és küldünk egy egyedi linket, amivel bármikor visszatérhetsz ehhez a kosárhoz.</p>
+    <form id="save-cart-form">
+      <label for="save-cart-email" class="sr">Email cím</label>
+      <input id="save-cart-email" type="email" required placeholder="te@email.hu" autocomplete="email">
+      <button type="submit" class="btn btn-primary btn-block">Link küldése emailben</button>
+    </form>
+    <p id="save-cart-status" class="save-cart-status" hidden></p>
+  </div>
+</aside>
+
+<div id="cart-scrim" class="scrim" hidden></div>
 
 <footer class="site-footer">
   <div class="wrap">

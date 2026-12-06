@@ -409,6 +409,7 @@ img { max-width: 100%; display: block; }
 }
 .cart-drawer .cart-close { display: block; }
 .cart-drawer .cart-list { flex: 1; max-height: none; }
+.cart-drawer #cart-view, .cart-drawer #save-cart-view { display: flex; flex-direction: column; flex: 1; width: 100%; }
 
 .cart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
 .cart-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -442,6 +443,19 @@ img { max-width: 100%; display: block; }
 .cart-summary { border-top: 1px solid var(--border); padding-top: 12px; margin: 10px 0 14px; }
 .cart-summary-row { display: flex; justify-content: space-between; font-size: 14.5px; font-weight: 700; }
 #cart-items-total { font-weight: 800; }
+.save-cart-open-btn { margin-top: 8px; }
+
+/* ---------- kosár mentése későbbre (kosár-drawer + eredmeny.html fejléc) ---------- */
+.save-cart-back {
+  display: inline-flex; align-items: center; border: none; background: none; color: var(--primary);
+  font-weight: 600; font-size: 13.5px; cursor: pointer; padding: 0; margin-bottom: 14px;
+}
+.save-cart-back:hover { color: var(--primary-hover); }
+.save-cart-note { font-size: 13.5px; color: var(--text-muted); margin: 0 0 14px; }
+#save-cart-form { display: flex; flex-direction: column; gap: 10px; }
+#save-cart-email { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; font: inherit; font-size: 14px; color: var(--heading); }
+#save-cart-email:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.save-cart-status { font-size: 13.5px; color: var(--primary); background: var(--primary-soft); border-radius: var(--radius-sm); padding: 10px 12px; margin-top: 12px; }
 
 /* ---------- mobile cart drawer ---------- */
 .scrim { position: fixed; inset: 0; background: rgba(41, 45, 42, 0.42); z-index: 70; }
@@ -564,6 +578,10 @@ img { max-width: 100%; display: block; }
   .main-nav { display: none; }
 }
 @media (max-width: 640px) {
+  /* Az eredmeny.html fejlécében két header-actions elem (kosár mentése +
+     vissza a kereséshez) nem fér ki egy sorban a fix magasságú fejlécben —
+     itt engedjük tördelni, auto magassággal. */
+  .header-inner:has(.header-actions .btn) { height: auto; flex-wrap: wrap; gap: 8px 12px; padding: 10px 0; }
   .hero { padding: 36px 0 28px; }
   .book-grid { grid-template-columns: 1fr; }
   .search-box { flex-wrap: wrap; padding: 12px; border-radius: var(--radius-md); }

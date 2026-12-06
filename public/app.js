@@ -502,7 +502,26 @@ function closeCartPanel() {
   $("#cart-panel").classList.remove("open");
   $("#cart-scrim").hidden = true;
   $("#cart-toggle").setAttribute("aria-expanded", "false");
+  // Legközelebb újra a kosár-listával nyíljon, ne a mentés-űrlapnál maradva.
+  $("#save-cart-view").hidden = true;
+  $("#cart-view").hidden = false;
 }
+
+// ---------- kosár mentése későbbre (UI egyelőre bekötés nélkül — lásd #save-cart-form) ----------
+$("#save-cart-open")?.addEventListener("click", () => {
+  $("#cart-view").hidden = true;
+  $("#save-cart-view").hidden = false;
+});
+$("#save-cart-back")?.addEventListener("click", () => {
+  $("#save-cart-view").hidden = true;
+  $("#cart-view").hidden = false;
+});
+$("#save-cart-form")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const status = $("#save-cart-status");
+  status.textContent = "Ez a funkció hamarosan elérhető lesz — egyelőre nem küldünk emailt.";
+  status.hidden = false;
+});
 
 // ---------- események ----------
 $("#search-form").addEventListener("submit", (e) => {

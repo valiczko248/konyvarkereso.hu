@@ -232,6 +232,28 @@ async function renderResult(result) {
   });
 }
 
+// ---------- kosár mentése későbbre (fejléc gomb) — UI egyelőre bekötés nélkül ----------
+function openSavePanel() {
+  $("#save-panel").classList.add("open");
+  $("#cart-scrim").hidden = false;
+}
+function closeSavePanel() {
+  $("#save-panel").classList.remove("open");
+  $("#cart-scrim").hidden = true;
+}
+$("#save-cart-open")?.addEventListener("click", openSavePanel);
+$("#save-panel-close")?.addEventListener("click", closeSavePanel);
+$("#cart-scrim")?.addEventListener("click", closeSavePanel);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("#save-panel")?.classList.contains("open")) closeSavePanel();
+});
+$("#save-cart-form")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const status = $("#save-cart-status");
+  status.textContent = "Ez a funkció hamarosan elérhető lesz — egyelőre nem küldünk emailt.";
+  status.hidden = false;
+});
+
 async function main() {
   const cart = loadCart();
   if (cart.size === 0) {
