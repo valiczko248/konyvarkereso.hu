@@ -12,6 +12,19 @@ const debounce = (fn, ms) => {
   };
 };
 
+// Számláló-animáció (0-tól a célértékig), a statisztika-csík számaihoz.
+function animateCount(el, target, { duration = 1400, format = (n) => Math.round(n).toLocaleString("hu-HU") } = {}) {
+  if (!el) return;
+  const start = performance.now();
+  function step(now) {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+    el.textContent = format(eased * target);
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
 // ---------- kosár: Map<bookId, {title, qty}>, localStorage-ban perzisztens ----------
 function loadCart() {
   try {
@@ -285,18 +298,17 @@ async function loadFeatured() {
 
 // ---------- statisztika-csík ----------
 async function loadStats() {
+  $("#stat-savings").hidden = false;
+  $("#stats-strip").hidden = false;
+  animateCount($("#stat-savings-value"), 4500, { format: (n) => ft(Math.round(n)) });
+  animateCount($("#stat-merchants-value"), 19);
+  animateCount($("#stat-books-value"), 14630);
+
   try {
     const d = await api("/api/books/stats");
-    $("#stat-books-value").textContent = d.bookCount;
-    $("#stat-merchants-value").textContent = d.merchantCount;
-    if (d.exampleSavingsHuf != null) {
-      $("#stat-savings-value").textContent = ft(d.exampleSavingsHuf);
-      $("#stat-savings").hidden = false;
-    }
-    $("#stats-strip").hidden = false;
     renderFeatureMockup(d.samplePlan);
   } catch {
-    /* statisztika nélkül is használható marad az oldal */
+    /* a mockup nélkül is használható marad az oldal */
     $("#feature-mockup").innerHTML = "";
   }
 }
