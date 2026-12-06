@@ -113,7 +113,7 @@ img { max-width: 100%; display: block; }
 .result-shell { max-width: 720px; margin: 0 auto; padding: 32px 24px 64px; }
 
 /* ---------- hero ---------- */
-.hero { position: relative; padding: 56px 0 40px; text-align: center; overflow: hidden; }
+.hero { position: relative; padding: 56px 0 40px; text-align: center; }
 .hero-bg {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background:
@@ -259,7 +259,7 @@ img { max-width: 100%; display: block; }
 .footer-bottom p { margin: 0; font-size: 12.5px; max-width: none; }
 
 /* ---------- szűrősáv (kereső alatt, 3 lenyitható lista) ---------- */
-.filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+.filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; width: 100%; max-width: 680px; }
 .filter-dropdown { position: relative; }
 .filter-dropdown-trigger {
   display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: var(--surface);
