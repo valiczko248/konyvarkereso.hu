@@ -42,9 +42,8 @@
 <section class="hero" id="kereso">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-inner">
-    <span class="demo-badge">✓ Booksi: valós adatok · a többi bolt egyelőre demó</span>
-    <h1>Találd meg könyveid<br>a legjobb áron.</h1>
-    <p class="hero-sub">Hasonlítsd össze több könyvesbolt ajánlatait, állítsd össze a könyvkosaradat, és tudd meg, hol éri meg legjobban vásárolnod.</p>
+    <h1>Találd meg a könyveid a legjobb áron</h1>
+    <p class="hero-sub">Hasonlítsd össze több könyvesbolt ajánlatait, állítsd össze a kosaradat, és tudd meg, hol éri meg legjobban vásárolnod szállítással együtt.</p>
 
     <form id="search-form" class="search-box" role="search" autocomplete="off">
       <label for="q" class="sr">Könyv címe vagy szerző</label>
@@ -53,7 +52,36 @@
       <button type="submit">Keresés</button>
       <div id="suggestions" class="suggestions" hidden role="listbox"></div>
     </form>
-    <p class="hero-note">Akár több könyvet is összehasonlíthatsz egyszerre, a szállítási költségeket is figyelembe véve.</p>
+
+    <div class="filter-bar">
+      <div class="filter-dropdown">
+        <button class="filter-dropdown-trigger" type="button" data-dropdown="category" aria-expanded="false">
+          Műfaj <span class="filter-count" id="category-filter-count" hidden>0</span>
+          <svg class="filter-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="filter-dropdown-panel" id="category-filters" hidden></div>
+      </div>
+      <div class="filter-dropdown">
+        <button class="filter-dropdown-trigger" type="button" data-dropdown="type" aria-expanded="false">
+          Típus <span class="filter-count" id="type-filter-count" hidden>0</span>
+          <svg class="filter-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="filter-dropdown-panel" id="type-filters" hidden>
+          <label class="filter-check"><input type="checkbox" value="new" data-filter="type"><span>Új</span></label>
+          <label class="filter-check"><input type="checkbox" value="used" data-filter="type"><span>Használt</span></label>
+          <label class="filter-check"><input type="checkbox" value="ebook" data-filter="type"><span>E-könyv</span></label>
+          <label class="filter-check"><input type="checkbox" value="audiobook" data-filter="type"><span>Hangoskönyv</span></label>
+        </div>
+      </div>
+      <div class="filter-dropdown">
+        <button class="filter-dropdown-trigger" type="button" data-dropdown="merchant" aria-expanded="false">
+          Bolt <span class="filter-count" id="merchant-filter-count" hidden>0</span>
+          <svg class="filter-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="filter-dropdown-panel" id="merchant-filters" hidden></div>
+      </div>
+      <button id="clear-filters" class="filter-clear" type="button" hidden>Szűrők törlése ✕</button>
+    </div>
   </div>
 </section>
 
@@ -128,22 +156,6 @@
 
   <div class="main-grid">
     <section class="col-results">
-      <div class="filter-panel">
-        <div class="filter-group">
-          <div class="filter-group-head">
-            <h3>Műfaj</h3>
-          </div>
-          <div class="filter-checkboxes" id="category-filters"></div>
-        </div>
-        <div class="filter-group">
-          <div class="filter-group-head">
-            <h3>Bolt</h3>
-          </div>
-          <div class="filter-checkboxes" id="merchant-filters"></div>
-        </div>
-        <button id="clear-filters" class="filter-clear" type="button" hidden>Szűrők törlése ✕</button>
-      </div>
-
       <div id="featured-section">
         <h3 class="section-heading">Heti válogatás</h3>
         <p class="section-sub muted">Pár könyv a katalógusból erre a hétre — ez egy váltakozó válogatás, nem keresési népszerűség (nincs hozzá valós statisztikánk).</p>

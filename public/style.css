@@ -122,11 +122,6 @@ img { max-width: 100%; display: block; }
     radial-gradient(300px 300px at 50% 110%, rgba(36, 76, 59, 0.06), transparent 70%);
 }
 .hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
-.hero-note { font-size: 13.5px; color: var(--text-muted); margin: 14px 0 0; }
-.demo-badge {
-  display: inline-flex; align-items: center; gap: 6px; background: var(--tag-bg); color: var(--primary);
-  font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
-}
 .hero h1 { font-size: clamp(30px, 4.6vw, 48px); font-weight: 800; line-height: 1.12; margin: 0 0 16px; }
 .hero-sub { max-width: 560px; color: var(--text-muted); font-size: 17px; margin: 0 0 32px; }
 
@@ -263,16 +258,29 @@ img { max-width: 100%; display: block; }
 .footer-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; }
 .footer-bottom p { margin: 0; font-size: 12.5px; max-width: none; }
 
-/* ---------- szűrőpanel ---------- */
-.filter-panel {
-  display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; background: var(--surface);
-  border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px; margin-bottom: 24px;
+/* ---------- szűrősáv (kereső alatt, 3 lenyitható lista) ---------- */
+.filter-bar { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+.filter-dropdown { position: relative; }
+.filter-dropdown-trigger {
+  display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--heading); border-radius: 999px; padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer;
+  box-shadow: var(--shadow-sm); transition: border-color 0.15s ease;
 }
-.filter-group { flex: 1; min-width: 180px; }
-.filter-group-head h3 { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; margin: 0 0 10px; }
-.filter-checkboxes { display: flex; flex-wrap: wrap; gap: 6px 14px; max-height: 92px; overflow-y: auto; }
-.filter-check { display: flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; white-space: nowrap; }
-.filter-check input { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; }
+.filter-dropdown-trigger:hover { border-color: var(--primary); }
+.filter-dropdown-trigger[aria-expanded="true"] { border-color: var(--primary); background: var(--primary-soft); }
+.filter-count {
+  background: var(--primary); color: #fff; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  min-width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; padding: 0 5px;
+}
+.filter-chevron { color: var(--text-muted); transition: transform 0.15s ease; }
+.filter-dropdown-trigger[aria-expanded="true"] .filter-chevron { transform: rotate(180deg); }
+.filter-dropdown-panel {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; min-width: 220px; max-width: 280px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+  padding: 14px 16px; text-align: left; display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow-y: auto;
+}
+.filter-check { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.filter-check input { accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; flex: none; }
 .filter-clear {
   flex: none; align-self: center; border: none; background: none; color: var(--text-muted); font-size: 13px;
   font-weight: 600; cursor: pointer; text-decoration: underline;
@@ -524,4 +532,7 @@ img { max-width: 100%; display: block; }
   .step-connector { display: none; }
   .feature-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .filter-dropdown-panel {
+    position: fixed; left: 16px; right: 16px; top: auto; width: auto; max-width: none;
+  }
 }

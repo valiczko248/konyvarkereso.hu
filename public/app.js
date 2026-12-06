@@ -119,20 +119,34 @@ function renderResultsGrid(books) {
   renderBookGrid("#results", books);
 }
 
-// ---------- szűrők (checkbox-ok: műfaj + bolt) ----------
+// ---------- szűrők (3 lenyitható lista: műfaj, típus, bolt) ----------
 let currentQuery = "";
 let currentCategories = [];
 let currentMerchants = [];
+let currentTypes = [];
 
 function isFilteringActive() {
-  return currentQuery.length >= 2 || currentCategories.length > 0 || currentMerchants.length > 0;
+  return currentQuery.length >= 2 || currentCategories.length > 0 || currentMerchants.length > 0 || currentTypes.length > 0;
+}
+
+function updateFilterCounts() {
+  const counts = [
+    ["#category-filter-count", currentCategories.length],
+    ["#type-filter-count", currentTypes.length],
+    ["#merchant-filter-count", currentMerchants.length],
+  ];
+  for (const [sel, n] of counts) {
+    $(sel).textContent = n;
+    $(sel).hidden = n === 0;
+  }
 }
 
 function updateSectionVisibility() {
   const active = isFilteringActive();
   $("#search-section").hidden = !active;
   $("#featured-section").hidden = active;
-  $("#clear-filters").hidden = currentCategories.length === 0 && currentMerchants.length === 0;
+  $("#clear-filters").hidden = currentCategories.length === 0 && currentMerchants.length === 0 && currentTypes.length === 0;
+  updateFilterCounts();
 }
 
 async function initCategoryFilters() {
@@ -171,13 +185,38 @@ function clearFilterCheckboxes(selector) {
   $$(selector).forEach((el) => (el.checked = false));
 }
 
-$(".filter-panel").addEventListener("change", (e) => {
+// ---------- lenyitható szűrő-dobozok (Műfaj / Típus / Bolt) ----------
+function closeAllFilterDropdowns(except) {
+  $$(".filter-dropdown").forEach((box) => {
+    if (box === except) return;
+    box.querySelector(".filter-dropdown-panel").hidden = true;
+    box.querySelector(".filter-dropdown-trigger").setAttribute("aria-expanded", "false");
+  });
+}
+
+$$(".filter-dropdown-trigger").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const box = btn.closest(".filter-dropdown");
+    const panel = box.querySelector(".filter-dropdown-panel");
+    const willOpen = panel.hidden;
+    closeAllFilterDropdowns(willOpen ? box : null);
+    panel.hidden = !willOpen;
+    btn.setAttribute("aria-expanded", String(willOpen));
+  });
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".filter-dropdown")) closeAllFilterDropdowns();
+});
+
+$(".filter-bar").addEventListener("change", (e) => {
   const input = e.target.closest("input[data-filter]");
   if (!input) return;
   if (input.dataset.filter === "category") {
     currentCategories = $$('#category-filters input:checked').map((i) => i.value);
   } else if (input.dataset.filter === "merchant") {
     currentMerchants = $$('#merchant-filters input:checked').map((i) => i.value);
+  } else if (input.dataset.filter === "type") {
+    currentTypes = $$('#type-filters input:checked').map((i) => i.value);
   }
   updateSectionVisibility();
   load(currentQuery);
@@ -186,8 +225,10 @@ $(".filter-panel").addEventListener("change", (e) => {
 $("#clear-filters").addEventListener("click", () => {
   clearFilterCheckboxes("#category-filters input");
   clearFilterCheckboxes("#merchant-filters input");
+  clearFilterCheckboxes("#type-filters input");
   currentCategories = [];
   currentMerchants = [];
+  currentTypes = [];
   updateSectionVisibility();
   load(currentQuery);
 });
@@ -196,6 +237,7 @@ function filterQueryString() {
   const parts = [];
   if (currentCategories.length) parts.push(`category=${encodeURIComponent(currentCategories.join(","))}`);
   if (currentMerchants.length) parts.push(`merchants=${encodeURIComponent(currentMerchants.join(","))}`);
+  if (currentTypes.length) parts.push(`type=${encodeURIComponent(currentTypes.join(","))}`);
   return parts.join("&");
 }
 
@@ -217,7 +259,7 @@ async function load(q) {
         : await api(`/api/books?${fq}`);
     lastBooks = data.books;
     rememberBooks(lastBooks);
-    const filterNote = [...currentCategories, ...currentMerchants].length ? ` (szűrve)` : "";
+    const filterNote = [...currentCategories, ...currentMerchants, ...currentTypes].length ? ` (szűrve)` : "";
     $("#result-info").textContent = q
       ? `${data.books.length} találat erre: „${q}”${filterNote}`
       : `${data.books.length} könyv${filterNote}`;

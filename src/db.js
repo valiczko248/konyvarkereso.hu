@@ -27,6 +27,18 @@ for (const o of catalog.offers) {
   merchantsByBook.get(o.bookId).add(o.merchantId);
 }
 
+// bookId -> Set<"new"|"used">, az ajánlatok tényleges állapotából (condition
+// hiányában az alapértelmezés "new", ugyanúgy, ahogy a books.js DTO-ja is
+// számolja). "e-könyv"/"hangoskönyv" típusra szándékosan nincs itt adat —
+// a katalógusban jelenleg nincs ilyen formátumú tétel, ezt nem találjuk ki.
+const typesByBook = new Map();
+for (const o of catalog.offers) {
+  if (o.inStock === false) continue;
+  const type = String(o.condition || "new").startsWith("used") ? "used" : "new";
+  if (!typesByBook.has(o.bookId)) typesByBook.set(o.bookId, new Set());
+  typesByBook.get(o.bookId).add(type);
+}
+
 function matchesCategories(b, categories) {
   return !categories || categories.length === 0 || categories.includes(b.category);
 }
@@ -37,20 +49,28 @@ function matchesMerchants(b, merchantIds) {
   return !!set && merchantIds.some((m) => set.has(m));
 }
 
-function searchBooks(q, categories, merchantIds, limit = 50) {
+function matchesTypes(b, types) {
+  if (!types || types.length === 0) return true;
+  const set = typesByBook.get(b.id);
+  return !!set && types.some((t) => set.has(t));
+}
+
+function searchBooks(q, categories, merchantIds, types, limit = 50) {
   const nq = norm(q);
   return catalog.books
     .filter((b) => matchesCategories(b, categories))
     .filter((b) => matchesMerchants(b, merchantIds))
+    .filter((b) => matchesTypes(b, types))
     .filter((b) => norm(b.title).includes(nq) || b.authors.some((a) => norm(a).includes(nq)))
     .sort((a, b) => a.title.localeCompare(b.title, "hu"))
     .slice(0, limit);
 }
 
-function listBooks(categories, merchantIds) {
+function listBooks(categories, merchantIds, types) {
   return catalog.books
     .filter((b) => matchesCategories(b, categories))
     .filter((b) => matchesMerchants(b, merchantIds))
+    .filter((b) => matchesTypes(b, types))
     .sort((a, b) => !!b.coverImageUrl - !!a.coverImageUrl || a.title.localeCompare(b.title, "hu"));
 }
 

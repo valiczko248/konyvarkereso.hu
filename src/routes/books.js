@@ -34,11 +34,12 @@ const toDto = (b) => ({
     .sort((x, y) => x.priceHuf - y.priceHuf),
 });
 
-// GET /api/books?category=...&merchants=... — szűrt katalógus (checkbox-szűrők)
+// GET /api/books?category=...&merchants=...&type=... — szűrt katalógus (checkbox-szűrők)
 router.get("/", (req, res) => {
   const categories = parseList(req.query.category);
   const merchantIds = parseList(req.query.merchants);
-  res.json({ books: db.listBooks(categories, merchantIds).map(toDto) });
+  const types = parseList(req.query.type);
+  res.json({ books: db.listBooks(categories, merchantIds, types).map(toDto) });
 });
 
 // GET /api/books/categories
@@ -57,14 +58,15 @@ router.get("/by-ids", (req, res) => {
   res.json({ books: db.getBooks(parseList(req.query.ids)).map(toDto) });
 });
 
-// GET /api/books/search?q=harry&category=...&merchants=... — cím vagy
-// szerző alapján, ékezet-független; minden találat (kiadás/cím) megjelenik.
+// GET /api/books/search?q=harry&category=...&merchants=...&type=... — cím
+// vagy szerző alapján, ékezet-független; minden találat (kiadás/cím) megjelenik.
 router.get("/search", (req, res) => {
   const q = String(req.query.q || "").trim();
   const categories = parseList(req.query.category);
   const merchantIds = parseList(req.query.merchants);
+  const types = parseList(req.query.type);
   if (q.length < 2) return res.json({ books: [] });
-  res.json({ books: db.searchBooks(q, categories, merchantIds).map(toDto) });
+  res.json({ books: db.searchBooks(q, categories, merchantIds, types).map(toDto) });
 });
 
 // GET /api/books/featured — "heti válogatás": determinisztikusan, hetente
