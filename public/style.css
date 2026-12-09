@@ -196,22 +196,23 @@ img { max-width: 100%; display: block; }
 /* Könnyed, "lebegő" infó-elemek — nem klasszikus, kemény szegélyű kártyák. */
 .benefit-float {
   position: absolute; z-index: 2; display: flex; align-items: flex-start; gap: 12px; text-align: left;
-  width: 228px; background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  width: 290px; background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-radius: 18px; padding: 16px 18px; box-shadow: 0 18px 40px -16px rgba(20, 35, 28, 0.22);
   opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.2s ease, translate 0.2s ease;
 }
 .benefits-orbit.in-view .benefit-float { opacity: 1; transform: translateY(0); }
 .benefit-float:hover { box-shadow: 0 22px 48px -14px rgba(20, 35, 28, 0.28); translate: 0 -4px; }
 
-/* Aszimmetrikus pozíciók — eltérő magasságban/távolságban, résszel a kép fölé lógva. */
-.benefit-float--a { top: -28px; left: -64px; }
+/* Aszimmetrikus pozíciók — eltérő magasságban/távolságban, résszel a kép fölé lógva,
+   de egymástól jól elválasztva (nincs két doboz azonos magasságsávban). */
+.benefit-float--a { top: -24px; left: -96px; }
 .benefits-orbit.in-view .benefit-float--a { transition-delay: 0.05s; }
-.benefit-float--b { top: 46%; right: -96px; }
-.benefits-orbit.in-view .benefit-float--b { transition-delay: 0.18s; }
-.benefit-float--c { bottom: 54px; left: -98px; }
-.benefits-orbit.in-view .benefit-float--c { transition-delay: 0.3s; }
-.benefit-float--d { top: -36px; right: -36px; }
-.benefits-orbit.in-view .benefit-float--d { transition-delay: 0.42s; }
+.benefit-float--d { top: 150px; right: -74px; }
+.benefits-orbit.in-view .benefit-float--d { transition-delay: 0.18s; }
+.benefit-float--b { top: 350px; right: -118px; }
+.benefits-orbit.in-view .benefit-float--b { transition-delay: 0.3s; }
+.benefit-float--c { bottom: 10px; left: -112px; }
+.benefits-orbit.in-view .benefit-float--c { transition-delay: 0.42s; }
 
 .benefit-float-icon {
   width: 40px; height: 40px; border-radius: 12px; background: var(--primary-soft); color: var(--primary);
