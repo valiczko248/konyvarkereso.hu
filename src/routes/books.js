@@ -74,11 +74,12 @@ router.get("/search", (req, res) => {
   res.json({ books: db.searchBooks(q, categories, merchantIds, types).map(toDto) });
 });
 
-// GET /api/books/featured — "heti válogatás": determinisztikusan, hetente
-// váltakozó minta a katalógusból (nincs valós keresési statisztikánk,
-// ezért ezt szándékosan válogatásként mutatjuk, nem "sokan keresték"-ként).
+// GET /api/books/featured?limit=N — determinisztikusan, hetente váltakozó
+// minta a katalógusból (nincs valós keresési statisztikánk — a frontend
+// címkézése a felhasználó kifejezett döntése, nem mért adatot takar).
 router.get("/featured", (req, res) => {
-  const ids = db.weeklyPickIds(9);
+  const limit = Math.min(50, Math.max(1, parseInt(req.query.limit, 10) || 9));
+  const ids = db.weeklyPickIds(limit);
   const byId = new Map(db.getBooks(ids).map((b) => [b.id, toDto(b)]));
   res.json({ books: ids.map((id) => byId.get(id)).filter(Boolean) });
 });

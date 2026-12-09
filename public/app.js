@@ -327,6 +327,20 @@ async function load(q) {
   }
 }
 
+// ---------- "5 keresett könyv" (csak a főoldalon) ----------
+let weeklyBooks = [];
+async function loadWeekly() {
+  if (!$("#weekly-results")) return;
+  try {
+    const data = await api("/api/books/featured?limit=5");
+    weeklyBooks = data.books;
+    rememberBooks(weeklyBooks);
+    renderBookGrid("#weekly-results", weeklyBooks);
+  } catch {
+    /* a szekció nélkül is használható marad az oldal */
+  }
+}
+
 // ---------- statisztika-csík (csak a főoldalon) ----------
 async function loadStats() {
   if (!$("#stats-strip")) return;
@@ -474,8 +488,9 @@ function renderCart() {
     $("#cart-items-total").textContent = ft(itemsTotal);
   }
 
-  // A kosárban lévő könyvek "Kosárban" jelzése a találati rácsban is frissüljön.
+  // A kosárban lévő könyvek "Kosárban" jelzése a látható rácsokban is frissüljön.
   if (onResultsPage && resultsLoaded) renderResultsGrid(lastBooks);
+  if (weeklyBooks.length) renderBookGrid("#weekly-results", weeklyBooks);
 }
 
 function addToCart(id, title) {
@@ -581,6 +596,7 @@ function handleGridClick(e) {
   }
 }
 $("#results")?.addEventListener("click", handleGridClick);
+$("#weekly-results")?.addEventListener("click", handleGridClick);
 
 $("#cart").addEventListener("click", (e) => {
   const rm = e.target.closest("[data-rm]");
@@ -645,6 +661,7 @@ async function init() {
     load(currentQuery);
   } else {
     loadStats();
+    loadWeekly();
   }
   updateFilterUI();
 }
