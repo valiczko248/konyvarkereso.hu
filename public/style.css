@@ -251,11 +251,10 @@ img { max-width: 100%; display: block; }
 /* ---------- Rólunk ---------- */
 .about-section { padding: 24px 24px 64px; max-width: 680px; margin: 0 auto; text-align: center; }
 .about-text { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin: 24px 0 16px; }
-.about-link { font-weight: 700; }
 
 /* ---------- lábléc (teljes) ---------- */
 .site-footer-full { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 24px 24px; }
-.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; padding-bottom: 32px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; padding-bottom: 32px; }
 .footer-brand .logo { margin-bottom: 10px; }
 .footer-brand p { font-size: 13.5px; max-width: 320px; }
 .footer-col h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-muted); margin: 0 0 14px; }
@@ -563,10 +562,6 @@ img { max-width: 100%; display: block; }
   pointer-events: none;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-/* ---------- footer ---------- */
-.site-footer { padding: 28px 0 40px; text-align: center; }
-.site-footer .muted { font-size: 13px; max-width: 640px; margin: 0 auto; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 980px) {

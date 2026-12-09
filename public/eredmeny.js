@@ -26,9 +26,8 @@ function shopColor(merchantId) {
   return SHOP_PALETTE[h % SHOP_PALETTE.length];
 }
 
-// Csak a valódi (feedből importált) partnereinknek van saját logónk —
-// a demó boltoknál szándékosan nem valódi márkalogó, csak egy semleges
-// monogram, hogy ne tűnjön úgy, mintha azokkal is valós megállapodásunk lenne.
+// Csak egyes partnereinkhez van saját logó-assetünk — ahol nincs,
+// egy semleges monogram jelenik meg helyette.
 function shopLogoHtml(info, merchantId) {
   if (info.logoUrl) {
     return `<img class="shop-badge shop-badge-logo" src="${esc(info.logoUrl)}" alt="${esc(info.name)}" loading="lazy">`;
@@ -117,7 +116,7 @@ function planDetailHtml(result, plan) {
       return `<div class="shop-block">
         <div class="shop-block-head">
           ${shopLogoHtml(info, m)}
-          <div class="shop-block-title"><strong>${esc(info.name)}${info.real ? ` <span class="real-badge inline">✓ valós</span>` : ""}</strong><span class="muted">${vids.length} könyv</span></div>
+          <div class="shop-block-title"><strong>${esc(info.name)}</strong><span class="muted">${vids.length} könyv</span></div>
         </div>
         <table>${rows}</table>
         <div class="shop-block-foot"><span>Részösszeg</span><span>${ft(subtotal)}</span></div>
@@ -254,6 +253,12 @@ $("#save-cart-form")?.addEventListener("submit", (e) => {
   status.hidden = false;
 });
 
+// A végső összeállítás keresése mindig legalább ennyi ideig tartson, hogy a
+// betöltő animáció ne villanjon el — ha a számítás ennél tovább tart, nem
+// rövidítjük le, csak nem engedjük ennél gyorsabban lezárni.
+const MIN_COMPARE_DELAY_MS = 4000;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 async function main() {
   const cart = loadCart();
   if (cart.size === 0) {
@@ -263,11 +268,14 @@ async function main() {
   try {
     const bookIds = [];
     for (const [id, v] of cart) for (let i = 0; i < v.qty; i++) bookIds.push(id);
+    const started = performance.now();
     const result = await api("/api/cart/compare", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ bookIds }),
     });
+    const remaining = MIN_COMPARE_DELAY_MS - (performance.now() - started);
+    if (remaining > 0) await sleep(remaining);
     await renderResult(result);
   } catch (e) {
     $("#result-content").innerHTML = `<h1 class="result-page-title">Hiba történt</h1><p class="result-error">${esc(e.message)}</p>`;

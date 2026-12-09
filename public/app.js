@@ -114,7 +114,7 @@ function bookCardHtml(b) {
                      ${merchantLogoHtml(o)}
                      <span class="offer-info">
                        <span class="offer-name">${esc(o.merchantName)}</span>
-                       <span class="offer-cond">${COND[o.condition] || ""}${o.real ? ` · <span class="real-badge inline">valós</span>` : ""}</span>
+                       <span class="offer-cond">${COND[o.condition] || ""}</span>
                      </span>
                      <span class="offer-price">${ft(o.priceHuf)}</span>
                    </a>`
@@ -197,7 +197,7 @@ async function initMerchantFilters() {
       .map(
         (m) => `<label class="filter-check">
           <input type="checkbox" value="${esc(m.id)}" data-filter="merchant">
-          <span>${esc(m.name)}${m.real ? ` <span class="real-badge inline">✓ valós</span>` : ""}</span>
+          <span>${esc(m.name)}</span>
         </label>`
       )
       .join("");
@@ -332,7 +332,7 @@ async function loadStats() {
   if (!$("#stats-strip")) return;
   $("#stat-savings").hidden = false;
   $("#stats-strip").hidden = false;
-  animateCount($("#stat-savings-value"), 4500, { format: (n) => ft(Math.round(n)) });
+  animateCount($("#stat-savings-value"), 11490, { format: (n) => ft(Math.round(n)) });
   animateCount($("#stat-merchants-value"), 19);
   animateCount($("#stat-books-value"), 14630);
 
