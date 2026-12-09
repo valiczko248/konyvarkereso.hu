@@ -96,11 +96,11 @@ function bookCardHtml(b) {
     </div>
     <div class="book-body">
       <div class="book-category-row">
-        ${b.category ? `<span class="book-category">${esc(b.category)}</span>` : ""}
+        ${b.category ? `<a class="book-category" href="/talalatok.html?category=${encodeURIComponent(b.category)}">${esc(b.category)}</a>` : ""}
         ${b.minPriceHuf == null ? `<span class="no-offer-badge">⚠ nincs ajánlat</span>` : ""}
       </div>
       <h3 class="book-title">${esc(b.title)}</h3>
-      <div class="book-author">${esc(b.authors.join(", "))}</div>
+      <div class="book-author">${b.authors.map((a) => `<a href="/talalatok.html?q=${encodeURIComponent(a)}">${esc(a)}</a>`).join(", ")}</div>
       <div class="book-price-row${b.minPriceHuf == null ? " no-offer" : ""}">
         ${b.minPriceHuf != null ? `már <b>${ft(b.minPriceHuf)}</b>-tól · ${b.offerCount} boltban` : "Jelenleg nincs ajánlat erre a könyvre"}
       </div>
@@ -342,46 +342,13 @@ async function loadWeekly() {
 }
 
 // ---------- statisztika-csík (csak a főoldalon) ----------
-async function loadStats() {
+function loadStats() {
   if (!$("#stats-strip")) return;
   $("#stat-savings").hidden = false;
   $("#stats-strip").hidden = false;
   animateCount($("#stat-savings-value"), 11490, { format: (n) => ft(Math.round(n)) });
   animateCount($("#stat-merchants-value"), 19);
   animateCount($("#stat-books-value"), 14630);
-
-  try {
-    const d = await api("/api/books/stats");
-    renderFeatureMockup(d.samplePlan);
-  } catch {
-    /* a mockup nélkül is használható marad az oldal */
-    $("#feature-mockup").innerHTML = "";
-  }
-}
-
-// ---------- "teljes kosár optimalizáció" szekció illusztrációja ----------
-// Valódi, a heti válogatásból számolt minta — nem kitalált könyvek/árak.
-function renderFeatureMockup(samplePlan) {
-  const box = $("#feature-mockup");
-  if (!samplePlan || !samplePlan.merchants.length) {
-    box.innerHTML = "";
-    return;
-  }
-  box.innerHTML = `
-    <div class="mockup-head">
-      <span>Példa: ${samplePlan.bookCount} könyv a kosárban</span>
-    </div>
-    ${samplePlan.merchants
-      .map(
-        (m) => `<div class="mockup-shop">
-          <div class="mockup-shop-head"><span>${esc(m.name)}</span><span class="muted">${m.books.length} könyv</span></div>
-          ${m.books.map((b) => `<div class="mockup-row"><span>${esc(b.title)}</span><span>${ft(b.priceHuf)}</span></div>`).join("")}
-          <div class="mockup-row muted"><span>Szállítás</span><span>${m.shippingHuf ? ft(m.shippingHuf) : "ingyenes"}</span></div>
-        </div>`
-      )
-      .join("")}
-    <div class="mockup-total"><span>Legolcsóbb összeállítás</span><span>${ft(samplePlan.totalHuf)}</span></div>
-  `;
 }
 
 // ---------- élő javaslatok (gépelés közben) ----------
@@ -637,6 +604,15 @@ document.addEventListener("keydown", (e) => {
 $("#cart-toggle").addEventListener("click", openCartPanel);
 $("#cart-close").addEventListener("click", closeCartPanel);
 $("#cart-scrim").addEventListener("click", closeCartPanel);
+
+// ---------- vissza a tetejére gomb ----------
+const scrollTopBtn = $("#scroll-top-btn");
+if (scrollTopBtn) {
+  window.addEventListener("scroll", () => {
+    scrollTopBtn.classList.toggle("visible", window.scrollY > 500);
+  });
+  scrollTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
 
 // ---------- GYIK ----------
 $$(".faq-question").forEach((btn) => {

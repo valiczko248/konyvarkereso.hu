@@ -24,8 +24,7 @@
     </a>
     <nav class="main-nav" aria-label="Fő navigáció">
       <a href="#kereso">Könyvkereső</a>
-      <a href="#hogyan-mukodik">Hogyan működik?</a>
-      <a href="#rolunk">Rólunk</a>
+      <a href="#rolunk">Küldetésünk</a>
     </nav>
     <div class="header-actions">
       <button id="cart-toggle" class="cart-chip" type="button" aria-haspopup="true" aria-expanded="false">
@@ -132,48 +131,18 @@
   <ul id="weekly-results" class="weekly-grid"></ul>
 </section>
 
-<section class="wrap how-it-works" id="hogyan-mukodik">
-  <h2 class="section-heading center">Hogyan működik?</h2>
-  <div class="steps">
-    <div class="step">
-      <div class="step-number">1</div>
-      <h3>Keress könyveket</h3>
-      <p>Add meg a könyv címét vagy szerzőjét, és böngészd az elérhető ajánlatokat.</p>
-    </div>
-    <div class="step-connector" aria-hidden="true"></div>
-    <div class="step">
-      <div class="step-number">2</div>
-      <h3>Állítsd össze a kosaradat</h3>
-      <p>Adj hozzá több könyvet, amelyeket szeretnél megvásárolni.</p>
-    </div>
-    <div class="step-connector" aria-hidden="true"></div>
-    <div class="step">
-      <div class="step-number">3</div>
-      <h3>Találd meg a legjobb ajánlatot</h3>
-      <p>Hasonlítsd össze a teljes vásárlás költségét, beleértve a szállítást is.</p>
-    </div>
-  </div>
-</section>
-
-<section class="wrap feature-section">
-  <div class="feature-grid">
-    <div class="feature-copy">
-      <h2>Nem csak egy könyvet.<br>Az egész kosaradat optimalizáljuk.</h2>
-      <p>Előfordulhat, hogy az egyik könyv az egyik webshopban, a másik pedig egy másik könyvesboltban olcsóbb. A Könyvárkereső segít megtalálni a legkedvezőbb teljes vásárlási összeállítást, a szállítási költségeket is figyelembe véve.</p>
-      <a href="#kereso" class="btn btn-primary feature-cta">Próbáld ki most</a>
-    </div>
-    <div class="feature-mockup" id="feature-mockup" aria-hidden="true">
-      <p class="muted">Példa betöltése…</p>
-    </div>
-  </div>
-</section>
-
 <section class="cta-band">
   <div class="wrap cta-inner">
     <h2>Kezdd el a következő könyves kalandodat!</h2>
     <p>Néhány kattintás, és már tudhatod, hol vásárolhatod meg könyveidet a legjobb áron.</p>
     <a href="#kereso" class="btn btn-cta">Könyvek keresése</a>
   </div>
+</section>
+
+<section class="wrap about-section" id="rolunk">
+  <h2 class="section-heading center">Küldetésünk</h2>
+  <p class="about-lead">Azért dolgozunk, hogy soha ne fizess többet egy könyvért, mint amennyit muszáj.</p>
+  <p class="about-text">Aki szereti a könyveket, gyakran több kötetet is vásárol egyszerre — és egy ilyen vásárlásnál könnyen több ezer forintot hagyunk az asztalon, csak azért, mert nem a legjobb ajánlatokat választjuk. Ebben segít a Könyvárkereső: megmutatja, hogyan állítsd össze a kosaradat úgy, hogy a kiválasztott könyvekért a lehető legkevesebbet fizesd, a szállítási költségeket is figyelembe véve.</p>
 </section>
 
 <section class="wrap faq-section">
@@ -208,11 +177,6 @@
       <div class="faq-answer" hidden><p>Nem — a Könyvárkereső nem bonyolít le vásárlást. A legjobb ajánlat megtalálása után a bolt saját oldalára navigálunk, ott tudod befejezni a vásárlást.</p></div>
     </div>
   </div>
-</section>
-
-<section class="wrap about-section" id="rolunk">
-  <h2 class="section-heading center">Rólunk</h2>
-  <p class="about-text">Aki szereti a könyveket, gyakran több kötetet is vásárol egyszerre — és egy ilyen vásárlásnál könnyen több ezer forintot hagyunk az asztalon, csak azért, mert nem a legjobb ajánlatokat választjuk. Ebben segít a Könyvárkereső: megmutatja, hogyan állítsd össze a kosaradat úgy, hogy a kiválasztott könyvekért a lehető legkevesebbet fizesd, a szállítási költségeket is figyelembe véve.</p>
 </section>
 
 </main>
@@ -274,14 +238,17 @@
     <div class="footer-col">
       <h4>Navigáció</h4>
       <a href="#kereso">Könyvkereső</a>
-      <a href="#hogyan-mukodik">Hogyan működik?</a>
-      <a href="#rolunk">Rólunk</a>
+      <a href="#rolunk">Küldetésünk</a>
     </div>
   </div>
   <div class="wrap footer-bottom">
     <p class="muted">© <span id="footer-year"></span> Könyvárkereső.</p>
   </div>
 </footer>
+
+<button id="scroll-top-btn" class="scroll-top-btn" type="button" aria-label="Vissza a tetejére">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
 
 <script src="/app.js"></script>
 </body>

@@ -259,6 +259,15 @@ $("#save-cart-form")?.addEventListener("submit", (e) => {
 const MIN_COMPARE_DELAY_MS = 4000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// ---------- vissza a tetejére gomb ----------
+const scrollTopBtn = $("#scroll-top-btn");
+if (scrollTopBtn) {
+  window.addEventListener("scroll", () => {
+    scrollTopBtn.classList.toggle("visible", window.scrollY > 500);
+  });
+  scrollTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
+
 async function main() {
   const cart = loadCart();
   if (cart.size === 0) {
