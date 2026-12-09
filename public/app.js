@@ -605,6 +605,25 @@ $("#cart-toggle").addEventListener("click", openCartPanel);
 $("#cart-close").addEventListener("click", closeCartPanel);
 $("#cart-scrim").addEventListener("click", closeCartPanel);
 
+// ---------- előny-szekció: fade-in/slide-up, amint látótérbe ér ----------
+const benefitsOrbit = $("#benefits-orbit");
+if (benefitsOrbit && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(
+    (entries, obs) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          benefitsOrbit.classList.add("in-view");
+          obs.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.2 }
+  );
+  io.observe(benefitsOrbit);
+} else if (benefitsOrbit) {
+  benefitsOrbit.classList.add("in-view");
+}
+
 // ---------- vissza a tetejére gomb ----------
 const scrollTopBtn = $("#scroll-top-btn");
 if (scrollTopBtn) {
