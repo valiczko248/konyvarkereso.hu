@@ -16,7 +16,7 @@ const fs = require("fs");
 const path = require("path");
 const { parsePepitaCatalog, parsePepitaStock, effectivePrice, fetchText } = require("./lib/pepita-feed");
 
-const CATALOG_PATH = path.join(__dirname, "..", "data", "catalog.json");
+const CATALOG_PATH = path.join(__dirname, "..", "public", "data", "catalog.json");
 
 const PRODUCTS_URL = "https://booksi.hu/?booksi_pepita=products";
 const STOCK_URL = "https://booksi.hu/?booksi_pepita=stock";

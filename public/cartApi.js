@@ -1,46 +1,29 @@
-const express = require("express");
-const db = require("../db");
-const {
-  optimizeSimple,
-  optimizeSimpleWithShipping,
-  optimizeWithShipping,
-  optimizeFewestShops,
-  optimizeAnchoredByMerchant,
-  coverageReport,
-} = require("../optimizer");
+// Kosár-összehasonlítás a böngészőben — a korábbi szerver-oldali
+// src/routes/cart.js logikájának pontos megfelelője, HTTP POST helyett
+// közvetlen függvényhívással.
+(function () {
+  const sameAssignment = (a, b) =>
+    !!a &&
+    !!b &&
+    a.totalCostHuf === b.totalCostHuf &&
+    a.merchantsUsed.length === b.merchantsUsed.length &&
+    a.merchantsUsed.every((m, i) => m === b.merchantsUsed[i]);
 
-const router = express.Router();
-
-// Két terv "ugyanaz", ha pontosan ugyanazokat a boltokat ugyanannyiért használja —
-// ekkor nem érdemes külön alternatívaként megjeleníteni.
-const sameAssignment = (a, b) =>
-  !!a &&
-  !!b &&
-  a.totalCostHuf === b.totalCostHuf &&
-  a.merchantsUsed.length === b.merchantsUsed.length &&
-  a.merchantsUsed.every((m, i) => m === b.merchantsUsed[i]);
-
-// POST /api/cart/compare   body: { bookIds: ["<id>", ...] }  — egy id annyiszor
-// szerepelhet, ahány példányt a felhasználó a kosárban kér belőle.
-router.post("/compare", (req, res, next) => {
-  try {
-    const rawBookIds = Array.isArray(req.body && req.body.bookIds) ? req.body.bookIds : [];
-    if (rawBookIds.length === 0) {
-      return res.status(400).json({ error: "bookIds (nem üres tömb) kötelező" });
+  function compareCart(rawBookIds) {
+    if (!Array.isArray(rawBookIds) || rawBookIds.length === 0) {
+      throw new Error("bookIds (nem üres tömb) kötelező");
     }
 
     const uniqueBookIds = [...new Set(rawBookIds)];
-    const books = db.getBooks(uniqueBookIds);
+    const books = Catalog.getBooks(uniqueBookIds);
     const bookTitles = Object.fromEntries(books.map((b) => [b.id, b.title]));
     const bookCovers = Object.fromEntries(books.map((b) => [b.id, b.coverImageUrl]));
-    const offers = db.getOffers(uniqueBookIds);
-    const merchants = db.getMerchants();
+    const offers = Catalog.getOffers(uniqueBookIds);
+    const merchants = Catalog.getMerchants();
 
     const coveredBookIds = [...new Set(offers.map((o) => o.bookId))];
     const missingBookIds = uniqueBookIds.filter((b) => !coveredBookIds.includes(b));
 
-    // Minden darabot önálló "virtuális" tételként kezelünk, hogy két példány
-    // akár két eltérő boltból is jöhessen, ha összesítve az a legolcsóbb.
     const usableRawIds = rawBookIds.filter((b) => coveredBookIds.includes(b));
     const seenCount = new Map();
     const virtualToBook = {};
@@ -62,23 +45,18 @@ router.post("/compare", (req, res, next) => {
     let simpleWithShipping = null;
     const anchoredPlans = [];
     if (usableVirtualIds.length > 0) {
-      simple = optimizeSimple(usableVirtualIds, virtualOffers);
-      optimized = optimizeWithShipping(usableVirtualIds, virtualOffers, merchants);
-      fewestShops = optimizeFewestShops(usableVirtualIds, virtualOffers, merchants);
-      simpleWithShipping = optimizeSimpleWithShipping(usableVirtualIds, virtualOffers, merchants);
-      // Minden olyan boltra, ahol legalább 1 kért könyv kapható, megnézzük:
-      // "mi lenne, ha elsősorban onnan rendelnél" — a hiányzó könyveket a
-      // könyvenkénti legolcsóbb (más) boltból pótolva. Ez adja a teljes,
-      // ár szerint rendezhető listát, részleges lefedettséggel is.
+      simple = Optimizer.optimizeSimple(usableVirtualIds, virtualOffers);
+      optimized = Optimizer.optimizeWithShipping(usableVirtualIds, virtualOffers, merchants);
+      fewestShops = Optimizer.optimizeFewestShops(usableVirtualIds, virtualOffers, merchants);
+      simpleWithShipping = Optimizer.optimizeSimpleWithShipping(usableVirtualIds, virtualOffers, merchants);
       for (const merchantId of Object.keys(merchants)) {
-        const anchored = optimizeAnchoredByMerchant(merchantId, usableVirtualIds, virtualOffers, merchants);
+        const anchored = Optimizer.optimizeAnchoredByMerchant(merchantId, usableVirtualIds, virtualOffers, merchants);
         if (anchored) anchoredPlans.push(anchored);
       }
     }
-    const coverage = coverageReport(uniqueBookIds, offers, merchants);
+    const coverage = Optimizer.coverageReport(uniqueBookIds, offers, merchants);
     const simpleWithShippingHuf = simpleWithShipping ? simpleWithShipping.totalCostHuf : null;
 
-    // Megjelenítésre kész, deduplikált alternatívák, a legjobbtól a legrosszabbig.
     const plans = [];
     if (optimized) plans.push({ kind: "cheapest", label: "Legolcsóbb teljes összeállítás", ...optimized });
     if (fewestShops && !plans.some((p) => sameAssignment(p, fewestShops))) {
@@ -115,7 +93,7 @@ router.post("/compare", (req, res, next) => {
       ])
     );
 
-    res.json({
+    return {
       bookTitles,
       bookCovers,
       virtualToBook,
@@ -127,10 +105,8 @@ router.post("/compare", (req, res, next) => {
       offers,
       plans,
       merchants: merchantInfo,
-    });
-  } catch (err) {
-    next(err);
+    };
   }
-});
 
-module.exports = router;
+  window.CartApi = { compareCart };
+})();

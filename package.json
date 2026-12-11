@@ -1,23 +1,17 @@
 {
-  "name": "konyv-arosszehasonlito-backend",
-  "version": "1.0.0",
-  "description": "Könyv-árösszehasonlító — Express + statikus frontend, fájl-alapú adatokkal. Ugyanaz a kód fut helyben, Vercelen és cPanelen (Setup Node.js App).",
-  "main": "server.js",
+  "name": "konyv-arosszehasonlito",
+  "version": "2.0.0",
+  "description": "Könyv-árösszehasonlító — tisztán statikus frontend (HTML/CSS/JS), szerver nélkül. A katalógus-keresés és a kosár-optimalizáló a böngészőben fut, így bármilyen statikus tárhelyen (cPanel, Vercel, stb.) működik.",
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "test": "node scripts/test-api.js",
+    "start": "node scripts/static-server.js",
+    "dev": "node scripts/static-server.js",
     "import:booksi": "node scripts/import-booksi.js"
   },
   "license": "UNLICENSED",
   "dependencies": {
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.10",
-    "express": "^4.22.3",
-    "fast-xml-parser": "^5.12.1",
-    "javascript-lp-solver": "^1.2.0"
+    "fast-xml-parser": "^5.12.1"
   }
 }

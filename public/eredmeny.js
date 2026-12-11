@@ -44,27 +44,20 @@ function loadCart() {
   }
 }
 
-async function api(path, opts) {
-  const r = await fetch(path, opts);
-  const data = await r.json();
-  if (!r.ok) throw new Error(data.error || "Hiba");
-  return data;
-}
-
 const PLAN_LABELS = { cheapest: "Legolcsóbb teljes összeállítás", fewest_shops: "Legkevesebb webshopból" };
 const planLabel = (p) => PLAN_LABELS[p.kind] || p.label;
 
 // ---------- "mire lenne elég ennyi" — tényleges katalógusárral és konkrét bolttal, nem kitalálva ----------
-async function pickFunComparisonBook(savings) {
+function pickFunComparisonBook(savings) {
   if (savings <= 0) return null;
   try {
-    const data = await api("/api/books");
-    const candidates = data.books
+    const books = BooksApi.list();
+    const candidates = books
       .filter((b) => b.minPriceHuf != null && b.minPriceHuf <= savings && b.minPriceHuf >= savings * 0.5)
       .sort((a, b) => b.minPriceHuf - a.minPriceHuf); // a megtakarításhoz legközelebb eső, alatta maradó ár
     const book = candidates[0];
     if (!book || !book.offers.length) return null;
-    return { ...book, cheapestOffer: book.offers[0] }; // offers már ár szerint rendezve jön az API-ból
+    return { ...book, cheapestOffer: book.offers[0] }; // offers már ár szerint rendezve jön
   } catch {
     return null;
   }
@@ -171,7 +164,7 @@ async function renderResult(result) {
   // megtakarítás: mennyivel kevesebbet fizetsz, mint ha a legdrágább
   // felsorolt (de ugyanúgy valós) összeállításnál kötöttél volna ki.
   const savings = result.plans.length > 1 ? Math.max(0, worst.totalCostHuf - best.totalCostHuf) : 0;
-  const funBook = await pickFunComparisonBook(savings);
+  const funBook = pickFunComparisonBook(savings);
 
   const funHtml =
     savings <= 0
@@ -278,11 +271,8 @@ async function main() {
     const bookIds = [];
     for (const [id, v] of cart) for (let i = 0; i < v.qty; i++) bookIds.push(id);
     const started = performance.now();
-    const result = await api("/api/cart/compare", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ bookIds }),
-    });
+    await Catalog.load();
+    const result = CartApi.compareCart(bookIds);
     const remaining = MIN_COMPARE_DELAY_MS - (performance.now() - started);
     if (remaining > 0) await sleep(remaining);
     await renderResult(result);

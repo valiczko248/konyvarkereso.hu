@@ -44,13 +44,6 @@ const cartItemCount = () => [...cart.values()].reduce((s, v) => s + v.qty, 0);
 const knownBooks = new Map();
 const rememberBooks = (books) => books.forEach((b) => knownBooks.set(b.id, b));
 
-async function api(path, opts) {
-  const r = await fetch(path, opts);
-  const data = await r.json();
-  if (!r.ok) throw new Error(data.error || "Hiba");
-  return data;
-}
-
 const COND = { new: "új", used_like_new: "antik, újszerű", used_good: "antik, jó állapot", used_acceptable: "antik" };
 const initials = (t) =>
   t
@@ -174,10 +167,10 @@ function updateFilterUI() {
   updateFilterCounts();
 }
 
-async function initCategoryFilters() {
+function initCategoryFilters() {
   try {
-    const d = await api("/api/books/categories");
-    $("#category-filters").innerHTML = d.categories
+    const categories = BooksApi.categories();
+    $("#category-filters").innerHTML = categories
       .map(
         (c) => `<label class="filter-check">
           <input type="checkbox" value="${esc(c)}" data-filter="category">
@@ -190,10 +183,10 @@ async function initCategoryFilters() {
   }
 }
 
-async function initMerchantFilters() {
+function initMerchantFilters() {
   try {
-    const d = await api("/api/books/merchants");
-    $("#merchant-filters").innerHTML = d.merchants
+    const merchants = BooksApi.merchants();
+    $("#merchant-filters").innerHTML = merchants
       .map(
         (m) => `<label class="filter-check">
           <input type="checkbox" value="${esc(m.id)}" data-filter="merchant">
@@ -258,14 +251,6 @@ $("#clear-filters").addEventListener("click", () => {
   load(currentQuery);
 });
 
-function filterQueryString() {
-  const parts = [];
-  if (currentCategories.length) parts.push(`category=${encodeURIComponent(currentCategories.join(","))}`);
-  if (currentMerchants.length) parts.push(`merchants=${encodeURIComponent(currentMerchants.join(","))}`);
-  if (currentTypes.length) parts.push(`type=${encodeURIComponent(currentTypes.join(","))}`);
-  return parts.join("&");
-}
-
 // ---------- keresés ----------
 let lastBooks = [];
 let resultsLoaded = false; // amíg az első load() le nem futott, ne villantson üres-állapotot a renderCart()
@@ -305,20 +290,18 @@ async function load(q) {
     return;
   }
 
-  const fq = filterQueryString();
   $("#results-loading").hidden = false;
   $("#results-empty").hidden = true;
   try {
-    const data =
-      q && q.length >= 2
-        ? await api(`/api/books/search?q=${encodeURIComponent(q)}&${fq}`)
-        : await api(`/api/books?${fq}`);
-    lastBooks = data.books;
+    await Catalog.load();
+    const filters = { category: currentCategories, merchants: currentMerchants, type: currentTypes };
+    const books = q && q.length >= 2 ? BooksApi.search(q, filters) : BooksApi.list(filters);
+    lastBooks = books;
     rememberBooks(lastBooks);
     const filterNote = [...currentCategories, ...currentMerchants, ...currentTypes].length ? ` (szűrve)` : "";
     $("#result-info").textContent = q
-      ? `${data.books.length} találat erre: „${q}”${filterNote}`
-      : `${data.books.length} könyv${filterNote}`;
+      ? `${books.length} találat erre: „${q}”${filterNote}`
+      : `${books.length} könyv${filterNote}`;
     renderResultsGrid(lastBooks);
     resultsLoaded = true;
   } catch (err) {
@@ -329,11 +312,10 @@ async function load(q) {
 
 // ---------- "5 keresett könyv" (csak a főoldalon) ----------
 let weeklyBooks = [];
-async function loadWeekly() {
+function loadWeekly() {
   if (!$("#weekly-results")) return;
   try {
-    const data = await api("/api/books/featured?limit=5");
-    weeklyBooks = data.books;
+    weeklyBooks = BooksApi.featured(5);
     rememberBooks(weeklyBooks);
     renderBookGrid("#weekly-results", weeklyBooks);
   } catch {
@@ -386,16 +368,16 @@ function showAllResults(q) {
   $("#search-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-const fetchSuggestions = debounce(async (q) => {
+const fetchSuggestions = debounce((q) => {
   if (q.length < 2) {
     suggestBox.hidden = true;
     return;
   }
   try {
-    const fq = filterQueryString();
-    const data = await api(`/api/books/search?q=${encodeURIComponent(q)}&${fq}`);
-    rememberBooks(data.books);
-    renderSuggestions(data.books, q);
+    const filters = { category: currentCategories, merchants: currentMerchants, type: currentTypes };
+    const books = BooksApi.search(q, filters);
+    rememberBooks(books);
+    renderSuggestions(books, q);
   } catch {
     suggestBox.hidden = true;
   }
@@ -406,12 +388,11 @@ function cartBookMeta(id) {
   return knownBooks.get(id) || { title: cart.get(id)?.title || id, authors: [], coverImageUrl: null, minPriceHuf: null };
 }
 
-async function ensureCartBooksKnown() {
+function ensureCartBooksKnown() {
   const missing = [...cart.keys()].filter((id) => !knownBooks.has(id));
   if (missing.length === 0) return;
   try {
-    const data = await api(`/api/books/by-ids?ids=${encodeURIComponent(missing.join(","))}`);
-    rememberBooks(data.books);
+    rememberBooks(BooksApi.byIds(missing));
   } catch {
     /* a kosár-sor ilyenkor a mentett címmel, ár/borító nélkül jelenik meg */
   }
@@ -648,9 +629,11 @@ $$(".faq-question").forEach((btn) => {
 async function init() {
   $("#footer-year").textContent = new Date().getFullYear();
   renderCart();
-  await ensureCartBooksKnown();
+  await Catalog.load();
+  ensureCartBooksKnown();
   renderCart();
-  await Promise.all([initCategoryFilters(), initMerchantFilters()]);
+  initCategoryFilters();
+  initMerchantFilters();
   if (onResultsPage) {
     applyUrlParams();
     load(currentQuery);
